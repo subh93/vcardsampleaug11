@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+FN;CHARSET=UTF-8:Amit Anand
+N;CHARSET=UTF-8:Anand;Amit;;Mr.;
+GENDER:M
+EMAIL;CHARSET=UTF-8;type=WORK,INTERNET:amit@loqal.ai\, amit@locowiz.com
+TEL;TYPE=CELL:+91 98108 11213
+ADR;CHARSET=UTF-8;TYPE=WORK:;;2nd Floor\, WZC 21-22\, Patel Garden;Sector 15 Dwarka\, Kakrola;Delhi;110078;India
+TITLE;CHARSET=UTF-8:CMO
+ORG;CHARSET=UTF-8:Loqal | LocoWiz
+URL;type=WORK;CHARSET=UTF-8:https://www.loqal.ai\, https://www.locowiz.com/
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/akanand/
+REV:2022-09-30T09:44:09.442Z
+END:VCARD

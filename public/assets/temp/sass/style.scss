@@ -1,0 +1,515 @@
+/*!
+Template Name: Uevent
+Template URI: https: //themeforest.net/user/thetork
+Author: thetork
+Author URI: https: //themeforest.net/user/thetork
+Description: Description
+Version: 1.0.0
+Text Domain: Uevent
+Tags:event, meetup, conference landing page, event offer, event landing page, event management landing page
+
+*/
+
+/*=====================================================================*/
+
+@charset "UTF-8";
+
+// 1. Configuration and helpers
+@import "abstracts/variables", "abstracts/functions", "abstracts/mixins";
+
+// 2. Vendors
+@import "vendors/normalize", "vendors/rfs";
+
+// 3. Base stuff
+@import "base/fonts", "base/typography", "base/animations", "base/common",
+    "base/helpers";
+
+@import "abstracts/extend";
+
+// 4. Layout-related sections
+@import "layout/header", "layout/banner", "layout/contact", "layout/footer";
+
+// 5. Components
+@import "components/button", "components/widget";
+
+// 6. Page-specific styles
+@import "pages/home";
+
+// 7. Themes
+@import "themes/default";
+
+// ----------new Widget css-----
+
+.profile-card {
+    // background: url(/assets/images/profile-bg.jpg) no-repeat 0px 0px;
+
+    width: 100%;
+
+    .main {
+        width: 35%;
+        margin: 0 auto;
+        padding-top: 25px;
+
+        @media (max-width: 991px) {
+            width: 50%;
+        }
+
+        @media (max-width: 767px) {
+            width: 80%;
+        }
+
+        @media (max-width: 600px) {
+            width: 100%;
+        }
+
+        .profile-header {
+            background-color: $bg-theme1;
+
+            .brand-name {
+                h1 {
+                    font-size: 30px;
+                    color: $white-color;
+                    padding: 8px;
+                    margin-bottom: 0;
+                    margin: 0;
+                }
+            }
+
+            .icon {
+                display: flex;
+
+                span {
+                    display: flex;
+                    align-items: center;
+                    height: 100%;
+                    padding: 8px;
+                    color: $white-color;
+                }
+            }
+        }
+
+        .profile-content {
+            position: relative;
+
+            .bg-img {
+                img {
+                    height: 300px;
+                    width: 100%;
+                }
+            }
+
+            .profile-image {
+                position: absolute;
+                top: 25%;
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                justify-content: center;
+
+                .profile-imgholder {
+                    img {
+                        border: 2px solid #999;
+                        width: 125px;
+                        display: block;
+                        margin: auto;
+                    }
+
+                    h5 {
+                        color: $white-color;
+                        font-size: 20px;
+                        text-align: center;
+                        margin: 0;
+                    }
+
+                    p {
+                        color: $white-color;
+                        margin: 0;
+                        font-size: 15px;
+                        font-weight: 600;
+                        text-align: center;
+                    }
+                }
+
+                .profile-footer {
+                    padding: 20px;
+
+                    .footer-social {
+                        span {
+                            color: $white-color;
+                            font-size: 15px;
+                            padding-left: 8px;
+                        }
+                    }
+
+                    .footer-info {
+                        span {
+                            color: $white-color;
+                            font-size: 15px;
+                            padding-left: 8px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.footer-content {
+    background-color: $bg-theme1;
+
+    .footer-item {
+        padding: 7px 0;
+
+        a {
+            color: $white-color;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding-bottom: 3px;
+        }
+
+        p {
+            margin-bottom: 0;
+            color: $white-color;
+            font-size: 14px;
+        }
+    }
+}
+
+html {
+    font-size: calc(100vw / 1600 * 100);
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: calc(100vw / 768 * 100);
+    }
+}
+
+body {
+    // min-height: 100vh;
+
+    font-size: 0.2rem;
+    background-color: #427d9d;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* input[type=radio] {
+    display: none;
+  } */
+.active .title {
+    color: #fff;
+    border-color: #427d9d;
+    background-color: #427d9d;
+}
+
+.active .title:after {
+    transform: rotate(180deg);
+}
+
+.active .content {
+    padding-bottom: 0.3rem;
+    height: auto;
+    opacity: 1;
+    background: #fff;
+    visibility: visible;
+    transition: all 0.3s, opacity 0.7s;
+}
+
+.item {
+    display: block;
+    background: #427d9d;
+    border-top: 1px solid #fff;
+    border-right: 1px solid #fff;
+    border-left: 1px solid #fff;
+}
+
+.title {
+    padding: 0.1rem 0.3rem;
+
+    color: #ddf2fd;
+
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title:after {
+    content: "▼";
+    display: inline-block;
+    font-size: 12px;
+}
+
+.content {
+    width: 100%;
+    padding: 0 0.3rem;
+    line-height: 1.6;
+    color: #427d9d;
+    border-width: 0 1px;
+    height: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s;
+
+    p {
+        height: 100%;
+        margin-bottom: 0;
+        text-align: center;
+    }
+}
+
+/* ------------------- */
+/* COMPANY INFORMATION */
+/* ------------------- */
+
+.company-info {
+    background: #fff;
+}
+
+.company-info h3,
+.company-info ul {
+    text-align: center;
+    margin: 0 0 1rem 0;
+}
+
+/* ------- */
+/* CONTACT */
+/* ------- */
+
+.contact {
+    background: #fff;
+    padding-top: 15px;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+/* ---- */
+/* FORM */
+/* ---- */
+
+.contact {
+    form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-gap: 20px;
+
+        label {
+            display: block;
+            text-align: left;
+            font-size: 17px;
+        }
+
+        input {
+            &::placeholder {
+                font-size: 16px;
+            }
+        }
+    }
+}
+
+.contact form p {
+    margin: 0;
+}
+
+.contact form .full {
+    grid-column: 1 / 3;
+}
+
+.contact form button,
+.contact form input,
+.contact form textarea {
+    width: 100%;
+    padding: 10px;
+    border: solid 1px $border-purple;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.contact form textarea {
+    resize: none;
+}
+
+.contact form button {
+    background: $bg-theme1;
+    border: 0;
+    color: #e4e4e4;
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.contact form button:hover,
+.contact form button:focus {
+    background: #3952a3;
+    color: #ffffff;
+    outline: 0;
+    transition: background-color 2s ease-out;
+    box-shadow: none;
+}
+
+/* ------------- */
+/* MEDIA QUERIES */
+/* ------------- */
+
+@media only screen and (min-width: 700px) {
+    .company-info {
+        border-radius: 4px 0 0 4px;
+    }
+
+    .contact {
+        border-radius: 0 4px 4px 0;
+    }
+
+    .company-info h3,
+    .company-info ul,
+    .brand {
+        text-align: left;
+    }
+}
+
+.contact-list {
+    padding-top: 20px;
+
+    margin-bottom: 0 !important;
+
+    li {
+        display: flex;
+        margin: 3px 0;
+
+        span {
+            font-size: 15px;
+            text-align: center;
+            display: inline-flex;
+
+            a {
+                text-align: justify;
+            }
+
+            svg {
+                padding-top: 5px;
+                padding-right: 10px;
+            }
+        }
+
+        &.list-border {
+            border-bottom: 1px dashed #d2d2d2;
+            margin-top: 1em;
+            margin-bottom: 1em;
+        }
+    }
+}
+
+// --------slider------------------------------------------------
+
+.slider {
+    button {
+        height: 47px;
+        position: absolute;
+        width: 26px;
+        background: #64390b;
+        opacity: 0.5;
+        display: block;
+
+        &:hover {
+            background: #64390b;
+            opacity: 0.5;
+        }
+
+        &.slick-prev {
+            left: 0;
+            z-index: 1;
+        }
+
+        &.slick-next {
+            right: 0;
+        }
+    }
+}
+
+.content {
+    &.slider-content {
+        padding: 0 !important;
+    }
+
+    .slick-slider {
+        padding-top: 20px;
+        padding-bottom: 20px;
+
+        .slick-slide {
+            margin-right: 10px;
+
+            margin-left: 10px;
+        }
+    }
+}
+
+.footer-item {
+    .qr-btn {
+        padding: 0 !important;
+        font-size: larger;
+
+        &:focus {
+            box-shadow: none;
+        }
+    }
+    .modal-header {
+        padding: 40px 52px 32px 0;
+
+        border-bottom: 0;
+
+        .btn-close {
+            &:focus {
+                box-shadow: none;
+            }
+        }
+    }
+   
+    .modal-title {
+        font-size: 25px;
+    }
+}
+
+#popup-slider {
+    max-width: 400px;
+    margin: 0 auto !important; /* Center the popup horizontally */
+    width: 100% !important;
+}
+
+#popup-slider img {
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+.fancybox-content {
+    max-width: 400px !important;
+}
+
+.popup-controls {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+    transform: translateY(-50%);
+}
+
+.popup-controls button {
+    background-color: rgba(255, 255, 255, 0.8);
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.fancybox-close-small{
+    color: black !important;
+}

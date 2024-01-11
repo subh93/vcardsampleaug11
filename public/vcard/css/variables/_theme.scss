@@ -1,0 +1,33 @@
+@import '../variables/global-theme';
+
+body{
+    color: $theme-color-1;
+    background-color: $theme-light;
+}
+.cover-img-sec{
+    .absolute-container{
+        .overlay-content {
+            .autho-thumb {
+                border-color: $theme-color-3;
+            }
+            .title-wrap {
+                h1 {
+                    color: $theme-white;
+                }
+                h2{
+                    color: $theme-white;
+                }
+            }
+        }
+    }
+}
+
+.main{
+    .main-menu {
+        li{
+            a{
+                
+            }
+        }
+    }
+}

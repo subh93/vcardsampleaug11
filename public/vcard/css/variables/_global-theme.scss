@@ -1,0 +1,39 @@
+//======================================|| IMPORT FONT FAMILY ||
+@font-face {
+    font-family: 'Roboto-Regular';
+    src: url('../../fonts/Roboto-Regular.ttf');
+    font-display: fallback;
+}
+@font-face {
+    font-family: 'Poppins-Regular';
+    src: url('../../fonts/Poppins-Regular.ttf');
+    font-display: fallback;
+}
+@font-face {
+    font-family: 'Roboto-Medium';
+    src: url('../../fonts/Roboto-Medium.ttf');
+    font-display: fallback;
+}
+@font-face {
+    font-family: 'Poppins-Medium';
+    src: url('../../fonts/Poppins-Medium.ttf');
+    font-display: fallback;
+}
+//======================================||
+
+//======================================|| GLOBAL VARIABLES ||
+$theme-font-1:'Roboto-Regular', sans-serif;
+$theme-font-2:'Poppins-Regular', sans-serif;
+$theme-font-3:'Roboto-Medium', sans-serif;
+$theme-font-4:'Poppins-Medium', sans-serif;
+//======================================||
+
+//======================================|| Colors ||
+$theme-color-1: #777777 !important;
+$theme-color-2: #070346 !important;
+$theme-color-3: #fd6151 !important;
+$theme-grey: #ddd !important;
+$theme-light: #e7f5f1 !important;
+$theme-white: #fff !important;
+$theme-dark: #000 !important;
+//======================================||

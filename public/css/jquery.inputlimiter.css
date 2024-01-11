@@ -1,0 +1,9 @@
+.limiterBox{
+	border:1px solid #CCC;
+	border-top:none;
+	background-color:#ffc;
+	padding:3px 6px;
+	font-size:12px;
+
+	width: 659px !important;
+}

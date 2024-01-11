@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Helpers\Common;
+use App\Models\Brand;
+use App\Models\Company;
+use App\Models\CompanyAssignUser;
+use App\Models\Menu;
+use App\Models\ProfileGroup;
+use App\Models\Service;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class ServiceController extends Controller
+{
+
+    public function index()
+    {
+        $key = ['id', 'icon', 'tittle', 'description'];
+        $user = Auth::user();
+        $company = CompanyAssignUser::select('company_id')->where('user_id', $user->id)->first();
+        if (empty($company)) {
+            return redirect('backend/dashboard')->with('error', 'Create company first');
+        }
+       
+        $id = session('group_id');
+        $group_id = ProfileGroup::select('id','temp_id')->where('id', $id)->where('user_id', $user->id)->first();
+        $menu = Menu::where('user_id', $user->id)->where('profile_group_id', $id)->where('temp_id',$group_id->temp_id)->pluck('menu_slug')->toArray();
+        if (empty($menu)) {
+            return redirect()->route('profile.index');
+        }
+        if (!in_array('service', $menu)) {
+            return redirect()->route('profile.index');
+        }
+        $services = Service::select($key)->where('user_id', $user->id)->where('profile_group_id', $group_id->id)->where('temp_id',$group_id->temp_id)->get();
+        $media_base_url = config('constants.media_base_url');
+        return view('profile.service', compact('services', 'user', 'media_base_url'));
+    }
+    public function update(Request $request)
+    {
+        $visibility = 1;
+        $user = Auth::user()->id;
+        $company = CompanyAssignUser::select('company_id')->where('user_id', $user)->first();
+        $sessionName = session('group_id');
+        $group_id = ProfileGroup::select('id','temp_id')->where('id', $sessionName)->first();
+        if (empty($company)) {
+            return redirect('backend/dashboard')->with('error', 'Create company first');
+        }
+
+        if (!empty($request->hidden)) {
+            $imgvalidate = 'nullable';
+        } else {
+            $imgvalidate = 'required';
+        }
+
+        $validate = $request->validate([
+            'logo' => $imgvalidate,
+            'description' => 'required|string|max:300',
+            'tittle' => 'required|string|max:100'
+        ]);
+
+        if (!empty($request->hidden)) {
+            $data = [];
+            if (!empty($validate['logo'])) {
+                $name = $validate['tittle'];
+                $image = $validate['logo'];
+                $imgae_name = Common::uploadImage($name, $image);
+                $data['icon'] = $imgae_name;
+            }
+            $data['tittle'] = $validate['tittle'];
+            $data['description'] = $validate['description'];
+            $service = Service::where('id', $request->hidden)->update($data);
+        } else {
+            $name = $validate['tittle'];
+            $image = $validate['logo'];
+            $imgae_name = Common::uploadImage($name, $image);
+            $data['icon'] = $imgae_name;
+
+            $service = Service::create([
+                'icon' => $imgae_name,
+                'tittle' => $validate['tittle'],
+                'description' => $validate['description'],
+                'user_id' => $user,
+                'company_id' => $company->company_id,
+                'profile_group_id' => $group_id->id,
+                'visibility' => $visibility,
+                'temp_id' => $group_id->temp_id,
+            ]);
+        }
+        if ($service) {
+            return redirect()->back()->with('success', 'Service Updated Successfully');
+        }
+    }
+
+    public function destroy($id)
+    {
+        $service = Service::find($id);
+        $service->delete();
+        if ($service) {
+            return redirect()->back()->with('success', 'Service deleted Successfully');
+        }
+    }
+
+    public function storeSetting(Request $request)
+    {
+        if (!empty($request->value)) {
+            Service::where('id', $request->id)->update(['visibility' => $request->value]);
+        }
+    }
+}

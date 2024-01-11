@@ -1,0 +1,55 @@
+//======================================|| BUTTONS MIXIN ||
+@mixin theme-btn-1{
+    font-weight: 400;
+    letter-spacing: 1px;
+    font-size: 14px !important;
+    background-color: #2d3c4b !important;
+    color: #d7d1c9 !important;
+    border: 1px solid #2d3c4b !important;
+    text-transform: uppercase;
+    &:hover{
+        background-color: #232f3b !important;
+        color: #d7d1c9 !important;
+        border: 1px solid #232f3b !important;
+        transition: $hover-transition;
+    }
+    @include sm-screen{
+        font-size: 12px !important;
+    }
+}
+@mixin theme-btn-2{
+    font-weight: 400;
+    letter-spacing: 1px;
+    font-size: 14px !important;
+    background-color: #d7d1c9 !important;
+    color: #2d3c4b !important;
+    border: 1px solid #d7d1c9 !important;
+    text-transform: uppercase;
+    &:hover{
+        background-color: #aca499 !important;
+        color: #2d3c4b !important;
+        border: 1px solid #aca499 !important;
+        transition: $hover-transition;
+    }
+    @include sm-screen{
+        font-size: 12px !important;
+    }
+}
+@mixin theme-btn-3{
+    font-weight: 400;
+    font-size: 14px !important;
+    background-color: #ffc107 !important;
+    color: #000000 !important;
+    border: 1px solid #ffc107 !important;
+    text-transform: uppercase;
+    &:hover{
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+        transition: $hover-transition;
+    }
+    @include sm-screen{
+        font-size: 12px !important;
+    }
+}
+//======================================||

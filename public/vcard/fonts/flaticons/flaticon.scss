@@ -1,0 +1,265 @@
+$flaticon-font: "flaticon";
+
+@font-face {
+    font-family: $flaticon-font;
+    src: url("./flaticon.ttf?b6c2149dcbb5797bc5cd0a48d6727589") format("truetype"),
+url("./flaticon.woff?b6c2149dcbb5797bc5cd0a48d6727589") format("woff"),
+url("./flaticon.woff2?b6c2149dcbb5797bc5cd0a48d6727589") format("woff2"),
+url("./flaticon.eot?b6c2149dcbb5797bc5cd0a48d6727589#iefix") format("embedded-opentype"),
+url("./flaticon.svg?b6c2149dcbb5797bc5cd0a48d6727589#flaticon") format("svg");
+}
+
+i[class^="flaticon-"]:before, i[class*=" flaticon-"]:before {
+    font-family: flaticon !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+$flaticon-map: (
+    "cargo-truck": "\f101",
+    "headphones": "\f102",
+    "safe": "\f103",
+    "tag": "\f104",
+    "facebook": "\f105",
+    "google-plus-logo": "\f106",
+    "twitter": "\f107",
+    "instagram": "\f108",
+    "youtube": "\f109",
+    "globe": "\f10a",
+    "placeholder": "\f10b",
+    "star": "\f10c",
+    "half-star": "\f10d",
+    "india-rupee-currency-symbol": "\f10e",
+    "settings": "\f10f",
+    "battery": "\f110",
+    "bike": "\f111",
+    "brake": "\f112",
+    "motorcycle": "\f113",
+    "clutch": "\f114",
+    "car": "\f115",
+    "wheel": "\f116",
+    "facebook-circular-logo": "\f117",
+    "foursquare": "\f118",
+    "appointment": "\f119",
+    "shield": "\f11a",
+    "no-charges": "\f11b",
+    "access": "\f11c",
+    "envelope": "\f11d",
+    "left-arrow-angle": "\f11e",
+    "right-arrow-angle": "\f11f",
+    "angle-arrow-down": "\f120",
+    "website": "\f121",
+    "facebook-logo": "\f122",
+    "tack-save-button": "\f123",
+    "phone-call": "\f124",
+    "location-arrow": "\f125",
+    "bing": "\f126",
+    "my-business": "\f127",
+    "yahoo": "\f128",
+    "map": "\f129",
+    "world": "\f12a",
+    "clock": "\f12b",
+    "share": "\f12c",
+    "rewind-double-arrows-angles": "\f12d",
+    "fast-forward-double-right-arrows": "\f12e",
+    "repairing-service": "\f12f",
+    "spring": "\f130",
+    "bike-1": "\f131",
+    "grid": "\f132",
+    "search": "\f133",
+    "sign": "\f134",
+    "location": "\f135",
+    "rating": "\f136",
+    "credit-card": "\f137",
+    "sports-car": "\f138",
+    "placeholder-1": "\f139",
+    "circles-loader": "\f13a",
+    "error-404": "\f13b",
+    "search-location": "\f13c",
+);
+
+.flaticon-cargo-truck:before {
+    content: map-get($flaticon-map, "cargo-truck");
+}
+.flaticon-headphones:before {
+    content: map-get($flaticon-map, "headphones");
+}
+.flaticon-safe:before {
+    content: map-get($flaticon-map, "safe");
+}
+.flaticon-tag:before {
+    content: map-get($flaticon-map, "tag");
+}
+.flaticon-facebook:before {
+    content: map-get($flaticon-map, "facebook");
+}
+.flaticon-google-plus-logo:before {
+    content: map-get($flaticon-map, "google-plus-logo");
+}
+.flaticon-twitter:before {
+    content: map-get($flaticon-map, "twitter");
+}
+.flaticon-instagram:before {
+    content: map-get($flaticon-map, "instagram");
+}
+.flaticon-youtube:before {
+    content: map-get($flaticon-map, "youtube");
+}
+.flaticon-globe:before {
+    content: map-get($flaticon-map, "globe");
+}
+.flaticon-placeholder:before {
+    content: map-get($flaticon-map, "placeholder");
+}
+.flaticon-star:before {
+    content: map-get($flaticon-map, "star");
+}
+.flaticon-half-star:before {
+    content: map-get($flaticon-map, "half-star");
+}
+.flaticon-india-rupee-currency-symbol:before {
+    content: map-get($flaticon-map, "india-rupee-currency-symbol");
+}
+.flaticon-settings:before {
+    content: map-get($flaticon-map, "settings");
+}
+.flaticon-battery:before {
+    content: map-get($flaticon-map, "battery");
+}
+.flaticon-bike:before {
+    content: map-get($flaticon-map, "bike");
+}
+.flaticon-brake:before {
+    content: map-get($flaticon-map, "brake");
+}
+.flaticon-motorcycle:before {
+    content: map-get($flaticon-map, "motorcycle");
+}
+.flaticon-clutch:before {
+    content: map-get($flaticon-map, "clutch");
+}
+.flaticon-car:before {
+    content: map-get($flaticon-map, "car");
+}
+.flaticon-wheel:before {
+    content: map-get($flaticon-map, "wheel");
+}
+.flaticon-facebook-circular-logo:before {
+    content: map-get($flaticon-map, "facebook-circular-logo");
+}
+.flaticon-foursquare:before {
+    content: map-get($flaticon-map, "foursquare");
+}
+.flaticon-appointment:before {
+    content: map-get($flaticon-map, "appointment");
+}
+.flaticon-shield:before {
+    content: map-get($flaticon-map, "shield");
+}
+.flaticon-no-charges:before {
+    content: map-get($flaticon-map, "no-charges");
+}
+.flaticon-access:before {
+    content: map-get($flaticon-map, "access");
+}
+.flaticon-envelope:before {
+    content: map-get($flaticon-map, "envelope");
+}
+.flaticon-left-arrow-angle:before {
+    content: map-get($flaticon-map, "left-arrow-angle");
+}
+.flaticon-right-arrow-angle:before {
+    content: map-get($flaticon-map, "right-arrow-angle");
+}
+.flaticon-angle-arrow-down:before {
+    content: map-get($flaticon-map, "angle-arrow-down");
+}
+.flaticon-website:before {
+    content: map-get($flaticon-map, "website");
+}
+.flaticon-facebook-logo:before {
+    content: map-get($flaticon-map, "facebook-logo");
+}
+.flaticon-tack-save-button:before {
+    content: map-get($flaticon-map, "tack-save-button");
+}
+.flaticon-phone-call:before {
+    content: map-get($flaticon-map, "phone-call");
+}
+.flaticon-location-arrow:before {
+    content: map-get($flaticon-map, "location-arrow");
+}
+.flaticon-bing:before {
+    content: map-get($flaticon-map, "bing");
+}
+.flaticon-my-business:before {
+    content: map-get($flaticon-map, "my-business");
+}
+.flaticon-yahoo:before {
+    content: map-get($flaticon-map, "yahoo");
+}
+.flaticon-map:before {
+    content: map-get($flaticon-map, "map");
+}
+.flaticon-world:before {
+    content: map-get($flaticon-map, "world");
+}
+.flaticon-clock:before {
+    content: map-get($flaticon-map, "clock");
+}
+.flaticon-share:before {
+    content: map-get($flaticon-map, "share");
+}
+.flaticon-rewind-double-arrows-angles:before {
+    content: map-get($flaticon-map, "rewind-double-arrows-angles");
+}
+.flaticon-fast-forward-double-right-arrows:before {
+    content: map-get($flaticon-map, "fast-forward-double-right-arrows");
+}
+.flaticon-repairing-service:before {
+    content: map-get($flaticon-map, "repairing-service");
+}
+.flaticon-spring:before {
+    content: map-get($flaticon-map, "spring");
+}
+.flaticon-bike-1:before {
+    content: map-get($flaticon-map, "bike-1");
+}
+.flaticon-grid:before {
+    content: map-get($flaticon-map, "grid");
+}
+.flaticon-search:before {
+    content: map-get($flaticon-map, "search");
+}
+.flaticon-sign:before {
+    content: map-get($flaticon-map, "sign");
+}
+.flaticon-location:before {
+    content: map-get($flaticon-map, "location");
+}
+.flaticon-rating:before {
+    content: map-get($flaticon-map, "rating");
+}
+.flaticon-credit-card:before {
+    content: map-get($flaticon-map, "credit-card");
+}
+.flaticon-sports-car:before {
+    content: map-get($flaticon-map, "sports-car");
+}
+.flaticon-placeholder-1:before {
+    content: map-get($flaticon-map, "placeholder-1");
+}
+.flaticon-circles-loader:before {
+    content: map-get($flaticon-map, "circles-loader");
+}
+.flaticon-error-404:before {
+    content: map-get($flaticon-map, "error-404");
+}
+.flaticon-search-location:before {
+    content: map-get($flaticon-map, "search-location");
+}

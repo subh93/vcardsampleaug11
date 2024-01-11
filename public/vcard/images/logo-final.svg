@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 26.0.3, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 800 500" style="enable-background:new 0 0 800 500;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#252A66;}
+	.st1{font-family:'Alba';}
+	.st2{font-size:289.5769px;}
+	.st3{letter-spacing:21;}
+	.st4{fill:#FAC113;}
+	
+		.st5{clip-path:url(#SVGID_00000026143522598665101730000017095026517951189652_);fill:url(#SVGID_00000169548644073985012830000001694210210112690083_);}
+	.st6{fill:#069AC8;}
+	.st7{fill:#010101;}
+	.st8{font-family:'AbeatbyKai';}
+	.st9{font-size:52.6614px;}
+</style>
+<g>
+	<g>
+		<text transform="matrix(1 0 0 1 34.9565 294.9546)"><tspan x="0" y="0" class="st0 st1 st2">lo  </tspan><tspan x="394.11" y="0" class="st0 st1 st2 st3"> </tspan><tspan x="503.57" y="0" class="st0 st1 st2">al</tspan></text>
+	</g>
+	<path class="st4" d="M499.42,339.07H300.96c-14.77,0-26.75-11.98-26.75-26.75V100.3c0-14.77,11.98-26.75,26.75-26.75h198.46
+		c14.77,0,26.75,11.98,26.75,26.75v212.02C526.17,327.1,514.2,339.07,499.42,339.07z"/>
+	<g>
+		<defs>
+			<path id="SVGID_1_" d="M297.01,203.35c0,33.87,18.33,63.44,45.63,79.34c13.56,7.9,29.32,12.42,46.14,12.42
+				c0.45,0,7.96-0.28,11.18-0.68c16.5-3.1,28.87-16.03,28.87-31.5v-38.17h-36.64v33.54c-1.13,0.08-2.27,0.11-3.41,0.11
+				c-10.97,0-21.21-3.21-29.8-8.76c-7.56-4.88-13.85-11.56-18.27-19.44c-4.46-7.95-6.99-17.11-6.99-26.87
+				c0-30.41,24.65-55.05,55.06-55.05c30.41,0,54.01,22.52,55.05,52.9c0.08,2.38,0.28,8.56,0.28,8.56l0.02,48.41
+				c0.21,20.44,16.48,36.94,36.54,36.95c1.12,0,4.16-0.01,4.54,0c1.71,0.06,3.48,0.06,5.33,0h9.17v-36.7h-19.18v-52.83h-0.03
+				c0.02-0.75,0.03-3.33,0.01-3.87c-0.86-49.92-41.6-90.13-91.74-90.13C338.09,111.59,297.01,152.67,297.01,203.35"/>
+		</defs>
+		
+			<linearGradient id="SVGID_00000171719104402377386030000004117620827820422840_" gradientUnits="userSpaceOnUse" x1="297.0121" y1="203.3726" x2="499.7159" y2="203.3726">
+			<stop  offset="0" style="stop-color:#069AC8"/>
+			<stop  offset="0.19" style="stop-color:#1F75A4"/>
+			<stop  offset="0.3801" style="stop-color:#235A8B"/>
+			<stop  offset="0.5617" style="stop-color:#24467A"/>
+			<stop  offset="0.7304" style="stop-color:#24376F"/>
+			<stop  offset="0.8815" style="stop-color:#252E68"/>
+			<stop  offset="1" style="stop-color:#252A66"/>
+		</linearGradient>
+		<use xlink:href="#SVGID_1_"  style="overflow:visible;fill:url(#SVGID_00000171719104402377386030000004117620827820422840_);"/>
+		<clipPath id="SVGID_00000000199311881202998470000011225338970949542300_">
+			<use xlink:href="#SVGID_1_"  style="overflow:visible;"/>
+		</clipPath>
+		
+			<linearGradient id="SVGID_00000075146339776128701340000011311436872495348874_" gradientUnits="userSpaceOnUse" x1="220.1951" y1="203.3795" x2="576.5329" y2="203.3795">
+			<stop  offset="0" style="stop-color:#069AC8"/>
+			<stop  offset="0.19" style="stop-color:#1F75A4"/>
+			<stop  offset="0.3801" style="stop-color:#235A8B"/>
+			<stop  offset="0.5617" style="stop-color:#24467A"/>
+			<stop  offset="0.7304" style="stop-color:#24376F"/>
+			<stop  offset="0.8815" style="stop-color:#252E68"/>
+			<stop  offset="1" style="stop-color:#252A66"/>
+		</linearGradient>
+		
+			<polygon style="clip-path:url(#SVGID_00000000199311881202998470000011225338970949542300_);fill:url(#SVGID_00000075146339776128701340000011311436872495348874_);" points="
+			576.53,153.13 453.85,379.99 220.2,253.63 342.88,26.77 		"/>
+	</g>
+	<g>
+		<polyline class="st0" points="412.79,197.36 410.64,225.83 407.29,225.83 405.15,197.36 		"/>
+		<circle class="st6" cx="409.12" cy="185.22" r="15.05"/>
+		<path class="st0" d="M409.12,175.66c7.37,0,13.49,5.3,14.78,12.3c0.16-0.89,0.26-1.81,0.26-2.75c0-8.31-6.74-15.05-15.05-15.05
+			c-8.31,0-15.05,6.74-15.05,15.05c0,0.94,0.1,1.86,0.26,2.75C395.63,180.97,401.75,175.66,409.12,175.66z"/>
+	</g>
+	<text transform="matrix(1 0 0 1 50.5972 407.8315)" class="st7 st8 st9">Unified Location Intelligence</text>
+</g>
+</svg>

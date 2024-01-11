@@ -1,0 +1,254 @@
+@font-face {
+  font-family: "flaticon";
+  src: url("./flaticon.ttf?b6c2149dcbb5797bc5cd0a48d6727589") format("truetype"), url("./flaticon.woff?b6c2149dcbb5797bc5cd0a48d6727589") format("woff"), url("./flaticon.woff2?b6c2149dcbb5797bc5cd0a48d6727589") format("woff2"), url("./flaticon.eot?b6c2149dcbb5797bc5cd0a48d6727589#iefix") format("embedded-opentype"), url("./flaticon.svg?b6c2149dcbb5797bc5cd0a48d6727589#flaticon") format("svg");
+}
+i[class^=flaticon-]:before, i[class*=" flaticon-"]:before {
+  font-family: flaticon !important;
+  font-style: normal;
+  font-weight: normal !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.flaticon-cargo-truck:before {
+  content: "\f101";
+}
+
+.flaticon-headphones:before {
+  content: "\f102";
+}
+
+.flaticon-safe:before {
+  content: "\f103";
+}
+
+.flaticon-tag:before {
+  content: "\f104";
+}
+
+.flaticon-facebook:before {
+  content: "\f105";
+}
+
+.flaticon-google-plus-logo:before {
+  content: "\f106";
+}
+
+.flaticon-twitter:before {
+  content: "\f107";
+}
+
+.flaticon-instagram:before {
+  content: "\f108";
+}
+
+.flaticon-youtube:before {
+  content: "\f109";
+}
+
+.flaticon-globe:before {
+  content: "\f10a";
+}
+
+.flaticon-placeholder:before {
+  content: "\f10b";
+}
+
+.flaticon-star:before {
+  content: "\f10c";
+}
+
+.flaticon-half-star:before {
+  content: "\f10d";
+}
+
+.flaticon-india-rupee-currency-symbol:before {
+  content: "\f10e";
+}
+
+.flaticon-settings:before {
+  content: "\f10f";
+}
+
+.flaticon-battery:before {
+  content: "\f110";
+}
+
+.flaticon-bike:before {
+  content: "\f111";
+}
+
+.flaticon-brake:before {
+  content: "\f112";
+}
+
+.flaticon-motorcycle:before {
+  content: "\f113";
+}
+
+.flaticon-clutch:before {
+  content: "\f114";
+}
+
+.flaticon-car:before {
+  content: "\f115";
+}
+
+.flaticon-wheel:before {
+  content: "\f116";
+}
+
+.flaticon-facebook-circular-logo:before {
+  content: "\f117";
+}
+
+.flaticon-foursquare:before {
+  content: "\f118";
+}
+
+.flaticon-appointment:before {
+  content: "\f119";
+}
+
+.flaticon-shield:before {
+  content: "\f11a";
+}
+
+.flaticon-no-charges:before {
+  content: "\f11b";
+}
+
+.flaticon-access:before {
+  content: "\f11c";
+}
+
+.flaticon-envelope:before {
+  content: "\f11d";
+}
+
+.flaticon-left-arrow-angle:before {
+  content: "\f11e";
+}
+
+.flaticon-right-arrow-angle:before {
+  content: "\f11f";
+}
+
+.flaticon-angle-arrow-down:before {
+  content: "\f120";
+}
+
+.flaticon-website:before {
+  content: "\f121";
+}
+
+.flaticon-facebook-logo:before {
+  content: "\f122";
+}
+
+.flaticon-tack-save-button:before {
+  content: "\f123";
+}
+
+.flaticon-phone-call:before {
+  content: "\f124";
+}
+
+.flaticon-location-arrow:before {
+  content: "\f125";
+}
+
+.flaticon-bing:before {
+  content: "\f126";
+}
+
+.flaticon-my-business:before {
+  content: "\f127";
+}
+
+.flaticon-yahoo:before {
+  content: "\f128";
+}
+
+.flaticon-map:before {
+  content: "\f129";
+}
+
+.flaticon-world:before {
+  content: "\f12a";
+}
+
+.flaticon-clock:before {
+  content: "\f12b";
+}
+
+.flaticon-share:before {
+  content: "\f12c";
+}
+
+.flaticon-rewind-double-arrows-angles:before {
+  content: "\f12d";
+}
+
+.flaticon-fast-forward-double-right-arrows:before {
+  content: "\f12e";
+}
+
+.flaticon-repairing-service:before {
+  content: "\f12f";
+}
+
+.flaticon-spring:before {
+  content: "\f130";
+}
+
+.flaticon-bike-1:before {
+  content: "\f131";
+}
+
+.flaticon-grid:before {
+  content: "\f132";
+}
+
+.flaticon-search:before {
+  content: "\f133";
+}
+
+.flaticon-sign:before {
+  content: "\f134";
+}
+
+.flaticon-location:before {
+  content: "\f135";
+}
+
+.flaticon-rating:before {
+  content: "\f136";
+}
+
+.flaticon-credit-card:before {
+  content: "\f137";
+}
+
+.flaticon-sports-car:before {
+  content: "\f138";
+}
+
+.flaticon-placeholder-1:before {
+  content: "\f139";
+}
+
+.flaticon-circles-loader:before {
+  content: "\f13a";
+}
+
+.flaticon-error-404:before {
+  content: "\f13b";
+}
+
+.flaticon-search-location:before {
+  content: "\f13c";
+}/*# sourceMappingURL=flaticon.css.map */

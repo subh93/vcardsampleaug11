@@ -170,6 +170,7 @@ return [
         App\Providers\RouteServiceProvider::class,
         Spatie\Permission\PermissionServiceProvider::class,
         Illuminate\Redis\RedisServiceProvider::class,
+        Illuminate\Validation\ValidationServiceProvider::class,
     ])->toArray(),
 
     /*
@@ -187,6 +188,7 @@ return [
         // 'Example' => App\Facades\Example::class,
         'Redis' => Illuminate\Support\Facades\Redis::class,
         'RedisManager' => Illuminate\Support\Facades\Redis::class,
+        'Validator' => Illuminate\Support\Facades\Validator::class,
     ])->toArray(),
 
 ];

@@ -26,40 +26,50 @@
                     @csrf
                     <div id="success-alert">
                         @if (Session::has('message'))
-                            <p class="alert {{ Session::get('alert-class', 'alert-warning') }}">
-                                {{ Session::get('message') }}</p>
+                        <p class="alert {{ Session::get('alert-class', 'alert-warning') }}">
+                            {{ Session::get('message') }}
+                        </p>
                         @endif
                     </div>
                     <div class="form-group has-feedback">
                         <span class="fa fa-envelope form-control-feedback"> Email Id</span>
-                        <input id="email" type="email"
-                            class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email"
-                            value="{{ old('email') }}" required autofocus>
+                        <input id="email" type="email" class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email" value="{{ old('email') }}" required autofocus>
                         @if ($errors->has('email'))
-                            <span class="invalid-feedback" role="alert">
-                                <strong>{{ $errors->first('email') }}</strong>
-                            </span>
+                        <span class="invalid-feedback" role="alert">
+                            <strong>{{ $errors->first('email') }}</strong>
+                        </span>
                         @endif
                     </div>
                     <div class="form-group has-feedback">
                         <span class="fa fa-lock form-control-feedback"> Password</span>
-                        <input id="password" type="password"
-                            class="form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" name="password"
-                            required>
+                        <input id="password" type="password" class="form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" name="password" required>
 
                         @if ($errors->has('password'))
-                            <span class="invalid-feedback" role="alert">
-                                <strong>{{ $errors->first('password') }}</strong>
-                            </span>
+                        <span class="invalid-feedback" role="alert">
+                            <strong>{{ $errors->first('password') }}</strong>
+                        </span>
                         @endif
                     </div>
+
+                    @if(env('GOOGLE_RECAPTCHA_KEY'))
+                    <div class="form-group row">
+                        <div class="col-md-12 offset-md-12">
+                            <div class="g-recaptcha" data-sitekey="{{ env('GOOGLE_RECAPTCHA_KEY') }}">
+                            </div>
+                            <span id="recapcha-error1" class="font-12 text text-danger" style=""></span>
+                            @error("g-recaptcha-response")
+                            <span class="invalid-feedback d-block" role="alert">
+                                <strong>{{ $message }}</strong>
+                            </span>
+                            @enderror
+                        </div>
+                    </div>
+                    @endif
                     <div class="row justify-content-between">
                         <div class="col-4">
-                            <button type="submit" class="btn btn-primary btn-block btn-flat">Sign In</button>
+                            <button type="submit" onclick="validateLogin(this);" class="btn btn-primary btn-block btn-flat">Sign In</button>
                         </div>
-                        <!-- <div class="col-4">
-                            <a href="{{route('register')}}" class="btn btn-danger btn-block btn-flat">Register</a>
-                        </div> -->
+
                     </div>
                     <!-- <div class="col-md-8 offset-md-4">
                     @if (Route::has('password.request'))
@@ -77,6 +87,7 @@
         <script src="{{ URL::asset('plugins/jquery/jquery.min.js') }}"></script>
         <script src="{{ URL::asset('plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
         <script src="{{ URL::asset('plugins/iCheck/icheck.min.js') }}"></script>
+        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
         <script>
             $(function() {
                 $('input').iCheck({
@@ -90,6 +101,25 @@
             $("#success-alert").fadeTo(1700, 450).slideUp(400, function() {
                 $("#success-alert").slideUp(500);
             });
+        </script>
+        <script>
+            function validateLogin(curr) {
+                var rcres = grecaptcha.getResponse();
+                if ($(curr).closest('form').valid() != true) {
+                    return false;
+                } else if (rcres.length) {
+                    $('#recapcha-error1').css('display', 'none');
+                    $('#recapcha-error1').text('');
+                    $(curr).closest('form').submit();
+                } else {
+                    $('#recapcha-error1').css('display', 'block');
+                    $('#recapcha-error1').text('Please check recaptcha');
+                    return false;
+                }
+            }
+        </script>
+        <script type="text/javascript">
+            var login_route = '{{ route("login") }}';
         </script>
 </body>
 

@@ -47,7 +47,7 @@ class LoginController extends Controller
         $this->validate($request, [
             $this->username() => 'required',
             'password' => 'required',
-            //            'g-recaptcha-response' => 'required|recaptcha'
+            'g-recaptcha-response' => 'required|recaptcha'
         ]);
         $credentials = $request->only('email', 'password');
         if (Auth::attempt($credentials)) {

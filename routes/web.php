@@ -15,6 +15,9 @@
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/register', function () {
+    return redirect(route('login'));
+});
 
 Route::get('/', function () {
     return redirect(route('login'));
@@ -25,7 +28,7 @@ Route::get('getstates', [App\Http\Controllers\VcardController::class, 'getstates
 
 Route::post('reg', [App\Http\Controllers\RegistrationController::class, 'emailotp'])->name('reg');
 
-Auth::routes(['reset' => false]);
+Auth::routes(['reset' => false,'register'=>false]);
 
 // Route::get('visiting/vcard/{id}/{groupid}/{name}', [App\Http\Controllers\VcardController::class, 'index'])->name('visiting.card');
 

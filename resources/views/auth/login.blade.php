@@ -57,9 +57,9 @@
                         <div class="col-4">
                             <button type="submit" class="btn btn-primary btn-block btn-flat">Sign In</button>
                         </div>
-                        <div class="col-4">
+                        <!-- <div class="col-4">
                             <a href="{{route('register')}}" class="btn btn-danger btn-block btn-flat">Register</a>
-                        </div>
+                        </div> -->
                     </div>
                     <!-- <div class="col-md-8 offset-md-4">
                     @if (Route::has('password.request'))
@@ -68,9 +68,9 @@
                                 </a>
                     @endif
                     </div> -->
-                    <div class="col-md-8 offset-md-7">
+                    <!-- <div class="col-md-8 offset-md-7">
                         <a href="{{ url('forgot-password') }}">Forgot password</a>
-                    </div>
+                    </div> -->
                 </form>
             </div>
         </div>

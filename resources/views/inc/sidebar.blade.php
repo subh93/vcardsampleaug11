@@ -37,7 +37,7 @@
                         <p>Manage Profile</p>
                     </a>
                 </li> -->
-                @if((auth()->user()->role_id == 1))
+                @if((auth()->user()->hasRole('Super Admin')))
                 <li class="nav-item has-treeview {{Route::is('group.*') || Route::is('users.*') || Route::is('roles.*') || Route::is('permissions.*') ? "menu-open" : "" }}">
                     <a href="#" class="nav-link {{ Route::is('group.*') || Route::is('users.*') || Route::is('roles.*') || Route::is('permissions.*') ? "active" : "" }}">
                         <i class="nav-icon fas fa-copy"></i>

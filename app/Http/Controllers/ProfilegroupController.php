@@ -17,7 +17,7 @@ class ProfilegroupController extends Controller
     public function index(Request $request)
     {
 
-        $key = ['id', 'profile_name', 'company_id', 'default','default_profile','status','temp_id'];
+        $key = ['id', 'profile_name', 'company_id', 'default','default_profile','status','temp_id','profile_slug','hostname','brand_id'];
         $user = Auth::user();
         $company =  CompanyAssignUser::select('company_id')->where('user_id', $user->id)->first();
         if (empty($company)) {

@@ -27,12 +27,19 @@ use Illuminate\Support\Facades\DB;
 class VcardController extends Controller
 {
 
-    public function index(Request $request, $id, $groupid, $name)
+    public function index(Request $request,$slug)
     {
-        $user_name  = $name;
-        $user_id = $id;
+
+        $whereSlug[] = ['profile_slug','=',$slug];
+        $profilegrp = ProfileGroup::select('id','profile_slug','user_id')->where($whereSlug)->get()->first();
+        if(empty($profilegrp)) {
+            abort(404);
+        }
+        $groupid = $profilegrp->id;
+        $user_id = $profilegrp->user_id;
+        
         $user = User::join('user_translations', 'user_translations.user_id', '=', 'users.id')
-            ->where(['users.id' => $id, 'user_translations.slug' => $user_name, 'user_translations.user_id' => $user_id])->first();
+            ->where(['users.id' => $user_id,'user_translations.user_id' => $user_id])->first();
         if (empty($user)) {
             abort(404);
         }

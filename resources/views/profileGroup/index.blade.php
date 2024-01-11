@@ -54,7 +54,7 @@
                                     </label><br>
                                 </div>
                                 <div style="cursor: pointer;" title="Preview">
-                                    <a href="{{ route('visiting.card', ['id' => $user->id, 'groupid' => $comp->id, 'name' => $user->slug ]) }}" target="_blank" class="btn btn-sm btn-dark"><i class="fa fa-eye"></i>
+                                    <a href="{{ route('visiting.card', ['name' => $comp->profile_slug ]) }}" target="_blank" class="btn btn-sm btn-dark"><i class="fa fa-eye"></i>
                                         Visiting Card</a>
                                 </div>
                             </div>

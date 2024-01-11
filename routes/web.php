@@ -27,7 +27,9 @@ Route::post('reg', [App\Http\Controllers\RegistrationController::class, 'emailot
 
 Auth::routes(['reset' => false]);
 
-Route::get('visiting/vcard/{id}/{groupid}/{name}', [App\Http\Controllers\VcardController::class, 'index'])->name('visiting.card');
+// Route::get('visiting/vcard/{id}/{groupid}/{name}', [App\Http\Controllers\VcardController::class, 'index'])->name('visiting.card');
+
+Route::get('/{name}', [App\Http\Controllers\VcardController::class, 'index'])->name('visiting.card');
 
 Route::get('visiting/vcard/{id}/{name}', [App\Http\Controllers\VcardController::class, 'default'])->name('default-vistingcard');
 

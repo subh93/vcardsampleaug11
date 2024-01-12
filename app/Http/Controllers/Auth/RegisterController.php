@@ -76,6 +76,7 @@ class RegisterController extends Controller
             'user_id' => $user->id,
             'default_profile' => $val,
             'status' => $val,
+            'profile_slug' => $user->slug,
         ]);
         $temp = Template::create([
             'user_id' => $user->id,

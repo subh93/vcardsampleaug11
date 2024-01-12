@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\Common;
 use App\Models\Profile;
+use App\Models\ProfileGroup;
+use App\Models\Template;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\UserTranslation;
@@ -68,6 +71,7 @@ class UserController extends Controller
 
         $input = $request->all();
         $input['password'] = Hash::make($input['password']);
+        $input['slug']     = Common::slugify($input['name']);
         $input['created_by'] = auth()->user()->id;
         $input['updated_by'] = auth()->user()->id;
         if(auth()->user()->hasRole('Agent')) {
@@ -77,6 +81,24 @@ class UserController extends Controller
         $user->assignRole($request->input('roles'));
         $all_permissions = $user->getAllPermissions()->pluck('name')->toArray();
         $user->givePermissionTo($all_permissions);
+
+        $val = 1;
+        $group = ProfileGroup::create([
+            'profile_name' => 'Default',
+            'user_id' => $user->id,
+            'default_profile' => $val,
+            'status' => $val,
+            'profile_slug' => $user->slug,
+        ]);
+
+        $temp = Template::create([
+            'user_id' => $user->id,
+            'profile_id' => $group->id,
+            'template' => 'basic',
+        ]);
+         ProfileGroup::where('id',$group->id)->update([
+            'temp_id' => $temp->id,
+        ]);
         return redirect()->route('users.index')
                         ->with('success','User created successfully');
     }

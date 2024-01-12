@@ -31,6 +31,8 @@ class BackendController extends Controller
         $company_id = '';
         $user = auth()->user()->id;
         $cum =  CompanyAssignUser::select('company_id')->where('user_id', $user)->get();
+        if(auth()->user()->hasRole('Client'))
+        {
         foreach ($cum as $assignment) {
             $company = Company::where('id', $assignment->company_id)->first();
         
@@ -44,7 +46,12 @@ class BackendController extends Controller
         $profiles = ProfileGroup::select('id')->where('user_id', $user)->count();
         
         $card = Card::select('id')->where('user_id', $user)->count();
-
+        }
+       else{
+        $company = Company::count();
+        $profiles = ProfileGroup::count();
+        $card = Card::count();
+       }
         return view('backend.index', compact('company_id','company','profiles','card'));
     }
 

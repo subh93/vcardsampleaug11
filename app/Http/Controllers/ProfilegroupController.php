@@ -20,8 +20,10 @@ class ProfilegroupController extends Controller
         $key = ['id', 'profile_name', 'company_id', 'default','default_profile','status','temp_id','profile_slug','hostname','brand_id'];
         $user = Auth::user();
         $company =  CompanyAssignUser::select('company_id')->where('user_id', $user->id)->first();
-        if (empty($company)) {
-            return redirect('backend/dashboard')->with('error', 'Create company first');
+        if(auth()->user()->hasRole('Client')){
+            if (empty($company)) {
+                return redirect('backend/dashboard')->with('error', 'Create company first');
+            }
         }
         $where = $data = [];
         if (!empty($request['profile_name'])) {

@@ -24,10 +24,12 @@
         </div>
         @endif
     </div>
+    @if((auth()->user()->hasRole('Client')))
     @if (empty($company_id) && !is_numeric($company_id))
     <div class="alert alert-warning alert-dismissible fade show" role="alert">
         <strong>Please Create Company! To Create <a href="{{ route('company.create') }}" class="btn btn-sm btn-success" style="text-decoration:none">Click Here</a></strong>
     </div>
+    @endif
     @endif
 </div>
 <div class="content">

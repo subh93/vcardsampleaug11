@@ -21,9 +21,10 @@ class ActivityController extends Controller
     {
         $where = [];
         $company = CompanyAssignUser::select('company_id')->where('user_id', auth()->user()->id)->first();
-        
+        if(auth()->user()->hasRole('Client')){
         if (empty($company)) {
             return redirect('backend/dashboard')->with('error', 'Create company first');
+        }
         }
         $where[] = ['user_id','=',auth()->user()->id];
         $activities = Activity::where($where)->latest()->paginate(10);

@@ -24,11 +24,11 @@ class ClientController extends Controller
       
         $id = session('group_id');
         $group_id = ProfileGroup::select('id','temp_id')->where('id', $id)->where('user_id', $user->id)->first();
-        $menu = Menu::where('user_id', $user->id)->where('profile_group_id', $id)->where('temp_id', $group_id->temp_id)->pluck('menu_slug')->toArray();
+        $menu = Menu::where('user_id', $user->id)->where('profile_group_id', $id)->where('temp_id', $group_id->temp_id)->pluck('module')->toArray();
         if (empty($menu)) {
             return redirect()->route('profile.index');
         }
-        if (!in_array('client', $menu)) {
+        if (!in_array('Client', $menu)) {
             return redirect()->route('profile.index');
         }
         $clients = Client::select($key)->where('user_id', $user->id)->where('profile_group_id', $group_id->id)->where('temp_id', $group_id->temp_id)->get();

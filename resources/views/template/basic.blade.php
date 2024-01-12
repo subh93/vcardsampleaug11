@@ -165,7 +165,7 @@
                             <div class="vcard-profile-pic qr-img text-center">
                                 @php
                                     $group_id = session('group_id');
-                                    $qr = request('id') .'_'.$group_id. '_QRCode.png';
+                                    $qr = $user_id .'_'.$group_id. '_QRCode.png';
                                     $url = $media_base_url . 'digital/card/qr/' . $qr;
                                     $qrcode = App\Helpers\Common::isValidUrl($url);
                                 @endphp

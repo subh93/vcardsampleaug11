@@ -135,7 +135,7 @@
                                                             $group_id = session('group_id');
                                                             $media_url = $user_id.'_'.$group_id;
                                                             $qr = $media_url.'_QRCode.png';
-
+                                                            
                                                             @endphp
                                                             <img src="{{ $media_base_url . 'digital/card/qr/' . $qr }}" alt="" style="width: 80px">
                                                         </div>

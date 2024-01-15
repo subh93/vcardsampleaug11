@@ -4,6 +4,7 @@ $media_base_url = config('constants.media_base_url');
 $session = session('group_id');
 $desigination = App\Models\Desigination::select('desigination')->where('user_id', auth()->user()->id)->where('group_id', $session)->first();
 $pro = App\Models\ProfileGroup::where('id',$session)->first();
+
 $temp = App\Models\Template::select('template')->where('id',$pro->temp_id)->first();
 $comp = App\Models\CompanyAssignUser::where('user_id', auth()->user()->id)->pluck('company_id');
 $company = App\Models\Company::whereIn('id', $comp)->get();
@@ -16,8 +17,8 @@ $company = App\Models\Company::whereIn('id', $comp)->get();
     <ul>
         @foreach ($errors->all() as $error)
         <li>{{ $error }}</li>
-        @endforeach
-    </ul>
+@endforeach
+</ul>
 </div>
 @endif
 --}}
@@ -86,7 +87,7 @@ $company = App\Models\Company::whereIn('id', $comp)->get();
                                                 </div>
                                                 <div class="card-footer">
                                                     <div style="text-align: center;">
-                                                        <input type="radio" class="template-radio" id="template1" name="template" value="basic"{{ ($temp->template =="basic") ? "checked" : "" }} data-modal-target="#myModal">
+                                                        <input type="radio" class="template-radio" id="template1" name="template" value="basic" {{ ($temp->template =="basic") ? "checked" : "" }} data-modal-target="#myModal">
                                                         <label for="template1">
                                                             <h5>Basic</h5>
                                                         </label><br>
@@ -169,6 +170,11 @@ $company = App\Models\Company::whereIn('id', $comp)->get();
     </div>
     <hr>
     <div class="row" style="justify-content: space-between;">
+        <div class="col-4 text-left">Url Name</div>
+        <div class="col-8 text-left">{{ucwords($pro->profile_slug ??"")}}</div>
+    </div>
+    <hr>
+    <div class="row" style="justify-content: space-between;">
         <div class="col-4 text-left">Status</div>
         <div class="col-8 text-left"> @if ($pro->status == 1)
             <span class="badge badge-success">Active</span>
@@ -218,6 +224,11 @@ $company = App\Models\Company::whereIn('id', $comp)->get();
             <input type="text" name="profile_name" id="name" placeholder="Name" value="{{ old('profile_name') ?? $pro->profile_name }}" class="form-control col-8">
         </div>
         <hr>
+        <div class="row text-left mt-3">
+            <div class="col-4">Url Name</div>
+            <input type="text" name="url_name" id="name" placeholder="URL Name" value="{{old('url_name')?? $profile->profile_slug??""}}" class="form-control col-8">
+        </div>
+        <hr>
         <div class="row text-left">
             <div class="col-5 mb-1">Select Company </div>
             <select name='company_id[]' id="company" class="form-control col-8  select2" multiple>
@@ -243,7 +254,6 @@ $company = App\Models\Company::whereIn('id', $comp)->get();
     </form>
 </div>
 <script>
-    
     function editfunction() {
         $(".profile").hide();
         $(".edit").css("display", "block");

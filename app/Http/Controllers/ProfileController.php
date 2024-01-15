@@ -304,8 +304,7 @@ class ProfileController extends Controller
     public function genrateQrCode()
     {
         $group_id = session('group_id');
-        $user = auth()->user();
-        $profilegrp = ProfileGroup::select('profile_slug')->where('user_id',$user->id)->where('id',$group_id)->first();
+        $profilegrp = ProfileGroup::select('profile_slug','user_id')->where('id',$group_id)->first();
       
         $png = QrCode::format('png')->size(250)->generate(route('visiting.card', ['name' => $profilegrp->profile_slug]));
         $qr = imagecreatefrompng('data:image/png;base64,' . base64_encode($png));

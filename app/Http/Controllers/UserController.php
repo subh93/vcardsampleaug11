@@ -87,8 +87,7 @@ class UserController extends Controller
             'profile_name' => 'Default',
             'user_id' => $user->id,
             'default_profile' => $val,
-            'status' => $val,
-            'profile_slug' => $user->slug,
+            'status' => $val
         ]);
 
         $temp = Template::create([
@@ -96,8 +95,15 @@ class UserController extends Controller
             'profile_id' => $group->id,
             'template' => 'basic',
         ]);
+        $existingProfile = ProfileGroup::where('profile_slug', $user->slug)->first();
+        if ($existingProfile) {
+            $newSlug = $user->slug.'_'.$group->id;
+        } else {
+            $newSlug = $user->slug;
+        }
          ProfileGroup::where('id',$group->id)->update([
             'temp_id' => $temp->id,
+            'profile_slug' => $newSlug
         ]);
         return redirect()->route('users.index')
                         ->with('success','User created successfully');

@@ -67,8 +67,15 @@ class ProfilegroupController extends Controller
             'profile_group_id' => $data->id,
             'temp_id' => $temp->id,
         ]);
+        $existingProfile = ProfileGroup::where('profile_slug', auth()->user()->slug)->first();
+        if ($existingProfile) {
+            $newSlug = auth()->user()->slug.'_'.$data->id;
+        } else {
+            $newSlug = auth()->user()->slug;
+        }
         ProfileGroup::where('id',$data->id)->update([
-            'temp_id' => $temp->id
+            'temp_id' => $temp->id,
+            'profile_slug' => $newSlug
         ]);
         
 

@@ -93,13 +93,15 @@
                                         <div class="col-3"><strong>Qr code</strong></div>
                                         <div class="col-7">
                                             @php
-                                            $user_id = auth()->user()->id;
                                             $group_id = session('group_id');
-                                            $media_url = $user_id.'_'.$group_id;
-                                            $qr = $media_url.'_QRCode.png';
+                                            $user_id = auth()->user()->id;
+                                            $profilegrp = App\Models\ProfileGroup::select('profile_slug')->where('user_id',$user_id)        ->where('id',$group_id)->first();
+                                            $qr = $profilegrp->profile_slug. '_QRCode.png';
+                                            $url = $media_base_url . 'digital/card/qr/' . $qr;
+                                            $qrcode = App\Helpers\Common::isValidUrl($url);
                                             @endphp
-                                            @if(!empty($qr))
-                                            <img src="{{ $media_base_url . 'digital/card/qr/' . $qr ?? '' }}" id="" alt="Loqal QR Code" style="width: 100px" />
+                                            @if(!empty($qrcode == 200))
+                                            <img src="{{ $url ?? '' }}" id="" alt="Loqal QR Code" style="width: 100px" />
                                             @endif
                                         </div>
                                         <div class="col-2">

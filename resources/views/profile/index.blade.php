@@ -131,13 +131,15 @@
                                                         </div>
                                                         <div class="mt-3">
                                                             @php
-                                                            $user_id = auth()->user()->id;
                                                             $group_id = session('group_id');
-                                                            $media_url = $user_id.'_'.$group_id;
-                                                            $qr = $media_url.'_QRCode.png';
+                                                            $user_id = auth()->user()->id;
+                                                            $profilegrp = App\Models\ProfileGroup::select('profile_slug')->where('user_id',                $user_id)        ->where('id',$group_id)->first();
+                                                            $qr = $profilegrp->profile_slug. '_QRCode.png';
+                                                            $url = $media_base_url . 'digital/card/qr/' . $qr;
+                                                            $qrcode = App\Helpers\Common::isValidUrl($url);
                                                             
                                                             @endphp
-                                                            <img src="{{ $media_base_url . 'digital/card/qr/' . $qr }}" alt="" style="width: 80px">
+                                                            <img src="{{ $url ?? ''}}" alt="" style="width: 80px">
                                                         </div>
                                                     </div>
                                                 </div>

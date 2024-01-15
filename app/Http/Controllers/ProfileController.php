@@ -305,12 +305,14 @@ class ProfileController extends Controller
     {
         $group_id = session('group_id');
         $user = auth()->user();
-        $png = QrCode::format('png')->size(250)->generate(route('visiting.card', ['id' => $user->id, 'groupid' => $group_id, 'name' => $user->slug]));
+        $profilegrp = ProfileGroup::select('profile_slug')->where('user_id',$user->id)->where('id',$group_id)->first();
+      
+        $png = QrCode::format('png')->size(250)->generate(route('visiting.card', ['name' => $profilegrp->profile_slug]));
         $qr = imagecreatefrompng('data:image/png;base64,' . base64_encode($png));
-        imagepng($qr, public_path('img/qrcode/' . $user->id . '_' . $group_id . '_QRCode.png'));
-        $filePath = 'locomedia/digital/card/qr/' . $user->id . '_' . $group_id . '_QRCode.png';
+        imagepng($qr, public_path('img/qrcode/' . $profilegrp->profile_slug . '_QRCode.png'));
+        $filePath = 'locomedia/digital/card/qr/' . $profilegrp->profile_slug . '_QRCode.png';
 
-        $path = Storage::disk('s3')->put($filePath, file_get_contents(public_path('img/qrcode/' . $user->id . '_' . $group_id . '_QRCode.png')));
+        $path = Storage::disk('s3')->put($filePath, file_get_contents(public_path('img/qrcode/' . $profilegrp->profile_slug . '_QRCode.png')));
         $path = Storage::disk('s3')->url($path);
         return 'true';
     }

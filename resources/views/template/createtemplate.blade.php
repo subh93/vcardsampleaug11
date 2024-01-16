@@ -346,8 +346,8 @@
                                         @if (!empty($visibility) && $visibility->qrcode_visibility == 1)
                                         <div class="modal-body">
                                             @php
-                                            $group_id = session('group_id');
-                                            $qr = $user_id .'_'.$group_id. '_QRCode.png';
+                                            $profilegrp = App\Models\ProfileGroup::select('profile_slug')->where('user_id',$user_id)->where('id',$groupid)->first();
+                                            $qr = $profilegrp->profile_slug. '_QRCode.png';
                                             $url = $media_base_url . 'digital/card/qr/' . $qr;
                                             $qrcode = App\Helpers\Common::isValidUrl($url);
                                             @endphp

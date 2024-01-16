@@ -70,7 +70,7 @@
                                             </div>
                                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mb-1">
                                                 <label for=""><strong>Name:</strong></label>
-                                                <input type="text" id="doc_name" name="name" class="form-control" placeholder="Add Tittle" style="padding: 3px;" required>
+                                                <input type="text" id="doc_name" name="name" class="form-control" placeholder="Add Tittle" style="padding: 3px;" value="{{old('name')}}" required>
                                             </div>
                                             <input type="hidden" name="hidden" id="image_id" class="form-control " value="" style="padding: 3px;">
                                         </div>

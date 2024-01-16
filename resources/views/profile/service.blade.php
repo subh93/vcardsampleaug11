@@ -70,11 +70,11 @@
                                             </div>
                                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mb-2">
                                                 <label for=""><strong>Tittle:</strong></label>
-                                                <input type="text" id="img_name" name="tittle" class="form-control mt-1" placeholder="Add Tittle" style="padding: 3px;" required>
+                                                <input type="text" id="img_name" name="tittle" class="form-control mt-1" placeholder="Add Tittle" style="padding: 3px;" value="{{ old('tittle') }}" required>
                                             </div>
                                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mb-1">
                                                 <label for=""><strong>Description:</strong></label>
-                                                <textarea class="form-control" id="desc" name="description" placeholder="Description" required></textarea>
+                                                <textarea class="form-control" id="desc" name="description" placeholder="Description" required>{{old('description')}}</textarea>
                                             </div>
                                             <input type="hidden" name="hidden" id="image_id" class="form-control " value="" style="padding: 3px;">
                                         </div>

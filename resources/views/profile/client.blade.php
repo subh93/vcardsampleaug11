@@ -68,11 +68,11 @@
                                     </div>
                                     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mb-1">
                                         <label for=""><strong>Company Name:</strong></label>
-                                        <input id="img_name" type="text" name="name" class="form-control mt-1" value="{{ $client->name ?? '' }}" placeholder="Add Tittle" style="padding: 3px;" required>
+                                        <input id="img_name" type="text" name="name" class="form-control mt-1" value="{{ old('name') }}" placeholder="Add Tittle" style="padding: 3px;" required>
                                     </div>
                                     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mb-1">
                                         <label for=""><strong>Description:</strong></label>
-                                        <textarea id="desc" class="form-control" name="description" value="" required>{{ $client->description ?? '' }}</textarea>
+                                        <textarea id="desc" class="form-control" name="description" value="" required>{{ old('description')}}</textarea>
                                     </div>
                                     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 my-2 text-right">
                                         <button class="btn bg-blue">Submit</button>

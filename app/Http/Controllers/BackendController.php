@@ -28,6 +28,7 @@ class BackendController extends Controller
      */
     public function index(Request $request)
     {
+        // dd(session('loginFromId'));
         $company_id = '';
         $user = auth()->user()->id;
         $cum =  CompanyAssignUser::select('company_id')->where('user_id', $user)->get();

@@ -10,7 +10,7 @@ $comp = App\Models\CompanyAssignUser::where('user_id', auth()->user()->id)->pluc
 $company = App\Models\Company::whereIn('id', $comp)->get();
 @endphp
 
-{{--
+
 @if ($errors->any())
 <div class="alert alert-danger">
     <strong>Whoops!</strong> There were some problems with your input.<br><br>
@@ -21,7 +21,7 @@ $company = App\Models\Company::whereIn('id', $comp)->get();
 </ul>
 </div>
 @endif
---}}
+
 <div class="div profile">
     <div style="display: flex;float: right;">
         <span onclick="editfunction()"> <i id="edit" class="fas fa-edit"></i></span>
@@ -226,7 +226,10 @@ $company = App\Models\Company::whereIn('id', $comp)->get();
         <hr>
         <div class="row text-left mt-3">
             <div class="col-4">Url Name</div>
-            <input type="text" name="url_name" id="name" placeholder="URL Name" value="{{old('url_name')?? $profile->profile_slug??""}}" class="form-control col-8">
+            <input type="text" name="profile_slug" id="name" placeholder="URL Name" value="{{old('profile_slug')?? $pro->profile_slug??""}}" class="form-control col-8">
+            @error('profile_slug')
+    <div class="error">{{ $errors->first('profile_slug')}}</div>
+@enderror
         </div>
         <hr>
         <div class="row text-left">

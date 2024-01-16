@@ -48,6 +48,10 @@ Route::middleware(['auth'])->group(function () {
 
         Route::resource('users', App\Http\Controllers\UserController::class);
 
+        Route::get('login-as-user/{id}', [App\Http\Controllers\UserController::class, 'loginAsUser'])->name('loginAsUser');
+
+        Route::get('login-as-admin/{id}', [App\Http\Controllers\UserController::class, 'loginAsAdmin'])->name('loginAsAdmin');
+
         Route::resource('profile-group', App\Http\Controllers\ProfilegroupController::class);
 
 

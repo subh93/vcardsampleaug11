@@ -87,6 +87,7 @@ class ProfileController extends Controller
     public function store(Request $request)
     {
         $user = Auth::user()->id;
+        
         $validate = $request->validate([
             'image' => 'nullable',
             'name' => 'required|string',
@@ -95,7 +96,8 @@ class ProfileController extends Controller
             'designation' => 'nullable|string',
             'profile_name' => 'required|string',
             'company_id' => 'required',
-            'status' => 'nullable'
+            'status' => 'nullable',
+            'profile_slug' => 'required|unique:profile_groups,profile_slug'
         ]);
         $data = [];
         if (!empty($validate['image'])) {

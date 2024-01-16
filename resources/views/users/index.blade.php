@@ -66,6 +66,7 @@
             @csrf
             @method('DELETE')
               <button class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>
+              <a title="Login As {{$user->name}}" class="btn btn-info btn-sm" href="{{ route('loginAsUser',$user->id) }}"><i class="fas fa fa-sign-in-alt"></i></a>
             </form>
           </td>
         </tr>

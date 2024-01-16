@@ -1,3 +1,9 @@
+@php 
+$id = session('loginFromId');
+@endphp
+@if(!empty($id))
+<p class="mb-0 d-block px-3 py-2 text-center text-bold text-white bg-secondary sticky-top ">You are logged in as {{auth()->user()->name}}! <a  href="{{route('loginAsAdmin',$id)}}">Click here to go back to your login</a></p>
+@endif
 <!-- Navbar -->
 <nav class="main-header navbar navbar-expand navbar-white navbar-light">
     <!-- Left navbar links -->

@@ -1,300 +1,487 @@
-@php
-$name = DB::table('countries')->select('name')->get();
-
-@endphp
-
-</html>
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Card</title>
+    <link rel="stylesheet" href="{{asset('assets/css/all.min.css')}}" />
+    <link rel="stylesheet" href="{{asset('assets/css/bootstrap.min.css')}}" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration</title>
-    <link rel="stylesheet" href="{{asset('assets/css/all.min.css')}}">
-    <link rel="stylesheet" href="{{asset('assets/css/bootstrap.min.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/sass/style.css')}}" />
+    <link rel="stylesheet" href="{{asset('assets/sass/vendor.css')}}" />
 
-    <link rel="stylesheet" href="{{asset('assets/sass/style.css')}}">
-    <!-- <link rel="stylesheet" href="./assets/sass/vendor.css"> -->
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
 
+    <link
+      href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css"
+      rel="stylesheet"
+    />
 
-    <link href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
-    <!-- <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css"> -->
-    <!-- <link rel="stylesheet" href="{{ URL::asset('assets/dist/adminlte.min.css') }}"> -->
-    <link rel="stylesheet" href="{{ URL::asset('plugins/iCheck/square/blue.css') }}">
-    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css"
+      rel="stylesheet"
+    />
+  </head>
 
-
-</head>
-
-<body style="overflow: visible;">
-
-    <div id="preloader" style="display: none;">
-        <div data-loader="circle-side" style="display: none;"></div>
-    </div><!-- /Preload -->
+  <body style="overflow: visible">
+    <div id="preloader" style="display: none">
+      <div data-loader="circle-side" style="display: none"></div>
+    </div>
+    <!-- /Preload -->
 
     <div id="loader_form">
-        <div data-loader="circle-side-2"></div>
-    </div><!-- /loader_form -->
+      <div data-loader="circle-side-2"></div>
+    </div>
+    <!-- /loader_form -->
 
     <header>
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-3">
-                    <div id="logo_home">
-                        <a href="https://locowiz.com/"><img src="https://locowiz.com/img/logo/locowiz-logo-white.png" alt="" width="" height=""></a>
-                    </div>
-                </div>
-                <div class="col-9">
-                    <div id="social" class="m-0">
-                        <ul>
-                            <li><a href="https://www.facebook.com/LocoWizGlobal/"><i class="fa-brands fa-facebook"></i></a></li>
-                            <li><a href="https://twitter.com/LocoWizGlobal"><i class="fa-brands fa-twitter"></i></a>
-                            </li>
-                            <li><a href="#0"><i class="fa-brands fa-instagram"></i></a></li>
-                            <li><a href="https://www.linkedin.com/company/locowiz/?originalSubdomain=in"><i class="fa-brands fa-linkedin"></i></a></li>
-                        </ul>
-                    </div>
-                    <!-- /social -->
-                </div>
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-3">
+            <div id="logo_home">
+              <a href="https://locowiz.com/"
+                ><img
+                  src="https://locowiz.com/img/logo/locowiz-logo-white.png"
+                  alt=""
+                  width=""
+                  height=""
+              /></a>
             </div>
+          </div>
+          <div class="col-9">
+            <div id="social">
+              <ul>
+                <li>
+                  <a href="https://www.facebook.com/LocoWizGlobal/"
+                    ><i class="fa-brands fa-facebook"></i
+                  ></a>
+                </li>
+                <li>
+                  <a href="https://twitter.com/LocoWizGlobal"
+                    ><i class="fa-brands fa-twitter"></i
+                  ></a>
+                </li>
+                <li>
+                  <a href="#0"><i class="fa-brands fa-instagram"></i></a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/company/locowiz/?originalSubdomain=in"
+                    ><i class="fa-brands fa-linkedin"></i
+                  ></a>
+                </li>
+              </ul>
+            </div>
+            <!-- /social -->
+            <!-- <nav>
+              <ul class="cd-primary-nav">
+                <li><a href="#!" class="animated_link">Register Version</a></li>
+                <li>
+                  <a href="#!" class="animated_link">Reservation Version</a>
+                </li>
+                <li>
+                  <a href="#!" class="animated_link">Questionare Version</a>
+                </li>
+                <li><a href="#!" class="animated_link">Review Version</a></li>
+                <li><a href="#!" class="animated_link">About Us</a></li>
+                <li><a href="#!" class="animated_link">Contact Us</a></li>
+              </ul>
+            </nav> -->
+          </div>
         </div>
-        <!-- container -->
+      </div>
+      <!-- container -->
     </header>
     <!-- End Header -->
 
     <main>
-        <div id="form_container">
-            @if($errors->any())
-            <div class="alert alert-danger">
-                <ul>
-                    @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+      <div id="form_container">
+        <div class="row">
+          <div class="col-lg-5">
+            <div id="left_form">
+              <figure>
+                <img
+                  src="https://www.ansonika.com/mavia/img/registration_bg.svg"
+                  alt=""
+                />
+              </figure>
+              <h2>Registration</h2>
+              <p class="text-justify">
+                The strategic goal of maximize online visibility, drive organic
+                traffic, and establish a continuous online presence for
+                sustained digital success
+              </p>
+              <a
+                href="#0"
+                id="more_info"
+                data-bs-toggle="modal"
+                data-bs-target="#more-info"
+                ><i class="fa-solid fa-circle-exclamation"></i
+              ></a>
             </div>
-            @endif
-            <div class="row">
-                <div class="col-lg-5">
-                    <div id="left_form">
-                        <figure><img src="https://www.ansonika.com/mavia/img/registration_bg.svg" alt=""></figure>
-                        <h2>Registration</h2>
-                        <p class="text-justify">The strategic goal of maximize online visibility, drive organic traffic, and establish a continuous online presence for sustained digital success</p>
-                        <a href="#0" id="more_info" data-bs-toggle="modal" data-bs-target="#more-info"></a>
-                    </div>
-                </div>
-                <div class="col-lg-7">
-
-                    <div id="wizard_container" class="wizard" novalidate="novalidate">
-                        <!-- <div id="top-wizard">
+          </div>
+          <div class="col-lg-7">
+            <div id="wizard_container" class="wizard" novalidate="novalidate">
+              <!-- <div id="top-wizard">
 							<div id="progressbar" class="ui-progressbar ui-widget ui-widget-content ui-corner-all" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="ui-progressbar-value ui-widget-header ui-corner-left" style="display: none; width: 0%;"></div></div>
 						</div> -->
-                        <!-- /top-wizard -->
-                        <form method="POST" action="{{ route('register') }}">
-                            @csrf
-                            <input id="website" name="website" type="text" value="">
-                            <!-- Leave for security protection, read docs for details -->
-                            <div id="middle-wizard" class="wizard-branch wizard-wrapper">
+              <!-- /top-wizard -->
+              <form
+                name="example-1"
+                id="wrapped"
+                method="" action=""
+                class="wizard-form"
+              >
+             
+                <input id="website" name="website" type="text" value="#email" />
+                <!-- Leave for security protection, read docs for details -->
+                <div id="middle-wizard" class="wizard-branch wizard-wrapper">
+                  <!-- registration form start -->
 
-                                <div class="step wizard-step current" style="">
-                                    <h3 class="main_question wizard-header"><strong>1/2</strong>Please fill with your
-                                        details</h3>
-
-                                    <div class="form-group row">
-
-                                        <div class="col-md-12">
-                                            <input id="name" type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" placeholder=" Name" required autocomplete="name" autofocus>
-
-                                            @error('name')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                            @enderror
-                                        </div>
-                                    </div>
-                                    <!-- /row -->
-
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" placeholder="Your Email" required autocomplete="email">
-
-                                                @error('email')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                                @enderror
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <input type="tel" name="phone_number" class="form-control required @error('phone_number') is-invalid @enderror" placeholder="Your Mobile Number" value="{{ old('phone_number') }}" autocomplete="phone_number">
-                                                @error('phone_number')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                                @enderror
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- /row -->
-
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" placeholder="Password" required autocomplete="new-password">
-
-                                                @error('password')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                                @enderror
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <input id="password-confirm" type="password" class="form-control" name="password_confirmation" placeholder="Confirm Password" required autocomplete="new-password">
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="form-group terms d-flex">
-                                        <div class="checkbox_radio_container">
-                                            <input type="checkbox" id="question_3_opt_1" name="question_3[]" class="required" value="Google and Search Engines" onchange="getVals(this, 'question_3');">
-                                            <label class="checkbox" for="question_3_opt_1"></label>
-
-                                        </div>
-                                        <label>Please accept <a href="#" data-bs-toggle="modal" data-bs-target="#terms-txt">terms and conditions</a> </label>
-                                    </div>
-                                    <!-- /row -->
-                                </div>
-                                <!-- /step-->
-                                <div class="submit step wizard-step" style="display: none;">
-                                    <h3 class="main_question"><strong>2/2</strong>Please fill with additional info</h3>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <div class="form-group">
-                                                <input type="text" name="address" class="form-control required @error('address') is-invalid @enderror" placeholder="Address" value="{{ old('address') }}">
-
-                                                @error('address')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                                @enderror
-                                            </div>
-                                        </div>
-                                        <!-- /col-sm-12 -->
-                                    </div>
-                                    <!-- /row -->
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <div class="styled-select">
-                                                    <select name="country" class="form-control required" id="countryName">
-                                                        <option value="" selected="">Select your country</option>
-                                                        @foreach ($name as $names)
-                                                        <option value="{{ $names->name }}" {{ old('country') == $names->name ? 'selected' : '' }}>
-                                                            {{ $names->name }}
-                                                        </option>
-                                                        @endforeach
-                                                    </select>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group required">
-                                                <select class="form-control " id="stateName" name="state" style="width: 100%;">
-                                                    <option value="">{{ __('Select State Name') }}</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <!-- /row -->
-
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <input type="text" name="city" class="form-control required @error('city') is-invalid @enderror" placeholder="City" value="{{ old('city') }}">
-                                                @error('city')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                                @enderror
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <input type="text" name="zip_code" class="form-control required @error('password') is-invalid @enderror" placeholder="Zip code" value="{{ old('zip_code') }}">
-                                                @error('zip_code')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                                @enderror
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- /row -->
-                                   
-                                </div>
-
-                                <!-- /bottom-wizard -->
-                                <div id="" style="display: flex; justify-content:space-between; align-items:center">
-                                    <div class="col-lg-2">
-                                        <a href="{{route('login')}}" class="btn btn-success">Login</a>
-                                    </div>
-                                    <div class="col-lg-10">
-                                        <div style="text-align: right;">
-                                            <button type="button" name="backward" class="backward" disabled="disabled"><i class="fa-solid fa-chevron-left"></i>Back
-                                            </button>
-                                            <button type="button" name="forward" class="forward"> Next <i class="fa-solid fa-chevron-right"></i></button>
-                                            <button type="submit" name="process" class="submit" disabled="disabled">Submit</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- <div class="form-group row mb-0">
-                                <div class="col-md-6 offset-md-4">
-                                    <button type="submit" class="btn btn-primary">
-                                        {{ __('Register') }}
-                                    </button>
-                                    <a href="{{route('login')}}" class="btn btn-success">Login</a>
-                                </div>
-                            </div> -->
-                        </form>
+                  <div
+                    id="email_form"
+                    class="step wizard-step current"
+                    style="display: none"
+                  >
+                    <h3
+                      class="main_question wizard-header text-center fw-bold mt-2"
+                    >
+                      Sign up for LocoWiz
+                    </h3>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <input
+                            type="text"
+                            name="fname"
+                            class="form-control required"
+                            placeholder="First name"
+                            id="first-name"
+                            required
+                          />
+                          <small id="fname"></small>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <input
+                            type="text"
+                            name="lname"
+                            class="form-control required"
+                            placeholder="Last name"
+                            id="last-name"
+                            required
+                          />
+                          <small id="lname"></small>
+                        </div>
+                      </div>
                     </div>
-                    <!-- /Wizard container -->
+                    <!-- /row -->
+
+                    <div class="row">
+                      <div class="col-md-12">
+                        <div class="form-group">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              value=""
+                              id="emailCheckbox"
+                            />
+                            <label class="form-check-label" for="emailCheckbox"
+                              >Register as phone number</label
+                            >
+                          </div>
+
+                          <input
+                            id="eml"
+                            type="email"
+                            name="email"
+                            class="form-control required email-input mt-3 phn-flag"
+                            placeholder="Enter Your Email"
+                            required
+                          />
+                          <small id="emlinput"></small>
+                          <input
+                            id="phn"
+                            type="tel"
+                            name="telephone"
+                            class="form-control phn-input mt-3"
+                            placeholder="Your Telephone"
+                            required
+                          />
+                          <small id="phninput"></small>
+                        </div>
+                      </div>
+                      <!-- /row -->
+                    </div>
+                  </div>
+                  <!-- registration form end -->
+                  <div id="bottom-wizard">
+                  <button type="button" class="forward_btn" id="forwardButton">
+                    Send OTP 
+                  </button>
                 </div>
-            </div><!-- /Row -->
-        </div><!-- /Form_container -->
+</form>
+
+                  <!-- OTP form start-->
+                  <div class="container ms-5 mt-4" id="otp-form">
+                    <div class="position-relative">
+                      <div class="card p-2 text-center">
+                        <h6>
+                          Please enter the one time password <br />
+                          to verify your account
+                        </h6>
+                        <div>
+                          <span>A code has been sent to</span>
+                          <small>*******9897</small>
+                        </div>
+                        <div
+                          id="otp"
+                          class="inputs d-flex flex-row justify-content-center mt-2"
+                        >
+                          <input
+                            class="m-2 text-center form-control rounded"
+                            type="text"
+                            id="first"
+                            maxlength="1"
+                          />
+                          <input
+                            class="m-2 text-center form-control rounded"
+                            type="text"
+                            id="second"
+                            maxlength="1"
+                          />
+                          <input
+                            class="m-2 text-center form-control rounded"
+                            type="text"
+                            id="third"
+                            maxlength="1"
+                          />
+                          <input
+                            class="m-2 text-center form-control rounded"
+                            type="text"
+                            id="fourth"
+                            maxlength="1"
+                          />
+                          <input
+                            class="m-2 text-center form-control rounded"
+                            type="text"
+                            id="fifth"
+                            maxlength="1"
+                          />
+                          <input
+                            class="m-2 text-center form-control rounded"
+                            type="text"
+                            id="sixth"
+                            maxlength="1"
+                          />
+                        </div>
+                        <div class="mt-4">
+                          <button
+                            class="px-4 validate text-white"
+                            id="validate"
+                          >
+                            Validate
+                          </button>
+                        </div>
+                      </div>
+                      <div class="card-2">
+                        <div
+                          class="content d-flex justify-content-center align-items-center"
+                        >
+                          <span>Didn't get the code</span>
+                          <a href="#" class="text-decoration-none ms-3"
+                            >Resend(1/3)</a
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- OTP form end -->
+
+                  <div class="container" id="success" style="display: none">
+                    <h4 class="text-center fs-1">Thank You!!</h4>
+                  </div>
+                </div>
+                <!-- /middle-wizard -->
+                <!-- <div id="bottom-wizard">
+                  <button type="submit" class="forward_btn" id="forwardButton">
+                    Send OTP 
+                  </button>
+                </div> -->
+
+                <!-- /bottom-wizard -->
+              <!-- </form> -->
+            </div>
+            <!-- /Wizard container -->
+          </div>
+        </div>
+        <!-- /Row -->
+      </div>
+      <!-- /Form_container -->
     </main>
 
     <footer id="home" class="clearfix">
-        <p>© 2024 LocoWiz</p>
-        <ul>
-
-            <li><a href="#0" class="animated_link">Terms and conditions</a></li>
-            <li><a href="#0" class="animated_link">Contacts</a></li>
-        </ul>
+      <p>© 2024 LocoWiz</p>
+      <ul>
+        <li><a href="#0" class="animated_link">Terms and conditions</a></li>
+        <li><a href="#0" class="animated_link">Contacts</a></li>
+      </ul>
     </footer>
     <!-- end footer-->
 
     <div class="cd-overlay-nav">
-        <span class="" style="transform: scaleX(0) scaleY(0); height: 2016.13px; width: 2016.13px; top: -1008.07px; left: -1008.07px;"></span>
+      <span
+        class=""
+        style="
+          transform: scaleX(0) scaleY(0);
+          height: 2016.13px;
+          width: 2016.13px;
+          top: -1008.07px;
+          left: -1008.07px;
+        "
+      ></span>
     </div>
     <!-- cd-overlay-nav -->
 
     <div class="cd-overlay-content">
-        <span class="" style="transform: scaleX(0) scaleY(0); height: 2016.13px; width: 2016.13px; top: -1008.07px; left: -1008.07px;"></span>
+      <span
+        class=""
+        style="
+          transform: scaleX(0) scaleY(0);
+          height: 2016.13px;
+          width: 2016.13px;
+          top: -1008.07px;
+          left: -1008.07px;
+        "
+      ></span>
     </div>
     <!-- cd-overlay-content -->
+
+    <!-- <a href="#0" class="cd-nav-trigger">Menu<span class="cd-icon"></span></a> -->
+
+    <!-- Modal terms -->
+    <div
+      class="modal fade"
+      id="terms-txt"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="termsLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title" id="termsLabel">Terms and conditions</h4>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Lorem ipsum dolor sit amet, in porro albucius qui, in
+              <strong>nec quod novum accumsan</strong>, mei ludus tamquam
+              dolores id. No sit debitis meliore postulant, per ex prompta
+              alterum sanctus, pro ne quod dicunt sensibus.
+            </p>
+            <p>
+              Lorem ipsum dolor sit amet, in porro albucius qui, in nec quod
+              novum accumsan, mei ludus tamquam dolores id. No sit debitis
+              meliore postulant, per ex prompta alterum sanctus, pro ne quod
+              dicunt sensibus. Lorem ipsum dolor sit amet,
+              <strong>in porro albucius qui</strong>, in nec quod novum
+              accumsan, mei ludus tamquam dolores id. No sit debitis meliore
+              postulant, per ex prompta alterum sanctus, pro ne quod dicunt
+              sensibus.
+            </p>
+            <p>
+              Lorem ipsum dolor sit amet, in porro albucius qui, in nec quod
+              novum accumsan, mei ludus tamquam dolores id. No sit debitis
+              meliore postulant, per ex prompta alterum sanctus, pro ne quod
+              dicunt sensibus.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn_1" data-bs-dismiss="modal">
+              Close
+            </button>
+          </div>
+        </div>
+        <!-- /.modal-content -->
+      </div>
+      <!-- /.modal-dialog -->
+    </div>
+    <!-- /.modal -->
+
+    <!-- Modal info -->
+    <div
+      class="modal fade"
+      id="more-info"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="more-infoLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title" id="more-infoLabel">
+              Frequently asked questions
+            </h4>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Lorem ipsum dolor sit amet, in porro albucius qui, in
+              <strong>nec quod novum accumsan</strong>, mei ludus tamquam
+              dolores id. No sit debitis meliore postulant, per ex prompta
+              alterum sanctus, pro ne quod dicunt sensibus.
+            </p>
+            <p>
+              Lorem ipsum dolor sit amet, in porro albucius qui, in nec quod
+              novum accumsan, mei ludus tamquam dolores id. No sit debitis
+              meliore postulant, per ex prompta alterum sanctus, pro ne quod
+              dicunt sensibus. Lorem ipsum dolor sit amet,
+              <strong>in porro albucius qui</strong>, in nec quod novum
+              accumsan, mei ludus tamquam dolores id. No sit debitis meliore
+              postulant, per ex prompta alterum sanctus, pro ne quod dicunt
+              sensibus.
+            </p>
+            <p>
+              Lorem ipsum dolor sit amet, in porro albucius qui, in nec quod
+              novum accumsan, mei ludus tamquam dolores id. No sit debitis
+              meliore postulant, per ex prompta alterum sanctus, pro ne quod
+              dicunt sensibus.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn_1" data-bs-dismiss="modal">
+              Close
+            </button>
+          </div>
+        </div>
+        <!-- /.modal-content -->
+      </div>
+      <!-- /.modal-dialog -->
+    </div>
+    <!-- /.modal -->
 
     <!-- SCRIPTS -->
     <!-- Jquery-->
     <script src="{{asset('assets/js/jquery-3.6.0.min.js')}}"></script>
-
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput-jquery.min.js"></script>
 
     <!-- Wizard script -->
     <script src="{{asset('assets/js/survey_func.js')}}"></script>
@@ -308,112 +495,111 @@ $name = DB::table('countries')->select('name')->get();
     <!-- Theme script -->
     <script src="{{asset('assets/js/function.js')}}"></script>
 
-
-
+    <!-- otp script -->
+    <!-- <script src="assets/js/main2.js"></script> -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const submitButton = document.querySelector('button[name="process"]');
-            const successBox = document.querySelector('.box');
-            const wizardSteps = document.querySelectorAll('.step');
-
-            const backwardButton = document.querySelector('button[name="backward"]');
-            const forwardButton = document.querySelector('button[name="forward"]');
-
-            submitButton.addEventListener('click', function() {
-                // Show the success box
-                successBox.style.display = 'block';
-
-                // Hide all wizard steps including the success step
-                wizardSteps.forEach(function(step) {
-                    step.style.display = 'none';
-                });
-
-
-
-                // Disable forward and backward buttons
-                backwardButton.disabled = true;
-                forwardButton.disabled = true;
-                submitButton.disabled = true;
-
-                // Automatically hide the success box after 5 seconds
-                setTimeout(function() {
-                    successBox.style.display = 'none';
-
-                    location.reload();
-                }, 9000);
-            });
-        });
-    </script>
-    <script src="{{ URL::asset('plugins/jquery/jquery.min.js') }}"></script>
-    <script src="{{ URL::asset('plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ URL::asset('plugins/iCheck/icheck.min.js') }}"></script>
-    <script>
-        $(function() {
-            $('input').iCheck({
-                checkboxClass: 'icheckbox_square-blue',
-                radioClass: 'iradio_square-blue',
-                increaseArea: '20%' // optional
-            })
-        })
-    </script>
-    <script>
-        $("#success-alert").fadeTo(1700, 450).slideUp(400, function() {
-            $("#success-alert").slideUp(500);
-        });
-    </script>
-    <script>
-        $(function() {
-            $('input').iCheck({
-                checkboxClass: 'icheckbox_square-blue',
-                radioClass: 'iradio_square-blue',
-                increaseArea: '20%' // optional
-            })
-        })
-    </script>
-    <script>
-        $("#success-alert").fadeTo(1700, 450).slideUp(400, function() {
-            $("#success-alert").slideUp(500);
-        });
-    </script>
-    <script>
-        $(document).ready(function() {
-            var oldStateName = "{{ old('state') }}";
-
-            $('#countryName').change(function() {
-                var countryName = $(this).val();
-
-                if (countryName !== '') {
-
-                    $.ajax({
-                        type: 'GET',
-                        url: "{{ route('states') }}",
-                        data: {
-                            countryName: countryName
-                        },
-                        success: function(response) {
-                            const stateNames = response.stateNames;
-                            const stateSelect = $('#stateName');
-                            stateSelect.empty();
-                            $("#stateName").html('<option value="">Select State Name</option>');
-                            $.each(stateNames, function(index, state) {
-                                stateSelect.append($('<option>', {
-                                    value: state,
-                                    text: state
-                                }));
-                            });
-                            if (oldStateName) {
-                                stateSelect.val(oldStateName);
-                                $('#stateName').trigger('change');
-                            }
-                        }
-                    });
+        $('#forwardButton').on('click', function() {
+            var firstName = $('#first-name').val();
+            var lastName = $('#last-name').val();
+            var email = $('#eml').val();
+            var phone = $('#phn').val();
+            
+            $.ajax({
+                url: "{{ route('sendotp') }}",
+                type: 'get',
+                data: {
+                    firstName : firstName,
+                    lastName : lastName,
+                    email : email,
+                    phone : phone
+                },
+                success:function(res){
 
                 }
-
             });
         });
+
+      const emailCheckbox = document.getElementById("emailCheckbox");
+      const phoneNum = document.getElementById("phn");
+      const email = document.getElementById("eml");
+      const forwardButton = document.getElementById("forwardButton");
+      const otpForm = document.getElementById("otp-form");
+      const emailForm = document.getElementById("email_form");
+      const verifyButton = document.getElementById("verifyButton");
+      const successForm = document.getElementById("success");
+      const validate = document.getElementById("validate");
+      forwardButton.disabled = false;
+      emailCheckbox.addEventListener("click", (e) => {
+        if (emailCheckbox.checked) {
+          email.style.display = "none";
+          phoneNum.style.display = "block";
+
+          $("#phn").intlTelInput({
+            initialCountry: "in",
+            separateDialCode: true,
+            // utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/11.0.4/js/utils.js"
+          });
+        } else {
+          phoneNum.style.display = "none";
+          email.style.display = "block";
+          $("#phn").intlTelInput("destroy");
+          emailCheckbox.style.display = "disabled";
+        }
+      });
+
+      function validateEmailForm() {
+        // Add your validation logic here
+        // For example, check if the required fields are not empty
+        const firstName = document.getElementById("first-name").value.trim();
+        const lastName = document.getElementById("last-name").value.trim();
+        const email = document.getElementById("eml").value.trim();
+        const phoneNum = document.getElementById("phn").value.trim();
+        const emailCheckbox = document.getElementById("emailCheckbox");
+
+        if (!firstName || !lastName) {
+          // If any required field is empty, show an alert or handle it accordingly
+          alert("Please fill out all required fields in the signup form.");
+          return false;
+        } else if (emailCheckbox.checked && !phoneNum) {
+          // If checkbox is checked, validate phone number
+          alert("Please fill out the phone number field in the signup form.");
+          return false;
+        } else if (!email && !emailCheckbox.checked) {
+          // If checkbox is not checked, validate email
+          alert("Please fill out the email field in the signup form.");
+          return false;
+        }
+
+        return true;
+      }
+
+      function handleForward() {
+        if (validateEmailForm()) {
+        //   emailForm.style.display = "none";
+        //   otpForm.style.display = "block";
+        //   forwardButton.style.display = "none";
+        //   validate.style.display = "block";
+          // You may want to add additional logic or validation here
+          // Optionally, scroll to the OTP form
+          otpForm.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      forwardButton.addEventListener("click", (e) => {
+        e.preventDefault(); // Prevent the default behavior of the link
+        handleForward();
+      });
+
+      validate.addEventListener("click", () => {
+        // Your verification logic here
+        const isVerificationSuccessful = true; // Replace this with your actual verification logic
+
+        if (isVerificationSuccessful) {
+          otpForm.style.display = "none";
+          successForm.style.display = "block";
+        }
+      });
     </script>
 
-</body>
-
+  </body>
 </html>

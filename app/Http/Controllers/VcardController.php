@@ -23,6 +23,7 @@ use App\Models\Template;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 
 class VcardController extends Controller
 {
@@ -50,6 +51,7 @@ class VcardController extends Controller
             $imgs       = Gallery::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName,'temp_id' => $group_id->temp_id])->get();
             $home       = Home::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName])->first();
             $services   = Service::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName,'temp_id' => $group_id->temp_id])->get();
+            
             $clients    = Client::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName,'temp_id' => $group_id->temp_id])->get();
             $about      = About::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName,'temp_id' => $group_id->temp_id])->first();
             $visibility = Setting::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName])->first();

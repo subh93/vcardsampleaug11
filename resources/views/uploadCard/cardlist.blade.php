@@ -9,7 +9,9 @@
         <li class="mr-2 brdcrum brdcmb"><a href="{{ route('profile-group.index') }}">Profiles</a></li>>>
         <li class="brdcmb text-muted brdcrum">{{ __('Upload Card') }}</li>
     </div>
+    @if(!empty($group_id))
     <a href="{{ route('upload-card',$group_id) }}"><span class="btn btn-success">Upload Card</span></a>
+    @endif
 </div>
 
 

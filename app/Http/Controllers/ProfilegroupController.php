@@ -19,17 +19,25 @@ class ProfilegroupController extends Controller
 
         $key = ['id', 'profile_name', 'company_id', 'default','default_profile','status','temp_id','profile_slug','hostname','brand_id'];
         $user = Auth::user();
-        $company =  CompanyAssignUser::select('company_id')->where('user_id', $user->id)->first();
-        if(auth()->user()->hasRole('Client')){
-            if (empty($company)) {
-                return redirect('backend/dashboard')->with('error', 'Create company first');
-            }
-        }
         $where = $data = [];
-        if (!empty($request['profile_name'])) {
-            $where[] = ['profile_name', 'like', '%' . $request['profile_name'] . '%'];
+        if (!empty($request['name'])) {
+            $where[] = ['profile_name', 'like', '%' . $request['name'] . '%'];
         }
+       
+        $company =  CompanyAssignUser::select('company_id')->where('user_id', $user->id)->first();
+        if(auth()->user()->hasRole('Super Admin')) {
+
+            $data = ProfileGroup::select($key)->where($where)->paginate(12);
+           
+        }else{
+        if (empty($company)) {
+
+            return redirect('backend/dashboard')->with('error', 'Create company first');
+        }
+       
         $data = ProfileGroup::select($key)->where('user_id', $user->id)->where($where)->paginate(12);
+
+    }
         return view('profileGroup.index', compact('data', 'user'));
     }
 

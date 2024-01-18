@@ -3,26 +3,35 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Http;
 
 class RegistrationController extends Controller
 {
-    use RegistersUsers;
 
 
-    protected $redirectTo = '/backend/dashboard';
-
-
-    public function __construct()
+    public function emailOtp(Request $request)
     {
-        $this->middleware('guest');
-    }
+        if (!empty($request->phone)) {
+            $apiUrl = url('api/register/mobile-otp');
+            $mobileNumber = $request->phone;
+            $countryCode = $request->ccode;
 
-    public function emailotp(Request $request) {
+            $response = Http::get($apiUrl, [
+                'mobile' => $mobileNumber,
+                'ccode' => $countryCode,
+            ]);
+        } elseif (!empty($request->email)) {
+            $apiUrl = url('api/register/email-otp');
+            $email = $request->email;
+            
+            $response = Http::get($apiUrl, [
+                'email' => $email,
+            ]);
+            dd($response);
+        }
+
         
-       dd("hhh");   
-      
+        dd($response->getBody()->getContents());
     }
 }

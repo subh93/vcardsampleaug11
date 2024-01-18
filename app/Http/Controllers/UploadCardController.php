@@ -43,7 +43,7 @@ class UploadCardController extends Controller
         $path = $file->storeAs('public/media', $newName);
         $imageSrc = url(Storage::url($path));
         $val = $newName;
-
+        
         $group_id = $request->profile;
         $value = $request->img;
         $curl = curl_init();
@@ -97,8 +97,8 @@ class UploadCardController extends Controller
             'group_id' => $group_id,
             'img' => $imageSrc,
             'val' => $val
-        ]);
-
+        ]); 
+       
         return redirect()->route('view-card');
     }
 
@@ -209,17 +209,25 @@ class UploadCardController extends Controller
         }
         return redirect(route('card-list',['id'=>$group_id]));
     }
-    public function cardData(Request $request, $id)
+    public function cardData(Request $request)
     {
         $user = Auth::user()->id;
-        $group_id = $id;
+        if(!empty($request->id))
+        {
+        $group_id = $request->id;
         $cards = Card::where('user_id', $user)->where('group_id', $group_id)->get();
 
         if (!empty($cards) && count($cards) > 0) {
             $media_base_url = config('constants.media_base_url');
             return view('uploadCard.cardlist', compact('cards', 'group_id', 'media_base_url'));
         }
+        
         return redirect(route('upload-card', ['id' => $group_id]));
+    }else{
+        $cards = Card::get();
+        $media_base_url = config('constants.media_base_url');
+        return view('uploadCard.cardlist', compact('cards', 'media_base_url'));
+    }
     }
     public function cardShow(Request $request, $id)
     {

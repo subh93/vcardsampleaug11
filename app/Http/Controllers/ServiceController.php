@@ -11,6 +11,7 @@ use App\Models\ProfileGroup;
 use App\Models\Service;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
 
 class ServiceController extends Controller
 {
@@ -23,19 +24,28 @@ class ServiceController extends Controller
         if (empty($company)) {
             return redirect('backend/dashboard')->with('error', 'Create company first');
         }
-       
-        $id = session('group_id');
-        $group_id = ProfileGroup::select('id','temp_id')->where('id', $id)->where('user_id', $user->id)->first();
-        $menu = Menu::where('user_id', $user->id)->where('profile_group_id', $id)->where('temp_id',$group_id->temp_id)->pluck('module')->toArray();
-        if (empty($menu)) {
-            return redirect()->route('profile.index');
-        }
-        if (!in_array('Service', $menu)) {
-            return redirect()->route('profile.index');
-        }
-        $services = Service::select($key)->where('user_id', $user->id)->where('profile_group_id', $group_id->id)->where('temp_id',$group_id->temp_id)->get();
-        $media_base_url = config('constants.media_base_url');
+        $apiUrl = 'https://control.locowiz.com/api/service/list';
+        $response = Http::get($apiUrl);
+        if ($response->successful()) {
+            $data = $response->json();
+            $servicess = $data['data'];
+            
+            return view('profile.service', compact('servicess'));
+        } else {
+            $id = session('group_id');
+            $group_id = ProfileGroup::select('id','temp_id')->where('id', $id)->where('user_id', $user->id)->first();
+            $menu = Menu::where('user_id', $user->id)->where('profile_group_id', $id)->where('temp_id',$group_id->temp_id)->pluck('module')->toArray();
+            if (empty($menu)) {
+                return redirect()->route('profile.index');
+            }
+            if (!in_array('Service', $menu)) {
+                return redirect()->route('profile.index');
+            }
+            $services = Service::select($key)->where('user_id', $user->id)->where('profile_group_id', $group_id->id)->where('temp_id',$group_id->temp_id)->get();
+            $media_base_url = config('constants.media_base_url');
         return view('profile.service', compact('services', 'user', 'media_base_url'));
+        }
+     
     }
     public function update(Request $request)
     {

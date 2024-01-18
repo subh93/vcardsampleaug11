@@ -1,6 +1,7 @@
 @extends('layouts.master')
 
 @section('content')
+ 
 <div class="bg-white px-3 py-1" style="display: flex; justify-content:space-between; align-items:center">
     <div>
         <h4 class=" text-bold my-0 mr-2" style="color: #0A58CA;">{{ __('My Profile') }}</h4>

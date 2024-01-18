@@ -35,8 +35,11 @@ class CompanyController extends Controller
         if (!empty($request['email'])) {
             $where[] = ['email', 'like', '%' . $request['email'] . '%'];
         }
-        if (auth()->user()->hasRole('super admin')) {
+        if (auth()->user()->hasRole('Super Admin')) {
+            $cum =  CompanyAssignUser::select('company_id')->where('user_id', $user)->get();
+            if (!empty($cum)) {
             $data = Company::select($key)->where($where)->latest()->paginate(12);
+            }
         } else {
             $cum =  CompanyAssignUser::select('company_id')->where('user_id', $user)->get();
             if (!empty($cum)) {

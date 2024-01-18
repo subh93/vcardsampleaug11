@@ -26,9 +26,9 @@ Route::post('/vcard/mail', [App\Http\Controllers\VcardController::class, 'store'
 
 Route::get('getstates', [App\Http\Controllers\VcardController::class, 'getstates'])->name('states');
 
-Route::post('reg', [App\Http\Controllers\RegistrationController::class, 'emailotp'])->name('reg');
+Route::get('sendotp', [App\Http\Controllers\RegistrationController::class, 'emailOtp'])->name('sendotp');
 
-Auth::routes(['reset' => false,'register'=>false]);
+Auth::routes(['reset' => false]);
 
 // Route::get('visiting/vcard/{id}/{groupid}/{name}', [App\Http\Controllers\VcardController::class, 'index'])->name('visiting.card');
 
@@ -222,7 +222,7 @@ Route::middleware(['auth'])->group(function () {
 
             Route::post('upload-card/save-time','saveTime')->name('save-time');
 
-            Route::get('card-list/{id}', 'cardData')->name('card-list');
+            Route::get('card-list', 'cardData')->name('card-list');
 
             Route::get('card-show/{id}', 'cardShow')->name('card-show');
 

@@ -102,7 +102,7 @@
                 $("#success-alert").slideUp(500);
             });
         </script>
-        <script>
+        <!-- <script>
             function validateLogin(curr) {
                 var rcres = grecaptcha.getResponse();
                 if ($(curr).closest('form').valid() != true) {
@@ -117,7 +117,7 @@
                     return false;
                 }
             }
-        </script>
+        </script> -->
         <script type="text/javascript">
             var login_route = '{{ route("login") }}';
         </script>

@@ -25,7 +25,7 @@
                     <form action="{{ route('profile-group.index') }}" request="get">
                         <div class="row">
                             <div class="col-md-2 m-1">
-                                <input type="text" name="name" class="form-control" placeholder=" Search Group Name " value="{{ Request::get('name') }}">
+                                <input type="text" name="name" class="form-control" placeholder=" Search Profile Name " value="{{ Request::get('name') }}">
                             </div>
                             <!-- <div class="col-md-2 m-1">
                             <input type="text" name="company_id" class="form-control" placeholder=" Search Company Name " value="{{ Request::get('contact_id') }}">
@@ -36,7 +36,7 @@
                         </div>
                     </form>
                 </div>
-
+    
             </div>
         </div>
         <div class="card-body">
@@ -124,9 +124,14 @@
                 @endif
             </div>
         </div>
-        @if (!empty($data) && count($data) > 0)
-        {{ $data->appends(Request::all())->links() }}
-        @endif
+        <div class="card-footer">
+            <div class="pagination">
+                <div>
+                    {{ $data->appends(Request::all())->links('pagination::bootstrap-4') }}
+                </div>
+                <div class="p-2">Showing {{ $data->firstItem() }} to {{ $data->lastItem() }} of {{ $data->total() }} items</div>
+            </div>
+        </div>
     </div>
 </section>
 

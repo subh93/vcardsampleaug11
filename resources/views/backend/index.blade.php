@@ -73,7 +73,7 @@
                             <div class="icon">
                             <i class="fa fa-address-card" aria-hidden="true"></i>
                             </div>
-                            <a href="{{route('lead.index')}}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                            <a href="{{route('card-list')}}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
 

@@ -25,6 +25,27 @@
             {{ session()->get('error') }}
         </div>
         @endif
+        <div class="card-header">
+            <div class="row">
+                <div class="col-lg-10">
+                    <form action="{{ route('activity.index') }}" request="get">
+                        <div class="row">
+                            <div class="col-md-2 m-1">
+                                <input type="text" name="name" class="form-control" placeholder=" Search by Profile " value="{{ Request::get('name') }}">
+                            </div>
+                            <!-- <div class="col-md-2 m-1">
+                            <input type="text" name="company_id" class="form-control" placeholder=" Search Company Name " value="{{ Request::get('contact_id') }}">
+                        </div> -->
+                            <div class="col-md-1 m-1">
+                                <input type="submit" value="Search" class="btn btn-success">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+        @if (!empty($activities) && count($activities) > 0)
         <div class="card-body p-0">
             <div class="table-responsive table-over-row">
                 <table class="table">
@@ -51,8 +72,21 @@
                 </table>
             </div>
         </div>
-        <div class="pagination p-3">
-            {!! $activities->appends(Request::all())->links() !!}
+        @else
+        <div class="col-12 mt-2">
+            <div class="text-center">
+                No Data Found...
+            </div>
+        </div>
+        @endif
+
+        <div class="card-footer">
+            <div class="pagination">
+                <div>
+                    {{ $activities->appends(Request::all())->links('pagination::bootstrap-4') }}
+                </div>
+                <div class="p-2">Showing {{ $activities->firstItem() }} to {{ $activities->lastItem() }} of {{ $activities->total() }} items</div>
+            </div>
         </div>
 
     </div>

@@ -24,6 +24,26 @@
             {{ session()->get('error') }}
         </div>
         @endif
+        <div class="card-header">
+            <div class="row">
+                <div class="col-lg-10">
+                    <form action="{{ route('lead.index') }}" request="get">
+                        <div class="row">
+                            <div class="col-md-2 m-1">
+                                <input type="text" name="name" class="form-control" placeholder=" Search by Profile Name " value="{{ Request::get('name') }}">
+                            </div>
+                            <!-- <div class="col-md-2 m-1">
+                            <input type="text" name="company_id" class="form-control" placeholder=" Search Company Name " value="{{ Request::get('contact_id') }}">
+                        </div> -->
+                            <div class="col-md-1 m-1">
+                                <input type="submit" value="Search" class="btn btn-success">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
         <div class="card-body p-0">
             <div class="table-responsive table-over-row">
                 <table class="table">
@@ -54,8 +74,13 @@
                 </table>
             </div>
         </div>
-        <div class="pagination p-3">
-            {!! $leads->appends(Request::all())->links() !!}
+        <div class="card-footer">
+            <div class="pagination">
+                <div>
+                    {{ $leads->appends(Request::all())->links('pagination::bootstrap-4') }}
+                </div>
+                <div class="p-2">Showing {{ $leads->firstItem() }} to {{ $leads->lastItem() }} of {{ $leads->total() }} items</div>
+            </div>
         </div>
     </div>
 </section>

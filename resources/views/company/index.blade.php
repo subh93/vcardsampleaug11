@@ -101,9 +101,14 @@
                 @endif
             </div>
         </div>
-        @if (!empty($data) && count($data) > 0)
-        {{ $data->appends(Request::all())->links() }}
-        @endif
+        <div class="card-footer">
+            <div class="pagination">
+                <div>
+                    {{ $data->appends(Request::all())->links('pagination::bootstrap-4') }}
+                </div>
+                <div class="p-2">Showing {{ $data->firstItem() }} to {{ $data->lastItem() }} of {{ $data->total() }} items</div>
+            </div>
+        </div>
     </div>
 </section>
 @endsection

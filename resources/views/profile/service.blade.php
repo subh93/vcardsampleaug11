@@ -59,7 +59,8 @@
                         </div>
                         <div class="card-body">
                             <div class="genral">
-                                <form action="{{ route('profile.supdate') }}" method="post" enctype="multipart/form-data">
+                                @if(empty($servicess))
+                               <form action="{{ route('profile.supdate') }}" method="post" enctype="multipart/form-data">
                                     @csrf
                                     <div class="row">
                                         <div class="col-12">
@@ -82,9 +83,11 @@
                                     <div class="text-right mt-3">
                                         <button class="btn bg-blue">Submit</button>
                                     </div>
-                                </form>
+                                </form> 
                                 <hr>
-                                <div class="row">
+                               
+                               
+                               <div class="row">
                                     @if (!empty($services) && count($services) > 0)
                                     <div class="col-12">Total: {{ count($services) }}</div>
                                     @foreach ($services as $service)
@@ -110,7 +113,30 @@
                                     </div>
                                     @endforeach
                                     @endif
+                                </div> 
+                                @elseif(!empty($servicess))
+                               <div class="row">
+                                    @if (!empty($servicess) && count($servicess) > 0)
+                                    <div class="col-12">Total: {{ count($servicess) }}</div>
+                                    @foreach ($servicess as $service)
+                                    <div class="col-xs-12 col-sm-12 col-md-6 col-lg-3 mt-3">
+                                        <div class="card">
+                                            <div class="card-body p-0">
+                                                <div class="mb-3">
+                                                    <img src="{{ $service['image'] }}" style="width:100% !important; height:200px">
+                                                </div>
+                                                <div class="text-center">
+                                                    <h5>{{ $service['title'] }}</h5>
+                                                    <p>{{ $service['desc'] }}</p>
+                                                </div>
+                                            </div>
+                                           
+                                        </div>
+                                    </div>
+                                    @endforeach
+                                    @endif
                                 </div>
+                                @endif
                             </div>
                         </div>
                     </div>

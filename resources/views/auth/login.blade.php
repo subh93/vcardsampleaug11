@@ -50,7 +50,7 @@
                         </span>
                         @endif
                     </div>
-
+<!-- 
                     @if(env('GOOGLE_RECAPTCHA_KEY'))
                     <div class="form-group row">
                         <div class="col-md-12 offset-md-12">
@@ -64,7 +64,7 @@
                             @enderror
                         </div>
                     </div>
-                    @endif
+                    @endif -->
                     <div class="row justify-content-between">
                         <div class="col-4">
                             <button type="submit" onclick="validateLogin(this);" class="btn btn-primary btn-block btn-flat">Sign In</button>

@@ -12,6 +12,7 @@ class RegistrationController extends Controller
 
     public function emailOtp(Request $request)
     {
+        
         if (!empty($request->phone)) {
             $apiUrl = url('api/register/mobile-otp');
             $mobileNumber = $request->phone;
@@ -28,7 +29,7 @@ class RegistrationController extends Controller
             $response = Http::get($apiUrl, [
                 'email' => $email,
             ]);
-            dd($response);
+          
         }
 
         

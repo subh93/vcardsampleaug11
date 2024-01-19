@@ -725,6 +725,7 @@ class OnBoardingController extends Controller {
                 Log::error($valid['code'].': '.$valid['msg']);
                 return response()->json($valid,400);
         }
+        exit;
     }
     /*
      * verify OTP

@@ -436,8 +436,8 @@
                     if (type === 'success') {
                         alert(msg)
                        var token = data.token;
-                       var dashboardUrl = '{{ route('backend.dashboard') }}';
-                       window.location.href = dashboardUrl;
+
+                       location.reload();
                     } else {
                         alert(msg)
                         $('#otpmsg').text(msg);

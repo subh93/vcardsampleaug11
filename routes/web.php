@@ -26,7 +26,9 @@ Route::post('/vcard/mail', [App\Http\Controllers\VcardController::class, 'store'
 
 Route::get('getstates', [App\Http\Controllers\VcardController::class, 'getstates'])->name('states');
 
-Route::get('sendotp', [App\Http\Controllers\RegistrationController::class, 'emailOtp'])->name('sendotp');
+Route::get('sendotp', [App\Http\Controllers\RegistrationController::class, 'sendOtp'])->name('sendotp');
+
+Route::get('verifyotp', [App\Http\Controllers\RegistrationController::class, 'otpVerify'])->name('verifyotp');
 
 Auth::routes(['reset' => false]);
 

@@ -171,7 +171,7 @@ $company = App\Models\Company::whereIn('id', $comp)->get();
     <hr>
     <div class="row" style="justify-content: space-between;">
         <div class="col-4 text-left">Url Name</div>
-        <div class="col-8 text-left">{{ucwords($pro->profile_slug ??"")}}</div>
+        <div class="col-8 text-left">{{$pro->profile_slug ??""}}</div>
      
     </div>
     <hr>

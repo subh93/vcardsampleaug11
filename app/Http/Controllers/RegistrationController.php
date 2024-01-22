@@ -3,59 +3,123 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 
 class RegistrationController extends Controller
 {
 
-    var $apiHost = 'https://profilemgmt.nowtestme.com/public/api/';
 
-    public function emailOtp(Request $request)
+    public function sendOtp(Request $request)
+    {
+        $apiHost = 'https://profilemgmt.nowtestme.com/public/api/';
+        
+        $mobileNo = '';
+        $ccode = '';
+        $email = '';
+
+        if (!empty($request->phone)) {
+            $mobileNo = $request->phone;
+            $ccode = $request->ccode;
+            $apiUrl = $apiHost. 'register/mobile-otp' ;
+            $headers = [
+                'x-loco-app-ver' => '3',
+                'x-loco-api-ver' => '3',
+                'x-loco-ip' => '3',
+                'x-loco-ua' => 'audio/L24',
+                'x-loco-info' => 'wqwer',
+                'accept' => 'application/json'
+            ];
+            $response = Http::withHeaders($headers)->get($apiUrl, [
+                'mobile' => $mobileNo,
+                'ccode' => $ccode,
+            ]);
+
+            return response()->json($response->json());
+        } elseif (!empty($request->email)) {
+            $email = $request->email;
+            $apiUrl = $apiHost . 'register/email-otp';
+
+            $response = Http::get($apiUrl, [
+                'email' => $email,
+            ]);
+
+            return response()->json($response->json());
+        }
+    }
+
+    public function otpVerify(Request $request)
+    {
+        $apiHost = 'https://profilemgmt.nowtestme.com/public/api/';
+        
+        $email = '';
+        $mobileNo = '';
+        $ccode = '';
+        $otp = '';
+
+        if (!empty($request->phone)) {
+
+            $mobileNo = $request->phone;
+            $ccode = $request->ccode;
+            $otp = $request->otp;
+            $apiUrl = $apiHost.'register/mobile-otp-verify' ;
+            $headers = [
+                'x-loco-app-ver' => '3',
+                'x-loco-api-ver' => '3',
+                'x-loco-ip' => '3',
+                'x-loco-ua' => 'audio/L24',
+                'x-loco-info' => 'wqwer',
+                'accept' => 'application/json'
+            ];
+
+            $response = Http::withHeaders($headers)->post($apiUrl, [
+                'mobile' => $mobileNo,
+                'ccode' => $ccode,
+                'otp' => $otp,
+            ]);
+            $res = $response->json();
+            if (isset($res['data']['token'])) {
+                $token = $res['data']['token'];
+                $user = User::select('id')->where('remember_token', $token)->first();
+        
+                if ($user) {
+                    Auth::loginUsingId($user->id);
+        
+                    return response()->json(['msg' => 'Login successful']);
+                } 
+          
+            return response()->json($response->json());
+
+        } elseif (!empty($request->email)) {
+
+            $email = $request->email;
+            $otp = $request->otp;
+            $apiUrl = $apiHost . 'register/email-otp-verify';
+
+            $response = Http::post($apiUrl, [
+                'email' => $email,
+                'otp' => $otp,
+            ]);
+
+            return response()->json($response->json());
+        }
+    }
+
+    public function mobileOtp(Request $request)
     {
 
+        $apiHost = 'https://profilemgmt.nowtestme.com/public/api/';
         $mobileNo = '';
         $ccode = '';
         $all = $request->all();
-        
-        if (!empty($all['phone'])) {
-            $mobileNo  = $all['phone'];
-            $ccode = $all['ccode'];  
-        } 
-
-        echo $apiUrl = $this->apiHost.'register/mobile-otp?mobile='.$mobileNo.'&ccode=+'.$ccode;
-
-        echo "<pre>====";
-        print($this->getApi($apiUrl));
-        exit;
-
-        $response = Http::get($apiUrl, [
-            'mobile' => $mobileNo,
-            'ccode' => $ccode,
-        ]);   
-
-        echo $apiUrl; exit;
-        echo "<pre>====";
-        echo $apiUrl;
-        //print_r($response);
-        exit;
-        // elseif (!empty($request->email)) {
-        //     $apiUrl = url('api/register/email-otp');
-        //     $email = $request->email;
-            
-        //     $response = Http::get($apiUrl, [
-        //         'email' => $email,
-        //     ]);
-          
-        // }
-
-        
-        dd($response->getBody()->getContents());
+        dd($all);
     }
 
 
-
-    function getApi($url) {
+    function getApi($url)
+    {
         $curl = curl_init($url);
         curl_setopt($curl, CURLOPT_URL, $url);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
@@ -69,6 +133,5 @@ class RegistrationController extends Controller
         $response = curl_exec($curl);
         curl_close($curl);
         return $response;
-
     }
 }

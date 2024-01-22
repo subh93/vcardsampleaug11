@@ -66,6 +66,16 @@
             <p class="my-0">{{ $message }}</p>
         </div>
         @endif
+        @if ($errors->any())
+        <div class="alert alert-danger">
+            <strong>Whoops!</strong> There were some problems with your input.<br><br>
+            <ul>
+                @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+        @endif
         <div class="card-body">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">

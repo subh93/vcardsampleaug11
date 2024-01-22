@@ -83,7 +83,7 @@ class RegistrationController extends Controller
             if (isset($res['data']['token'])) {
                 $token = $res['data']['token'];
                 $user = User::select('id')->where('remember_token', $token)->first();
-        
+        dd($user);
                 if ($user) {
                     Auth::loginUsingId($user->id);
                     return redirect()->route('backend.dashboard'); 

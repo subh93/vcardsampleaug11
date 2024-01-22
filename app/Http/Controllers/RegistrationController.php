@@ -106,6 +106,7 @@ class RegistrationController extends Controller
             return response()->json($response->json());
         }
     }
+}
 
     public function mobileOtp(Request $request)
     {

@@ -29,9 +29,16 @@ class ServiceController extends Controller
         $apiUrl = 'https://bb1168.locowiz.com/v3/get/service/categories/'.$group_id->brand_id;
         $response = Http::get($apiUrl);
         if ($response->successful()) {
-            $data = $response->json();
-            $categories = $data['data']['category'];
-            
+            $res = $response->json();
+            if ($res['msg_type'] === 'success') {
+                $categories = $res['data']['category'];
+                
+            } else {
+                $errorMessage = "There is something error";
+            }
+        } else {
+            $errorMessage = "There is something error";
+        }
             return view('profile.service', compact('categories'));
         }
         //  else {

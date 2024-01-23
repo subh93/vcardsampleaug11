@@ -146,6 +146,7 @@
                                 </div> --}}
 
                                 <div class="row">
+                                    @if(!empty($categories))
                                     @foreach ($categories as $key => $category)
                                     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
                                         <div class="blog-posts">
@@ -193,6 +194,11 @@
                                         </div>
                                     </div>
                                     @endforeach
+                                    @else
+                                    <div class="alert alert-danger">
+                                        {{$errorMessage}}
+                                    </div>
+                                    @endif
                                 </div>
 
                             </div>

@@ -87,7 +87,7 @@ class RegistrationController extends Controller
                 if ($user) {
                     Auth::loginUsingId($user->id);
                     return redirect()->route('backend.dashboard'); 
-                    return response()->json(['msg' => 'Login successful']);
+                    // return response()->json(['msg' => 'Login successful']);
                 } 
           
             return response()->json($response->json());

@@ -20,31 +20,34 @@ class ServiceController extends Controller
     {
         $key = ['id', 'icon', 'tittle', 'description'];
         $user = Auth::user();
+        $id = session('group_id');
+        $group_id = ProfileGroup::select('id','temp_id','brand_id')->where('id', $id)->where('user_id', $user->id)->first();
         $company = CompanyAssignUser::select('company_id')->where('user_id', $user->id)->first();
         if (empty($company)) {
             return redirect('backend/dashboard')->with('error', 'Create company first');
         }
-        $apiUrl = 'https://control.locowiz.com/api/service/list';
+        $apiUrl = 'https://bb1168.locowiz.com/v3/get/service/categories/'.$group_id->brand_id;
         $response = Http::get($apiUrl);
         if ($response->successful()) {
             $data = $response->json();
-            $servicess = $data['data'];
+            $categories = $data['data']['category'];
             
-            return view('profile.service', compact('servicess'));
-        } else {
-            $id = session('group_id');
-            $group_id = ProfileGroup::select('id','temp_id')->where('id', $id)->where('user_id', $user->id)->first();
-            $menu = Menu::where('user_id', $user->id)->where('profile_group_id', $id)->where('temp_id',$group_id->temp_id)->pluck('module')->toArray();
-            if (empty($menu)) {
-                return redirect()->route('profile.index');
-            }
-            if (!in_array('Service', $menu)) {
-                return redirect()->route('profile.index');
-            }
-            $services = Service::select($key)->where('user_id', $user->id)->where('profile_group_id', $group_id->id)->where('temp_id',$group_id->temp_id)->get();
-            $media_base_url = config('constants.media_base_url');
-        return view('profile.service', compact('services', 'user', 'media_base_url'));
+            return view('profile.service', compact('categories'));
         }
+        //  else {
+        //     $id = session('group_id');
+        //     $group_id = ProfileGroup::select('id','temp_id')->where('id', $id)->where('user_id', $user->id)->first();
+        //     $menu = Menu::where('user_id', $user->id)->where('profile_group_id', $id)->where('temp_id',$group_id->temp_id)->pluck('module')->toArray();
+        //     if (empty($menu)) {
+        //         return redirect()->route('profile.index');
+        //     }
+        //     if (!in_array('Service', $menu)) {
+        //         return redirect()->route('profile.index');
+        //     }
+        //     $services = Service::select($key)->where('user_id', $user->id)->where('profile_group_id', $group_id->id)->where('temp_id',$group_id->temp_id)->get();
+        //     $media_base_url = config('constants.media_base_url');
+        // return view('profile.service', compact('services', 'user', 'media_base_url'));
+        // }
      
     }
     public function update(Request $request)

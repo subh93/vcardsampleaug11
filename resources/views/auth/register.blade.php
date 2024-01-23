@@ -439,7 +439,7 @@
 
                        window.location.reload();
                     } else {
-                        alert(msg)
+                        // alert(msg)
                         $('#otpmsg').text(msg);
                     }
 

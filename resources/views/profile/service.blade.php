@@ -1,6 +1,35 @@
 @extends('layouts.master')
 
 @section('content')
+<style>
+    .card-header .title {
+        font-size: 17px;
+        color: #000;
+    }
+
+    .card-header .accicon {
+        float: right;
+        font-size: 20px;
+        width: 1.2em;
+    }
+
+    .card-header {
+        cursor: pointer;
+        border-bottom: none;
+    }
+
+    .card {
+        border: 1px solid #ddd;
+    }
+
+    .card-body {
+        border-top: 1px solid #ddd;
+    }
+
+    .card-header:not(.collapsed) .rotate-icon {
+        transform: rotate(180deg);
+    }
+</style>
 <div class="bg-white px-3 py-1" style="display: flex; justify-content:space-between; align-items:center">
     <div>
         <h4 class=" text-bold my-0 mr-2" style="color: #0A58CA;">{{ __('My Profile') }}</h4>
@@ -59,35 +88,36 @@
                         </div>
                         <div class="card-body">
                             <div class="genral">
+                                {{--
                                 @if(empty($servicess))
                                <form action="{{ route('profile.supdate') }}" method="post" enctype="multipart/form-data">
-                                    @csrf
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mb-2">
-                                                <label for=""><strong>Logo:</strong></label>
-                                                <input type="file" name="logo" class="form-control " placeholder="Add image" style="padding: 3px;" accept="image/*" required>
-                                                <img id="image" src="" class="img-fluid img-thumbnail mt-1" width="150" style="display: none">
-                                            </div>
-                                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mb-2">
-                                                <label for=""><strong>Tittle:</strong></label>
-                                                <input type="text" id="img_name" name="tittle" class="form-control mt-1" placeholder="Add Tittle" style="padding: 3px;" value="{{ old('tittle') }}" required>
-                                            </div>
-                                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mb-1">
-                                                <label for=""><strong>Description:</strong></label>
-                                                <textarea class="form-control" id="desc" name="description" placeholder="Description" required>{{old('description')}}</textarea>
-                                            </div>
-                                            <input type="hidden" name="hidden" id="image_id" class="form-control " value="" style="padding: 3px;">
+                                @csrf
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mb-2">
+                                            <label for=""><strong>Logo:</strong></label>
+                                            <input type="file" name="logo" class="form-control " placeholder="Add image" style="padding: 3px;" accept="image/*" required>
+                                            <img id="image" src="" class="img-fluid img-thumbnail mt-1" width="150" style="display: none">
                                         </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mb-2">
+                                            <label for=""><strong>Tittle:</strong></label>
+                                            <input type="text" id="img_name" name="tittle" class="form-control mt-1" placeholder="Add Tittle" style="padding: 3px;" value="{{ old('tittle') }}" required>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mb-1">
+                                            <label for=""><strong>Description:</strong></label>
+                                            <textarea class="form-control" id="desc" name="description" placeholder="Description" required>{{old('description')}}</textarea>
+                                        </div>
+                                        <input type="hidden" name="hidden" id="image_id" class="form-control " value="" style="padding: 3px;">
                                     </div>
-                                    <div class="text-right mt-3">
-                                        <button class="btn bg-blue">Submit</button>
-                                    </div>
-                                </form> 
+                                </div>
+                                <div class="text-right mt-3">
+                                    <button class="btn bg-blue">Submit</button>
+                                </div>
+                                </form>
                                 <hr>
-                               
-                               
-                               <div class="row">
+
+
+                                <div class="row">
                                     @if (!empty($services) && count($services) > 0)
                                     <div class="col-12">Total: {{ count($services) }}</div>
                                     @foreach ($services as $service)
@@ -113,36 +143,64 @@
                                     </div>
                                     @endforeach
                                     @endif
-                                </div> 
-                                @elseif(!empty($servicess))
-                               <div class="row">
-                                    @if (!empty($servicess) && count($servicess) > 0)
-                                    <div class="col-12">Total: {{ count($servicess) }}</div>
-                                    @foreach ($servicess as $service)
-                                    <div class="col-xs-12 col-sm-12 col-md-6 col-lg-3 mt-3">
-                                        <div class="card">
-                                            <div class="card-body p-0">
-                                                <div class="mb-3">
-                                                    <img src="{{ $service['image'] }}" style="width:100% !important; height:200px">
-                                                </div>
-                                                <div class="text-center">
-                                                    <h5>{{ $service['title'] }}</h5>
-                                                    <p>{{ $service['desc'] }}</p>
+                                </div> --}}
+
+                                <div class="row">
+                                    @foreach ($categories as $key => $category)
+                                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+                                        <div class="blog-posts">
+                                            <div class="">
+                                                <div class="blog-item-wrapper">
+
+                                                    <div class="accordion" id="accordionExample">
+                                                        <div class="card m-2">
+                                                            <div class="card-header collapsed" data-toggle="collapse" data-target="#Service{{ $key + 1 }}" aria-expanded="false" aria-controls="collapseTwo">
+                                                                <span class="title">{{ ucwords($category['name']) ?? '' }} </span>
+                                                                <span class="accicon"><i class="fas fa-angle-down rotate-icon"></i></span>
+                                                            </div>
+                                                            <div id="Service{{ $key + 1 }}" class="collapse" data-parent="#accordionExample">
+                                                                <div class="card-body">
+                                                                    @foreach ($category['services'] as $service)
+                                                                    <div class="card">
+                                                                        <div class="blog-item">
+                                                                            <div class="blog-item-thumb">
+                                                                                <a href="#!" class="d-flex justify-content-center">
+                                                                                    <img id="" src="https://locowiz.s3.ap-south-1.amazonaws.com/locomedia/chandan-pvt/img/company/1705041384.png" class="img-fluid img-thumbnail mt-1" style="width:150px;height:150px;border-radius:50%">
+                                                                                </a>
+                                                                            </div>
+                                                                            <div class="blog-item-description">
+                                                                                <div class="blog-item-title-wrapper text-center">
+                                                                                    <h2 class="blog-item-title title-border" style="border-bottom: 1px dotted #fd6151;"><a href="#!" class="loadPost">{{ $service['service_name'] ?? '' }}</a>
+                                                                                    </h2>
+                                                                                </div>
+
+                                                                                <p class="m-2">
+                                                                                    {{ ucwords($service['service_description']) ?? '' }}
+                                                                                </p>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    @endforeach
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+
+                                                        <!-- /blog item - infos -->
+                                                    </div>
                                                 </div>
                                             </div>
-                                           
                                         </div>
                                     </div>
                                     @endforeach
-                                    @endif
                                 </div>
-                                @endif
+
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
-               
+
                     @include('profile.preview')
                 </div>
             </div>
@@ -155,7 +213,11 @@
     $('.template-radio').on('click', function() {
 
         var template = $(this).val();
-        var id = {{request('id')}}
+        var id = {
+            {
+                request('id')
+            }
+        }
         $.ajax({
             url: "{{ route('updatetemp') }}",
             method: 'get',
@@ -164,12 +226,13 @@
                 template: template
             },
             success: function(response) {
-               $('#temp').html(template);
-               location.reload()
+                $('#temp').html(template);
+                location.reload()
             },
         });
 
     });
+
     function myfunction(value, name, img, desc) {
 
         var id = value;

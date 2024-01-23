@@ -32,13 +32,13 @@ class VcardController extends Controller
     {
 
         $whereSlug[] = ['profile_slug','=',$slug];
-        $profilegrp = ProfileGroup::select('id','profile_slug','user_id')->where($whereSlug)->get()->first();
+        $profilegrp = ProfileGroup::select('id','profile_slug','user_id','brand_id','hostname')->where($whereSlug)->get()->first();
         if(empty($profilegrp)) {
             abort(404);
         }
         $groupid = $profilegrp->id;
         $user_id = $profilegrp->user_id;
-        
+        $host = $profilegrp->hostname;
         $user = User::join('user_translations', 'user_translations.user_id', '=', 'users.id')
             ->where(['users.id' => $user_id,'user_translations.user_id' => $user_id])->first();
         if (empty($user)) {
@@ -50,8 +50,15 @@ class VcardController extends Controller
         if (!empty($group_id)) {
             $imgs       = Gallery::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName,'temp_id' => $group_id->temp_id])->get();
             $home       = Home::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName])->first();
-            $services   = Service::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName,'temp_id' => $group_id->temp_id])->get();
-            
+            // $services   = Service::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName,'temp_id' => $group_id->temp_id])->get();
+            $services = "";
+            $apiUrl = 'https://bb1168.locowiz.com/v3/get/service/categories/'.$profilegrp->brand_id;
+            $response = Http::get($apiUrl);
+            $res = $response->json();
+            if($res['msg_type'] === 'success'){
+                $categories = $res['data']['category'];
+                
+            }
             $clients    = Client::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName,'temp_id' => $group_id->temp_id])->get();
             $about      = About::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName,'temp_id' => $group_id->temp_id])->first();
             $visibility = Setting::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName])->first();
@@ -80,14 +87,14 @@ class VcardController extends Controller
         }
         $temp = Template::where('id',$group_id->temp_id)->first();
          if($temp->template === 'basic'){
-            return view('template.basic', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus','desigination','profile','user_id','groupid'));
+            return view('template.basic', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus','desigination','profile','user_id','groupid','categories'));
          }
          if($temp->template === 'customized-field'){
-            return view('template.customized', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus','desigination','profile','user_id','groupid'));
+            return view('template.customized', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus','desigination','profile','user_id','groupid','categories','host'));
          }
 
          if($temp->template === 'create-template'){
-            return view('template.createtemplate', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus','desigination','profile','user_id','groupid'));
+            return view('template.createtemplate', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus','desigination','profile','user_id','groupid','categories'));
          }
        
     }

@@ -18,6 +18,8 @@ class ServiceController extends Controller
 
     public function index()
     {
+        $categories = "";
+        $errorMessage = "";
         $key = ['id', 'icon', 'tittle', 'description'];
         $user = Auth::user();
         $id = session('group_id');
@@ -39,8 +41,8 @@ class ServiceController extends Controller
         } else {
             $errorMessage = "There is something error";
         }
-            return view('profile.service', compact('categories'));
-        }
+            return view('profile.service', compact('categories','errorMessage'));
+        
         //  else {
         //     $id = session('group_id');
         //     $group_id = ProfileGroup::select('id','temp_id')->where('id', $id)->where('user_id', $user->id)->first();

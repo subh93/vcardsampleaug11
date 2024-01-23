@@ -239,7 +239,7 @@
                     <!-- BLOG POSTS -->
                     <div class="blog-posts">
                         <!-- blog-item -->
-
+                        @if(!empty($categories))
                         @foreach ($categories as $key => $category)
 
                         <div class="">
@@ -285,7 +285,11 @@
 
                         </div>
                         @endforeach
-
+                        @else
+                        <div class="alert alert-danger">
+                            {{$errorMessage}}
+                        </div>
+                        @endif
                     </div>
                 </div>
             </div>

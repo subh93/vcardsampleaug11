@@ -437,7 +437,7 @@
                         alert(msg)
                        var token = data.token;
 
-                       location.reload();
+                       window.location.reload();
                     } else {
                         alert(msg)
                         $('#otpmsg').text(msg);

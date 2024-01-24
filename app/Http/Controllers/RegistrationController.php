@@ -101,8 +101,9 @@ class RegistrationController extends Controller
                 'otp' => $otp,
             ]);
             $res = $response->json();
+            dd($res['data']['token']);
             if ($res) {
-                $user = User::select('id')->where('email', $email)->first();
+                $user = User::select('id')->where('remember_token', $email)->first();
                 if (!empty($user)) {
                     Auth::loginUsingId($user->id);
                     return response()->json(['type' => 'success', 'msg' => 'Login successful']);

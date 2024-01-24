@@ -101,14 +101,12 @@ class RegistrationController extends Controller
                 'otp' => $otp,
             ]);
             $res = $response->json();
-            $tokenableId = $res['data']['token']['tokenable_id'];
-            dd($tokenableId);
-            $res = "";
-            $token = $res['data']['token'];
+            
+            $tokenId = $res['data']['token']['tokenable_id'];
            
-            if ($res) {
-                $user = User::select('id')->where('remember_token', $token)->first();
-                dd( $user);
+            if ($tokenId) {
+                $user = User::select('id')->where('id', $tokenId)->first();
+        
                 if (!empty($user)) {
                     Auth::loginUsingId($user->id);
                     return response()->json(['type' => 'success', 'msg' => 'Login successful']);

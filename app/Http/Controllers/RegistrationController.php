@@ -101,7 +101,8 @@ class RegistrationController extends Controller
                 'otp' => $otp,
             ]);
             $res = $response->json();
-            dd($res['data']['token']);
+            $token = $res['data']['token'];
+            dd($token->tokenable_id);
             if ($res) {
                 $user = User::select('id')->where('remember_token', $email)->first();
                 if (!empty($user)) {

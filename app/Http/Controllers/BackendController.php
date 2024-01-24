@@ -30,6 +30,9 @@ class BackendController extends Controller
     {
         // dd(session('loginFromId'));
         $company_id = '';
+        $company = '';
+        $profiles = ''; 
+        $card = '';
         $user = auth()->user()->id;
         $cum =  CompanyAssignUser::select('company_id')->where('user_id', $user)->get();
         if(auth()->user()->hasRole('Client'))

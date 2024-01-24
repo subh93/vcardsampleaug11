@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\Common;
 use App\Http\Controllers\Controller;
 use App\Models\ProfileGroup;
 use App\Models\Role;
@@ -64,6 +65,7 @@ class RegistrationController extends Controller
 
         if (!empty($request->phone)) {
 
+            $name = $request->name; 
             $mobileNo = $request->phone;
             $ccode = $request->ccode;
             $otp = $request->otp;
@@ -89,6 +91,10 @@ class RegistrationController extends Controller
                 if (!empty($user)) {
                     Auth::loginUsingId($user->id);
                     $role = Role::where('name','Client')->first();
+                    User::where('id', $user->id)->update([
+                        'name' => $name,
+                        'slug'     => Common::slugify($name),
+                    ]);
                     $user->assignRole($role->id);
                     $val = 1;
                     $group = ProfileGroup::create([

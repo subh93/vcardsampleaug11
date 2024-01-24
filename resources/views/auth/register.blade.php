@@ -402,6 +402,9 @@
 
         $('#validate').on('click', function() {
 
+            var firstName = $('#first-name').val();
+            var lastName = $('#last-name').val();
+            var name = firstName + ' ' + lastName;
             var email = $('#eml').val();
             var phone = $('#phn').val();
             var phnInput = $("#phn");
@@ -420,6 +423,7 @@
                 url: "{{ route('verifyotp') }}",
                 type: 'get',
                 data: {
+                    name:name,
                     email: email,
                     phone: phone,
                     ccode: ccode,

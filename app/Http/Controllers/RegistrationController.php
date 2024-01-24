@@ -15,7 +15,7 @@ class RegistrationController extends Controller
     public function sendOtp(Request $request)
     {
         $apiHost = 'https://profilemgmt.nowtestme.com/public/api/';
-        
+
         $mobileNo = '';
         $ccode = '';
         $email = '';
@@ -23,7 +23,7 @@ class RegistrationController extends Controller
         if (!empty($request->phone)) {
             $mobileNo = $request->phone;
             $ccode = $request->ccode;
-            $apiUrl = $apiHost. 'register/mobile-otp' ;
+            $apiUrl = $apiHost . 'register/mobile-otp';
             $headers = [
                 'x-loco-app-ver' => '3',
                 'x-loco-api-ver' => '3',
@@ -53,7 +53,7 @@ class RegistrationController extends Controller
     public function otpVerify(Request $request)
     {
         $apiHost = 'https://profilemgmt.nowtestme.com/public/api/';
-        
+
         $email = '';
         $mobileNo = '';
         $ccode = '';
@@ -64,7 +64,7 @@ class RegistrationController extends Controller
             $mobileNo = $request->phone;
             $ccode = $request->ccode;
             $otp = $request->otp;
-            $apiUrl = $apiHost.'register/mobile-otp-verify' ;
+            $apiUrl = $apiHost . 'register/mobile-otp-verify';
             $headers = [
                 'x-loco-app-ver' => '3',
                 'x-loco-api-ver' => '3',
@@ -81,17 +81,15 @@ class RegistrationController extends Controller
             ]);
             $res = $response->json();
             if ($res) {
-               
                 $user = User::select('id')->where('phone_number', $mobileNo)->first();
-        
-                if ($user) {
+                if (!empty($user)) {
                     Auth::loginUsingId($user->id);
-                    return redirect()->route('backend.dashboard'); 
+                    return response()->json(['type' => 'success', 'msg' => 'Login successful']);
                     // return response()->json(['msg' => 'Login successful']);
-                } 
-          
-            return response()->json($response->json());
+                }
 
+                return response()->json($response->json());
+            }
         } elseif (!empty($request->email)) {
 
             $email = $request->email;
@@ -102,11 +100,19 @@ class RegistrationController extends Controller
                 'email' => $email,
                 'otp' => $otp,
             ]);
+            $res = $response->json();
+            if ($res) {
+                $user = User::select('id')->where('email', $email)->first();
+                if (!empty($user)) {
+                    Auth::loginUsingId($user->id);
+                    return response()->json(['type' => 'success', 'msg' => 'Login successful']);
+                    // return response()->json(['msg' => 'Login successful']);
+                }
 
-            return response()->json($response->json());
+                return response()->json($response->json());
+            }
         }
     }
-}
 
     public function mobileOtp(Request $request)
     {

@@ -434,9 +434,7 @@
                     var code = response.code;
 
                     if (type === 'success') {
-                        alert(msg)
-                       var token = data.token;
-
+                        alert("success");
                        window.location.reload();
                     } else {
                         // alert(msg)

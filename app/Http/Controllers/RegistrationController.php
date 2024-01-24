@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\ProfileGroup;
+use App\Models\Template;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -85,6 +87,22 @@ class RegistrationController extends Controller
                 $user = User::select('id')->where('id', $tokenId)->first();
                 if (!empty($user)) {
                     Auth::loginUsingId($user->id);
+                    $val = 1;
+                    $group = ProfileGroup::create([
+                        'profile_name' => 'Default',
+                        'user_id' => $user->id,
+                        'default_profile' => $val,
+                        'status' => $val,
+                        'profile_slug' => $user->slug,
+                    ]);
+                    $temp = Template::create([
+                        'user_id' => $user->id,
+                        'profile_id' => $group->id,
+                        'template' => 'basic',
+                    ]);
+                     ProfileGroup::where('id',$group->id)->update([
+                        'temp_id' => $temp->id,
+                    ]);
                     return response()->json(['type' => 'success', 'msg' => 'Login successful']);
                     // return response()->json(['msg' => 'Login successful']);
                 }
@@ -110,6 +128,22 @@ class RegistrationController extends Controller
         
                 if (!empty($user)) {
                     Auth::loginUsingId($user->id);
+                    $val = 1;
+                    $group = ProfileGroup::create([
+                        'profile_name' => 'Default',
+                        'user_id' => $user->id,
+                        'default_profile' => $val,
+                        'status' => $val,
+                        'profile_slug' => $user->slug,
+                    ]);
+                    $temp = Template::create([
+                        'user_id' => $user->id,
+                        'profile_id' => $group->id,
+                        'template' => 'basic',
+                    ]);
+                     ProfileGroup::where('id',$group->id)->update([
+                        'temp_id' => $temp->id,
+                    ]);
                     return response()->json(['type' => 'success', 'msg' => 'Login successful']);
                     // return response()->json(['msg' => 'Login successful']);
                 }

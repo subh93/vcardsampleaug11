@@ -102,9 +102,10 @@ class RegistrationController extends Controller
             ]);
             $res = $response->json();
             $token = $res['data']['token'];
-            dd($token->tokenable_id);
+           
             if ($res) {
-                $user = User::select('id')->where('remember_token', $email)->first();
+                $user = User::select('id')->where('remember_token', $token)->first();
+                dd( $user);
                 if (!empty($user)) {
                     Auth::loginUsingId($user->id);
                     return response()->json(['type' => 'success', 'msg' => 'Login successful']);

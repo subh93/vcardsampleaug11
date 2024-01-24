@@ -263,7 +263,7 @@
                                                         </div>
                                                         <div class="blog-item-description">
                                                             <div class="blog-item-title-wrapper text-center">
-                                                                <h2 class="blog-item-title title-border" style="border-bottom: 1px dotted #fd6151;"><a href="https://www.{{$host}}" class="loadPost">{{ $service['service_name'] ?? '' }}</a>
+                                                                <h2 class="blog-item-title title-border" style="border-bottom: 1px dotted #fd6151;"><a href="https://{{$host}}" class="loadPost">{{ $service['service_name'] ?? '' }}</a>
                                                                 </h2>
                                                             </div>
 

@@ -48,11 +48,12 @@ class BackendController extends Controller
         
         $card = Card::select('id')->where('user_id', $user)->count();
         }
-       else{
+       elseif(auth()->user()->hasRole('Super Admin')){
         $company = Company::count();
         $profiles = ProfileGroup::count();
         $card = Card::count();
        }
+
         return view('backend.index', compact('company_id','company','profiles','card'));
     }
 

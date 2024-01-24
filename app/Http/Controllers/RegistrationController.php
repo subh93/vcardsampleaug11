@@ -80,8 +80,9 @@ class RegistrationController extends Controller
                 'otp' => $otp,
             ]);
             $res = $response->json();
-            if ($res) {
-                $user = User::select('id')->where('phone_number', $mobileNo)->first();
+            $tokenId = $res['data']['token']['tokenable_id'];
+            if ($tokenId) {
+                $user = User::select('id')->where('id', $tokenId)->first();
                 if (!empty($user)) {
                     Auth::loginUsingId($user->id);
                     return response()->json(['type' => 'success', 'msg' => 'Login successful']);
@@ -116,33 +117,5 @@ class RegistrationController extends Controller
                 return response()->json($response->json());
             }
         }
-    }
-
-    public function mobileOtp(Request $request)
-    {
-
-        $apiHost = 'https://profilemgmt.nowtestme.com/public/api/';
-        $mobileNo = '';
-        $ccode = '';
-        $all = $request->all();
-        dd($all);
-    }
-
-
-    function getApi($url)
-    {
-        $curl = curl_init($url);
-        curl_setopt($curl, CURLOPT_URL, $url);
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-
-        $headers = array(
-            "X-Custom-Header: header-value",
-            "Content-Type: application/json"
-        );
-        curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
-        curl_setopt($curl, CURLOPT_HEADER, true);
-        $response = curl_exec($curl);
-        curl_close($curl);
-        return $response;
     }
 }

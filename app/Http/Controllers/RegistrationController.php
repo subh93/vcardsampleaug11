@@ -100,8 +100,10 @@ class RegistrationController extends Controller
                 'email' => $email,
                 'otp' => $otp,
             ]);
-            $res = $response->json();
-            dd($res);
+            // $res = $response->json();
+            $responseBody = $response->getBody();
+            dd($responseBody);
+            $res = "";
             $token = $res['data']['token'];
            
             if ($res) {

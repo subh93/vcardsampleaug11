@@ -101,6 +101,7 @@ class RegistrationController extends Controller
                 'otp' => $otp,
             ]);
             $res = $response->json();
+            dd($res);
             $token = $res['data']['token'];
            
             if ($res) {

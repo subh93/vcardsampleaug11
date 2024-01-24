@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\Common;
 use App\Models\Country;
 use App\Models\About;
 use App\Models\Activity;
@@ -20,6 +21,7 @@ use App\Models\User;
 use App\Models\Vcard;
 use App\Models\State;
 use App\Models\Template;
+use Faker\Extension\Helper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -54,8 +56,14 @@ class VcardController extends Controller
             $services = "";
             $errorMessage = "";
             $categories = "";
-            $apiUrl = 'https://control.locowiz.com/api/get/service/categories/'.$profilegrp->brand_id;
-                $response = Http::get($apiUrl);
+            // $apiUrl = 'https://control.locowiz.com/api/get/service/categories/'.$profilegrp->brand_id;
+                $api = 'get/service/categories/'.$profilegrp->brand_id;
+                $method = 'get';
+                $baseurl = config('project.url.servicelist');
+                $apiUrl = $baseurl.$api;
+                $response = Common::apiCall($apiUrl,$method);
+              
+                // $response = Http::get($apiUrl);
                 $res = $response->json();
                 if ($response->successful()) {
                     $res = $response->json();

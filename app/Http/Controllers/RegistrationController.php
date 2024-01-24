@@ -18,7 +18,7 @@ class RegistrationController extends Controller
 
     public function sendOtp(Request $request)
     {
-        $apiHost = 'https://profilemgmt.nowtestme.com/public/api/';
+        // $apiHost = 'https://profilemgmt.nowtestme.com/public/api/';
 
         $mobileNo = '';
         $ccode = '';
@@ -27,29 +27,46 @@ class RegistrationController extends Controller
         if (!empty($request->phone)) {
             $mobileNo = $request->phone;
             $ccode = $request->ccode;
-            $apiUrl = $apiHost . 'register/mobile-otp';
-            $headers = [
-                'x-loco-app-ver' => '3',
-                'x-loco-api-ver' => '3',
-                'x-loco-ip' => '3',
-                'x-loco-ua' => 'audio/L24',
-                'x-loco-info' => 'wqwer',
-                'accept' => 'application/json'
-            ];
-            $response = Http::withHeaders($headers)->get($apiUrl, [
+            // $apiUrl = $apiHost . 'register/mobile-otp';
+            // $headers = [
+            //     'x-loco-app-ver' => '3',
+            //     'x-loco-api-ver' => '3',
+            //     'x-loco-ip' => '3',
+            //     'x-loco-ua' => 'audio/L24',
+            //     'x-loco-info' => 'wqwer',
+            //     'accept' => 'application/json'
+            // ];
+            $api = 'register/mobile-otp';
+            $data = [
                 'mobile' => $mobileNo,
                 'ccode' => $ccode,
-            ]);
+            ];
+            $baseurl = config('project.url.register');
+            $apiUrl = $baseurl . $api;
+            $method = 'get';
+            $response = Common::apiCall($apiUrl, $method, $data);
+            // $response = Http::withHeaders($headers)->get($apiUrl, [
+            //     'mobile' => $mobileNo,
+            //     'ccode' => $ccode,
+            // ]);
 
             return response()->json($response->json());
         } elseif (!empty($request->email)) {
             $email = $request->email;
-            $apiUrl = $apiHost . 'register/email-otp';
+            // $apiUrl = $apiHost . 'register/email-otp';
 
-            $response = Http::get($apiUrl, [
+            // $response = Http::get($apiUrl, [
+            //     'email' => $email,
+            // ]);
+
+            $api = 'register/email-otp';
+            $data = [
                 'email' => $email,
-            ]);
-
+            ];
+            $baseurl = config('project.url.register');
+            $apiUrl = $baseurl . $api;
+            $method = 'get';
+            $response = Common::apiCall($apiUrl, $method, $data);
             return response()->json($response->json());
         }
     }
@@ -65,32 +82,44 @@ class RegistrationController extends Controller
 
         if (!empty($request->phone)) {
 
-            $name = $request->name; 
-            $mobileNo = $request->phone;
-            $ccode = $request->ccode;
-            $otp = $request->otp;
-            $apiUrl = $apiHost . 'register/mobile-otp-verify';
-            $headers = [
-                'x-loco-app-ver' => '3',
-                'x-loco-api-ver' => '3',
-                'x-loco-ip' => '3',
-                'x-loco-ua' => 'audio/L24',
-                'x-loco-info' => 'wqwer',
-                'accept' => 'application/json'
-            ];
+            // $name = $request->name; 
+            // $mobileNo = $request->phone;
+            // $ccode = $request->ccode;
+            // $otp = $request->otp;
+            // $apiUrl = $apiHost . 'register/mobile-otp-verify';
+            // $headers = [
+            //     'x-loco-app-ver' => '3',
+            //     'x-loco-api-ver' => '3',
+            //     'x-loco-ip' => '3',
+            //     'x-loco-ua' => 'audio/L24',
+            //     'x-loco-info' => 'wqwer',
+            //     'accept' => 'application/json'
+            // ];
 
-            $response = Http::withHeaders($headers)->post($apiUrl, [
+            // $response = Http::withHeaders($headers)->post($apiUrl, [
+            //     'mobile' => $mobileNo,
+            //     'ccode' => $ccode,
+            //     'otp' => $otp,
+            // ]);
+            // $res = $response->json();
+
+            $api = 'register/mobile-otp-verify';
+            $data = [
                 'mobile' => $mobileNo,
                 'ccode' => $ccode,
                 'otp' => $otp,
-            ]);
-            $res = $response->json();
+            ];
+            $baseurl = config('project.url.register');
+            $apiUrl = $baseurl . $api;
+            $method = 'post';
+            $res = Common::apiCall($apiUrl, $method, $data);
+
             $tokenId = $res['data']['token']['tokenable_id'];
             if ($tokenId) {
                 $user = User::select('id')->where('id', $tokenId)->first();
                 if (!empty($user)) {
                     Auth::loginUsingId($user->id);
-                    $role = Role::where('name','Client')->first();
+                    $role = Role::where('name', 'Client')->first();
                     User::where('id', $user->id)->update([
                         'name' => $name,
                         'slug'     => Common::slugify($name),
@@ -109,32 +138,44 @@ class RegistrationController extends Controller
                         'profile_id' => $group->id,
                         'template' => 'basic',
                     ]);
-                     ProfileGroup::where('id',$group->id)->update([
+                    ProfileGroup::where('id', $group->id)->update([
                         'temp_id' => $temp->id,
                     ]);
                     return response()->json(['type' => 'success', 'msg' => 'Login successful']);
                     // return response()->json(['msg' => 'Login successful']);
                 }
 
-                return response()->json($response->json());
+                return response()->json($res->json());
             }
         } elseif (!empty($request->email)) {
 
             $email = $request->email;
             $otp = $request->otp;
-            $apiUrl = $apiHost . 'register/email-otp-verify';
+            // $apiUrl = $apiHost . 'register/email-otp-verify';
 
-            $response = Http::post($apiUrl, [
+            // $response = Http::post($apiUrl, [
+            //     'email' => $email,
+            //     'otp' => $otp,
+            // ]);
+            // $res = $response->json();
+
+
+            $api = 'register/email-otp-verify';
+            $data = [
+                'mobile' => $mobileNo,
                 'email' => $email,
                 'otp' => $otp,
-            ]);
-            $res = $response->json();
-            
+            ];
+            $baseurl = config('project.url.register');
+            $apiUrl = $baseurl . $api;
+            $method = 'post';
+            $res = Common::apiCall($apiUrl, $method, $data);
+
             $tokenId = $res['data']['token']['tokenable_id'];
-           
+
             if ($tokenId) {
                 $user = User::select('id')->where('id', $tokenId)->first();
-        
+
                 if (!empty($user)) {
                     Auth::loginUsingId($user->id);
                     $val = 1;
@@ -150,14 +191,14 @@ class RegistrationController extends Controller
                         'profile_id' => $group->id,
                         'template' => 'basic',
                     ]);
-                     ProfileGroup::where('id',$group->id)->update([
+                    ProfileGroup::where('id', $group->id)->update([
                         'temp_id' => $temp->id,
                     ]);
                     return response()->json(['type' => 'success', 'msg' => 'Login successful']);
                     // return response()->json(['msg' => 'Login successful']);
                 }
 
-                return response()->json($response->json());
+                return response()->json($res->json());
             }
         }
     }

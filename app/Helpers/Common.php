@@ -10,10 +10,33 @@ use App\CompanyManagerMapping;
 use App\Models\Company;
 use App\Models\Permission;
 use App\Models\ProfileGroup;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
 class Common
 {
+
+    public static function apiCall($apiUrl,$method='get',$data='')
+    {
+        $headers = [
+            'x-loco-app-ver' => '3',
+            'x-loco-api-ver' => '3',
+            'x-loco-ip' => '3',
+            'x-loco-ua' => 'audio/L24',
+            'x-loco-info' => 'wqwer',
+            'accept' => 'application/json'
+        ];
+        
+        if($method === 'get'){
+            $response = Http::withHeaders($headers)->get($apiUrl,$data);
+        }
+
+        if($method === 'post'){
+            $response = Http::withHeaders($headers)->post($apiUrl,$data);
+        }
+       
+       return $response;
+    }
 
     public static function profile()
     {

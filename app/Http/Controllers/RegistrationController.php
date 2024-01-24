@@ -82,10 +82,10 @@ class RegistrationController extends Controller
 
         if (!empty($request->phone)) {
 
-            // $name = $request->name; 
-            // $mobileNo = $request->phone;
-            // $ccode = $request->ccode;
-            // $otp = $request->otp;
+            $name = $request->name; 
+            $mobileNo = $request->phone;
+            $ccode = $request->ccode;
+            $otp = $request->otp;
             // $apiUrl = $apiHost . 'register/mobile-otp-verify';
             // $headers = [
             //     'x-loco-app-ver' => '3',
@@ -149,6 +149,7 @@ class RegistrationController extends Controller
             }
         } elseif (!empty($request->email)) {
 
+            $name = $request->name; 
             $email = $request->email;
             $otp = $request->otp;
             // $apiUrl = $apiHost . 'register/email-otp-verify';
@@ -169,7 +170,8 @@ class RegistrationController extends Controller
             $baseurl = config('project.url.register');
             $apiUrl = $baseurl . $api;
             $method = 'post';
-            $res = Common::apiCall($apiUrl, $method, $data);
+            $response = Common::apiCall($apiUrl, $method, $data);
+            $res = $response->json();
 
             $tokenId = $res['data']['token']['tokenable_id'];
 
@@ -178,6 +180,12 @@ class RegistrationController extends Controller
 
                 if (!empty($user)) {
                     Auth::loginUsingId($user->id);
+                    $role = Role::where('name', 'Client')->first();
+                    User::where('id', $user->id)->update([
+                        'name' => $name,
+                        'slug'     => Common::slugify($name),
+                    ]);
+                    $user->assignRole($role->id);
                     $val = 1;
                     $group = ProfileGroup::create([
                         'profile_name' => 'Default',
@@ -198,7 +206,7 @@ class RegistrationController extends Controller
                     // return response()->json(['msg' => 'Login successful']);
                 }
 
-                return response()->json($res->json());
+                return response()->json($response->json());
             }
         }
     }

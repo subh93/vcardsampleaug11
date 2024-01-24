@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\ProfileGroup;
+use App\Models\Role;
 use App\Models\Template;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -87,6 +88,8 @@ class RegistrationController extends Controller
                 $user = User::select('id')->where('id', $tokenId)->first();
                 if (!empty($user)) {
                     Auth::loginUsingId($user->id);
+                    $role = Role::where('name','Client')->first();
+                    $user->assignRole($role->id);
                     $val = 1;
                     $group = ProfileGroup::create([
                         'profile_name' => 'Default',

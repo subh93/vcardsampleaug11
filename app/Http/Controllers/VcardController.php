@@ -54,7 +54,7 @@ class VcardController extends Controller
             $services = "";
             $errorMessage = "";
             $categories = "";
-            $apiUrl = 'https://bb1168.locowiz.com/v3/get/service/categories/' . $profilegrp->brand_id;
+            $apiUrl = 'https://control.locowiz.com/api/get/service/categories/' . $profilegrp->brand_id;
                 $response = Http::get($apiUrl);
                 $res = $response->json();
                 if ($response->successful()) {

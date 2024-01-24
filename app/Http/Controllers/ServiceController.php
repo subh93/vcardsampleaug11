@@ -28,7 +28,7 @@ class ServiceController extends Controller
         if (empty($company)) {
             return redirect('backend/dashboard')->with('error', 'Create company first');
         }
-        $apiUrl = 'https://bb1168.locowiz.com/v3/get/service/categories/'.$group_id->brand_id;
+        $apiUrl = 'https://control.locowiz.com/api/get/service/categories/'.$group_id->brand_id;
         $response = Http::get($apiUrl);
         if ($response->successful()) {
             $res = $response->json();

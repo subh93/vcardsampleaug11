@@ -539,7 +539,7 @@ class OnBoardingController extends Controller {
             // $savingD['username'] = $username;
             // $savingD['password'] = Hash::make(Str::random(50));
             $savingD['remember_token'] = Str::random(50);
-            $savingD['role_id'] = 9;       // normal user fo
+            $savingD['role_id'] = 3;       // normal user fo
             $savingD['bonusjoined'] = 0;        
             $savingD['bonusmemberadd'] = 0;
             $bytes = random_bytes(4);

@@ -72,7 +72,7 @@ $id = session('loginFromId');
                             @php 
                             $password = App\Models\User::select('password')->where('id',auth()->user()->id)->first();
                             @endphp
-                            @if(empty($password))
+                            @if(empty($password->password))
                             <li class="nav-item">
                                 <a href="{{ route('createpassword') }}" class="nav-link">
                                     <i class="fa fa-key"></i>&nbsp;

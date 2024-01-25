@@ -28,7 +28,7 @@ class User extends Authenticatable
     use \Astrotomic\Translatable\Translatable;
 
 
-    public $translatedAttributes = ['name', 'contact_person', 'name','designation','image','address', 'address2', 'city', 'state', 'country', 'landmark', 'locality', 'slug'];
+    public $translatedAttributes = ['name', 'contact_person','user_id', 'name','designation','image','address', 'address2', 'city', 'state', 'country', 'landmark', 'locality', 'slug'];
 
     protected $guarded = ['id'];
 

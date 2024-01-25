@@ -8,6 +8,7 @@ use App\Models\ProfileGroup;
 use App\Models\Role;
 use App\Models\Template;
 use App\Models\User;
+use App\Models\UserTranslation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
@@ -120,7 +121,8 @@ class RegistrationController extends Controller
                 if (!empty($user)) {
                     Auth::loginUsingId($user->id);
                     $role = Role::where('name', 'Client')->first();
-                    User::where('id', $user->id)->update([
+                    UserTranslation::create([
+                        'user_id' => $user->id,
                         'name' => $name,
                         'slug'     => Common::slugify($name),
                     ]);
@@ -181,7 +183,8 @@ class RegistrationController extends Controller
                 if (!empty($user)) {
                     Auth::loginUsingId($user->id);
                     $role = Role::where('name', 'Client')->first();
-                    User::where('id', $user->id)->update([
+                    UserTranslation::create([
+                        'user_id' => $user->id,
                         'name' => $name,
                         'slug'     => Common::slugify($name),
                     ]);

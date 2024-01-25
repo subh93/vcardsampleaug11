@@ -39,7 +39,7 @@ class ChangePasswordController extends Controller
     {
         $request->validate([
           'password' => ['required'],
-          'confirm_password' => ['same:new_password'],
+          'confirm_password' => ['same:password'],
         ]);
 
         User::find(auth()->user()->id)->update(['password'=> Hash::make($request->password)]);

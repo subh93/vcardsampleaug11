@@ -30,7 +30,7 @@
                         <h3 class="card-title">{{__('Create Password')}}</h3>
                     </div>
 
-                    <form action="{{ route('createpassword') }}" method="POST">
+                    <form action="{{ route('savepassword') }}" method="POST">
                         @csrf
                         <div class="card-body">
                             @if ($errors->any())

@@ -68,6 +68,7 @@ Route::middleware(['auth'])->group(function () {
         Route::controller(App\Http\Controllers\ChangePasswordController::class)->group(function () {
             Route::get('changepassword', 'index')->name('changepassword');
             Route::post('changepassword', 'store')->name('change.password');
+            Route::get('createpassword', 'createPassword')->name('createpassword');
         });
 
         Route::controller(App\Http\Controllers\LeadController::class)->group(function () {

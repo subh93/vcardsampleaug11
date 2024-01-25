@@ -30,6 +30,22 @@ class ChangePasswordController extends Controller
     {
         return view('backend.change_password');
     }
+    public function createPassword()
+    {
+        return view('backend.create_password');
+    }
+
+    public function savePassword(Request $request)
+    {
+        $request->validate([
+          'password' => ['required'],
+          'confirm_password' => ['same:new_password'],
+        ]);
+
+        User::find(auth()->user()->id)->update(['password'=> Hash::make($request->password)]);
+
+        return redirect()->route('login')->with('success','Password create successfully, Please login with your  password.');
+    }
 
     /**
      * Show the application dashboard.

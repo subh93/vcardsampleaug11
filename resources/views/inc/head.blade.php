@@ -63,24 +63,30 @@ $id = session('loginFromId');
                     </div>
                     <div class="card-footer p-0">
                         <ul class="nav flex-column">
-                            <!--                            <li class="nav-item">
+                                                       <!-- <li class="nav-item">
                                 <a href="#" class="nav-link">
                                     <i class="fa fa-user"></i>&nbsp;
                                     My Profile <span class="float-right badge bg-primary"></span>
                                 </a>
-                            </li>
+                            </li> -->
+                            @php 
+                            $password = App\Models\User::select('password')->where('id',auth()->user()->id)->first();
+                            @endphp
+                            @if(empty($password))
                             <li class="nav-item">
-                                <a href="#" class="nav-link">
-                                    <i class="fa fa-book"></i>&nbsp;
-                                    My Account <span class="float-right badge bg-primary"></span>
+                                <a href="{{ route('createpassword') }}" class="nav-link">
+                                    <i class="fa fa-key"></i>&nbsp;
+                                    Create Password <span class="float-right badge bg-primary"></span>
                                 </a>
-                            </li>-->
+                            </li>
+                            @else
                             <li class="nav-item">
                                 <a href="{{ route('changepassword') }}" class="nav-link">
                                     <i class="fa fa-key"></i>&nbsp;
                                     Change Password <span class="float-right badge bg-primary"></span>
                                 </a>
                             </li>
+                            @endif
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                     <i class="fas fa-sign-out-alt"></i>&nbsp;

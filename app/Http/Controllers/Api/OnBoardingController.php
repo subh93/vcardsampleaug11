@@ -537,7 +537,7 @@ class OnBoardingController extends Controller {
             $savingD['emailverify'] = 1;
             $savingD['mobileverify'] = 0;
             // $savingD['username'] = $username;
-            $savingD['password'] = Hash::make(Str::random(50));
+            // $savingD['password'] = Hash::make(Str::random(50));
             $savingD['remember_token'] = Str::random(50);
             $savingD['role_id'] = 9;       // normal user fo
             $savingD['bonusjoined'] = 0;        
@@ -838,7 +838,7 @@ class OnBoardingController extends Controller {
             $savingD['emailverify'] = 0;
             $savingD['mobileverify'] = 1;
             // $savingD['username'] = $username;
-            $savingD['password'] = Hash::make(Str::random(50));
+            // $savingD['password'] = Hash::make(Str::random(50));
             $savingD['remember_token'] = Str::random(50);
             $savingD['role_id'] = 3;       // normal user fo
             

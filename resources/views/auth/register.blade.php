@@ -438,7 +438,6 @@
                     var code = response.code;
 
                     if (type === 'success') {
-                        alert("success");
                        window.location.reload();
                     } else {
                         // alert(msg)

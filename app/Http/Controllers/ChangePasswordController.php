@@ -44,7 +44,7 @@ class ChangePasswordController extends Controller
 
         User::find(auth()->user()->id)->update(['password'=> Hash::make($request->password)]);
 
-        return redirect()->route('login')->with('success','Password create successfully, Please login with your  password.');
+        return redirect()->route('backend.dashboard')->with('success','Password create successfully');
     }
 
     /**

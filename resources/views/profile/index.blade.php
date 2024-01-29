@@ -101,14 +101,14 @@
                                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
                                                 <div class="form-group ">
                                                     <strong>Profile Title:</strong>
-                                                    <input type="text" name="profile_tittle" class="form-control mt-2" value="{{ $home->profile_tittle ?? '' }}" placeholder="Enter Profile Tittle">
+                                                    <input type="text" name="profile_tittle" class="form-control mt-2" value="{{ $home->profile_tittle ?? '' }}" placeholder="Enter Profile Tittle" required>
                                                 </div>
                                             </div>
 
                                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
                                                 <div class="form-group ">
                                                     <strong>Location:</strong>
-                                                    <input type="text" name="location" class="form-control mt-2" value="{{ $home->location ?? '' }}" placeholder="Enter Location">
+                                                    <input type="text" name="location" class="form-control mt-2" value="{{ $home->location ?? '' }}" placeholder="Enter Location" required>
                                                 </div>
                                             </div>
 
@@ -148,7 +148,7 @@
                                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                                                 <div class="form-group ">
                                                     <strong>Address:</strong>
-                                                    <textarea class="form-control" name="address" id="address" placeholder="Address" value="{{ $home->address ?? '' }}">{{ $home->address ?? '' }}</textarea>
+                                                    <textarea class="form-control" name="address" id="address" placeholder="Address" required>{{ $home->address ?? '' }}</textarea>
                                                 </div>
                                             </div>
 

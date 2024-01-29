@@ -104,14 +104,14 @@ class VcardController extends Controller
         }
         $temp = Template::where('id', $group_id->temp_id)->first();
         if ($temp->template === 'basic') {
-            return view('template.basic', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus', 'desigination', 'profile', 'user_id', 'groupid', 'categories'));
+            return view('template.basic', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus', 'desigination', 'profile', 'user_id', 'groupid', 'categories', 'host','errorMessage',));
         }
         if ($temp->template === 'customized-field') {
             return view('template.customized', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus', 'desigination', 'profile', 'user_id', 'groupid', 'categories', 'host','errorMessage',));
         }
 
         if ($temp->template === 'create-template') {
-            return view('template.createtemplate', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus', 'desigination', 'profile', 'user_id', 'groupid', 'categories'));
+            return view('template.createtemplate', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus', 'desigination', 'profile', 'user_id', 'groupid', 'categories', 'host','errorMessage',));
         }
     }
     // public function default(Request $request, $id, $name)

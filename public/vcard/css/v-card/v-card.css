@@ -133,9 +133,10 @@ body ul {
 }
 @media (max-width: 767px) {
   .cover-img-sec .absolute-container .overlay-content .autho-thumb {
-    width: 120px;
-    height: 120px;
+    /* width: 120px;
+    height: 120px; */
     border: 5px solid;
+    margin-top: 18px;
   }
 }
 .cover-img-sec .absolute-container .overlay-content .autho-thumb img {
@@ -233,6 +234,7 @@ body ul {
   background: #fff;
   border-radius: 15px;
   border: 6px solid #adadad;
+  margin-top: 25px;
 }
 .slide-container .slide-content .card-wrapper .card .image-content .card-image.active {
   border-color: #fd6151;

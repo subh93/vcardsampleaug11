@@ -88,6 +88,7 @@
                         </div>
                         <div class="card-body">
                             <div class="genral">
+                                <div class="service-scroll" style=" max-height: 76vh; overflow-y: scroll; overflow-x: hidden;">
                                 {{--
                                 @if(empty($servicess))
                                <form action="{{ route('profile.supdate') }}" method="post" enctype="multipart/form-data">
@@ -200,7 +201,7 @@
                                     </div>
                                     @endif
                                 </div>
-
+                                </div>
                             </div>
                         </div>
                     </div>

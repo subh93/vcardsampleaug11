@@ -258,7 +258,8 @@
                                                     <div class="blog-item">
                                                         <div class="blog-item-thumb">
                                                             <a href="https://www.{{$host}}" class="d-flex justify-content-center">
-                                                                <img id="" src="https://locowiz.s3.ap-south-1.amazonaws.com/locomedia/chandan-pvt/img/company/1705041384.png" class="img-fluid img-thumbnail mt-1" style="width:150px;height:150px;border-radius:50%">
+                                                            <img id="" src="{{ isset($service['image']) && $service['image'] !== '' ? $media_base_url . $service['image'] : 'https://locowiz.s3.ap-south-1.amazonaws.com/locomedia/chandan-pvt/img/company/1705041384.png' }}" class="img-fluid img-thumbnail mt-1" style="width:150px;height:150px;border-radius:50%">
+
                                                             </a>
                                                         </div>
                                                         <div class="blog-item-description">

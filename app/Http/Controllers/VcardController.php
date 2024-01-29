@@ -62,7 +62,6 @@ class VcardController extends Controller
                 $baseurl = config('project.url.servicelist');
                 $apiUrl = $baseurl.$api;
                 $response = Common::apiCall($apiUrl,$method);
-              
                 // $response = Http::get($apiUrl);
                 $res = $response->json();
                 if ($response->successful()) {

@@ -65,6 +65,9 @@
                         </div>
                     </div>
                     @endif
+                    <div class="form-group has-feedback">
+                       <a href="{{ route('login-with-otp') }}"> <span class=""> Login with OTP</span></a>
+                    </div>
                     <div class="row justify-content-between">
                         <div class="col-4">
                             <button type="submit" onclick="validateLogin(this);" class="btn btn-primary btn-block btn-flat">Sign In</button>

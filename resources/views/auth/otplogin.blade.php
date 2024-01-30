@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Editor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link rel="stylesheet" href="{{ URL::asset('assets/dist/adminlte.min.css') }}">
+    <link rel="stylesheet" href="{{ URL::asset('plugins/iCheck/square/blue.css') }}">
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+</head>
+
+<body class="hold-transition login-page">
+    <div class="login-box">
+        <div class="login-logo">
+            <a href=""><b></b>Login </a>
+        </div>
+        <div class="card">
+            <div class="card-body login-card-body">
+                <p class="login-box-msg">Sign in to Your Dashboard</p>
+
+                <form action="" method="">
+                   
+                    <div class="alert text-danger" id="successmsg">
+                    </div>
+                    <div class="form-group has-feedback">
+                        <span class="form-control-feedback" style="-webkit-text-stroke-width: thin;"> Enter Email or Mobile Number</span>
+                        <input id="email" type="text" class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email" value="{{ old('email') }}" style="margin-top: 10px;" required autofocus>
+                    </div>
+                    <div id="errormsg" class="text-danger">
+                   </div>
+                   <div id="otpbox" style="display: none;">
+                    <div class="form-group has-feedback">
+                        <span class=" form-control-feedback" style="-webkit-text-stroke-width: thin;" > Otp</span>
+                        <input id="otp" type="text" class="form-control" style="margin-top: 10px;">
+                    </div>
+                    <div id="errorotpmsg" class="text-danger">
+                   </div>
+                    <div class="row justify-content-between">
+                        <div class="col-4">
+                            <button type="button" id="verifyotp" class="btn btn-primary btn-block btn-flat" style="margin-top: 4px;">Login</button>
+                        </div>
+                    </div>
+                   </div>
+                    <div class="row justify-content-between">
+                        <div class="col-4">
+                            <button type="button" id="sendotp" class="btn btn-primary btn-block btn-flat mt-2">sumbit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <script src="{{ URL::asset('plugins/jquery/jquery.min.js') }}"></script>
+        <script src="{{ URL::asset('plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+        <script src="{{ URL::asset('plugins/iCheck/icheck.min.js') }}"></script>
+        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+        <script>
+            $('#sendotp').on('click', function() {
+                var email = $('#email').val();
+                var ccode = '91';
+                $.ajax({
+                    url: "{{ route('send-login-otp') }}",
+                    type: 'get',
+                    data: {
+                        email: email,
+                        ccode: ccode,
+                    },
+                    success: function(response) {
+
+                        var type = response.type;
+                        var msg = response.msg;
+                        var data = response.data;
+                        var code = response.code;
+
+                        if (type === 'success') {
+                        
+                            $('#successmsg').text(msg);
+                            $('#otpbox').css('display', 'block');
+                            $('#sendotp').css('display', 'none');
+
+                        } else {
+                            $('#errormsg').text(msg);
+                        }
+
+                    }
+                });
+            });
+
+            $('#verifyotp').on('click', function() {
+                var email = $('#email').val();
+                var ccode = '91';
+                var otp = $('#otp').val();
+                $.ajax({
+                    url: "{{ route('verify-login-otp') }}",
+                    type: 'get',
+                    data: {
+                        email: email,
+                        ccode:ccode,
+                        otp: otp,
+                    },
+                    success: function(response) {
+
+                        var type = response.type;
+                        var msg = response.msg;
+                        var data = response.data;
+                        var code = response.code;
+
+                        if (type === 'success') {
+                            alert(msg)
+                            window.location.reload();
+
+                        } else {
+                            $('#errorotpmsg').text(msg);
+                        }
+
+                    }
+                });
+            });
+
+
+        </script>
+       
+</body>
+
+</html>

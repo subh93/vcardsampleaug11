@@ -58,7 +58,7 @@ class Otpemail extends Model {
     }
     
     
-    public static function getEmailOtp($email,$otpUser,$otptype,$bypass="") {
+    public static function getEmailOtp($email,$otpUser,$otptype="1",$bypass="") {
         $dt = date("Y-m-d H:i:s"); 
         $dtago = date("Y-m-d H:i:s",strtotime('-20 minutes')); 
         $where[] = ['email','=',$email];

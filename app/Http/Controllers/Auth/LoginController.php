@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Helpers\Common;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\CompanyAssignUser;
 use App\Models\ProfileGroup;
+use App\Models\User;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Support\Facades\Auth;
 
@@ -51,7 +53,7 @@ class LoginController extends Controller
         ]);
         $credentials = $request->only('email', 'password');
         if (Auth::attempt($credentials)) {
-           
+
             if (auth()->check()) {
                 $user = auth()->user();
                 $val = 1;
@@ -68,5 +70,66 @@ class LoginController extends Controller
         }
 
         return redirect("login")->withSuccess('Oppes! You have entered invalid credentials');
+    }
+
+    public function index()
+    {
+        return view('auth.otplogin');
+    }
+
+    public function loginOtp(Request $request)
+    {
+        $email = '';
+        if (!empty($request->email)) {
+            $email = $request->email;
+            $ccode = $request->ccode;
+            $api = 'register/login-using-otp';
+            $data = [
+                'username' => $email,
+                'ccode' => $ccode,
+            ];
+            $baseurl = config('project.url.register');
+            $apiUrl = $baseurl . $api;
+            $method = 'post';
+            $response = Common::apiCall($apiUrl, $method, $data);
+
+            return response()->json($response->json());
+        }
+    }
+    public function verifyOtp(Request $request)
+    {
+
+        $email = '';
+        $otp = '';
+        if (!empty($request->email)) {
+            $email = $request->email;
+            $ccode = $request->ccode;
+            $otp = $request->otp;
+            $api = 'register/login-using-otp-verify';
+            $data = [
+                'username' => $email,
+                'ccode' => $ccode,
+                'otp' => $otp,
+            ];
+            $baseurl = config('project.url.register');
+            $apiUrl = $baseurl . $api;
+            $method = 'post';
+            $response = Common::apiCall($apiUrl, $method, $data);
+
+            if ($response->json()['type'] == 'success') {
+                $tokenId = $response['data']['token']['tokenable_id'];
+
+                if ($tokenId) {
+                    $user = User::select('id')->where('id', $tokenId)->first();
+                    if (!empty($user)) {
+                        Auth::loginUsingId($user->id);
+
+                        return response()->json(['type' => 'success', 'msg' => 'Login successful']);
+                    }
+                    return response()->json($response->json());
+                }
+            }
+            return response()->json($response->json());
+        }
     }
 }

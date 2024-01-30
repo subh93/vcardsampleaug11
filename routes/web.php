@@ -22,6 +22,13 @@ Route::get('/register', function () {
 Route::get('/', function () {
     return redirect(route('login'));
 });
+Route::get('/login-with-otp', [App\Http\Controllers\Auth\LoginController::class, 'index'])->name('login-with-otp');
+
+Route::get('/send-login-otp', [App\Http\Controllers\Auth\LoginController::class, 'loginOtp'])->name('send-login-otp');
+
+Route::get('/verify-login-otp', [App\Http\Controllers\Auth\LoginController::class, 'verifyOtp'])->name('verify-login-otp');
+
+
 Route::post('/vcard/mail', [App\Http\Controllers\VcardController::class, 'store'])->name('vcard.mail');
 
 Route::get('getstates', [App\Http\Controllers\VcardController::class, 'getstates'])->name('states');

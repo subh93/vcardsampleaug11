@@ -23,7 +23,7 @@
                 <p class="login-box-msg">Sign in to Your Dashboard</p>
 
                 <form action="" method="">
-                   
+
                     <div class="alert text-danger" id="successmsg">
                     </div>
                     <div class="form-group has-feedback">
@@ -31,20 +31,20 @@
                         <input id="email" type="text" class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email" value="{{ old('email') }}" style="margin-top: 10px;" required autofocus>
                     </div>
                     <div id="errormsg" class="text-danger">
-                   </div>
-                   <div id="otpbox" style="display: none;">
-                    <div class="form-group has-feedback">
-                        <span class=" form-control-feedback" style="-webkit-text-stroke-width: thin;" > Otp</span>
-                        <input id="otp" type="text" class="form-control" style="margin-top: 10px;">
                     </div>
-                    <div id="errorotpmsg" class="text-danger">
-                   </div>
-                    <div class="row justify-content-between">
-                        <div class="col-4">
-                            <button type="button" id="verifyotp" class="btn btn-primary btn-block btn-flat" style="margin-top: 4px;">Login</button>
+                    <div id="otpbox" style="display: none;">
+                        <div class="form-group has-feedback">
+                            <span class=" form-control-feedback" style="-webkit-text-stroke-width: thin;"> Otp</span>
+                            <input id="otp" type="text" class="form-control" style="margin-top: 10px;">
+                        </div>
+                        <div id="errorotpmsg" class="text-danger">
+                        </div>
+                        <div class="row justify-content-between">
+                            <div class="col-4">
+                                <button type="button" id="verifyotp" class="btn btn-primary btn-block btn-flat" style="margin-top: 4px;">Login</button>
+                            </div>
                         </div>
                     </div>
-                   </div>
                     <div class="row justify-content-between">
                         <div class="col-4">
                             <button type="button" id="sendotp" class="btn btn-primary btn-block btn-flat mt-2">sumbit</button>
@@ -61,6 +61,8 @@
             $('#sendotp').on('click', function() {
                 var email = $('#email').val();
                 var ccode = '91';
+                $('#successmsg').text('');
+                $('#errormsg').text('');
                 $.ajax({
                     url: "{{ route('send-login-otp') }}",
                     type: 'get',
@@ -76,7 +78,7 @@
                         var code = response.code;
 
                         if (type === 'success') {
-                        
+
                             $('#successmsg').text(msg);
                             $('#otpbox').css('display', 'block');
                             $('#sendotp').css('display', 'none');
@@ -93,12 +95,14 @@
                 var email = $('#email').val();
                 var ccode = '91';
                 var otp = $('#otp').val();
+                $('#successmsg').text('');
+                $('#errormsg').text('');
                 $.ajax({
                     url: "{{ route('verify-login-otp') }}",
                     type: 'get',
                     data: {
                         email: email,
-                        ccode:ccode,
+                        ccode: ccode,
                         otp: otp,
                     },
                     success: function(response) {
@@ -119,10 +123,8 @@
                     }
                 });
             });
-
-
         </script>
-       
+
 </body>
 
 </html>

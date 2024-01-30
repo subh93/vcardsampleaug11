@@ -256,15 +256,15 @@
                                                 @foreach ($category['services'] as $service)
                                                 <div class="card">
                                                     <div class="blog-item">
-                                                        <div class="blog-item-thumb">
-                                                            <a href="https://www.{{$host}}/services/treatment-service/{{$service['service_id']}}" class="d-flex justify-content-center">
+                                                        <div class="blog-item-thumb" style="margin-bottom: 14px;">
+                                                            <a href="https://{{$host}}/services/treatment-service/{{$service['service_id']}}" class="d-flex justify-content-center">
                                                                 <img id="" src="{{ isset($service['image']) && $service['image'] !== '' ? $media_base_url . $service['image'] : $media_base_url.'chandan-pvt/img/company/1705041384.png' }}" class="img-fluid img-thumbnail mt-1" style="width:150px;height:150px;border-radius:50%">
 
                                                             </a>
                                                         </div>
                                                         <div class="blog-item-description">
                                                             <div class="blog-item-title-wrapper text-center">
-                                                                <h4 class="blog-item-title title-border" style="border-bottom: 1px dotted #fd6151;"><a href="https://{{$host}}/services/treatment-service/{{$service['service_id']}}" class="loadPost">{{ $service['service_name'] ?? '' }}</a>
+                                                                <h4 class="blog-item-title title-border" style="border-bottom: 1px dotted #ccc; "><a href="https://{{$host}}/services/treatment-service/{{$service['service_id']}}" class="loadPost" style="color:#070346">{{ $service['service_name'] ?? '' }}</a>
                                                                 </h4>
                                                             </div>
 
@@ -501,7 +501,7 @@
                     <!-- /Contact infos -->
 
                     <!-- Contact form -->
-                    <h4 class="contact-subtitle-1"><i class="fa fa-paper-plane-o"></i>&nbsp; Send Message</h4>
+                    <!-- <h4 class="contact-subtitle-1"><i class="fa fa-paper-plane-o"></i>&nbsp; Send Message</h4> -->
                     <form id="contactForm2" action="{{ route('vcard.mail') }}" method="post" class="form" novalidate="novalidate">
                         @csrf
                         <input type='hidden' name="user" value="{{ $user->user_id ?? '' }}">

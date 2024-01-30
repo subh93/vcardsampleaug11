@@ -92,7 +92,7 @@ class LoginController extends Controller
             $apiUrl = $baseurl . $api;
             $method = 'post';
             $response = Common::apiCall($apiUrl, $method, $data);
-
+            
             return response()->json($response->json());
         }
     }
@@ -129,6 +129,7 @@ class LoginController extends Controller
                     return response()->json($response->json());
                 }
             }
+           
             return response()->json($response->json());
         }
     }

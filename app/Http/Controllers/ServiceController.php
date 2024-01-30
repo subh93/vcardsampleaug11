@@ -23,26 +23,29 @@ class ServiceController extends Controller
         $key = ['id', 'icon', 'tittle', 'description'];
         $user = Auth::user();
         $id = session('group_id');
-        $group_id = ProfileGroup::select('id','temp_id','brand_id')->where('id', $id)->where('user_id', $user->id)->first();
+        $group_id = ProfileGroup::select('id', 'temp_id', 'brand_id')->where('id', $id)->where('user_id', $user->id)->first();
         $company = CompanyAssignUser::select('company_id')->where('user_id', $user->id)->first();
         if (empty($company)) {
             return redirect('backend/dashboard')->with('error', 'Create company first');
         }
-        $apiUrl = 'https://control.locowiz.com/api/get/service/categories/'.$group_id->brand_id;
+
+        $api = 'get/service/categories/' . $group_id->brand_id;
+        $method = 'get';
+        $baseurl = config('project.url.servicelist');
+        $apiUrl = $baseurl . $api;
         $response = Http::get($apiUrl);
         if ($response->successful()) {
             $res = $response->json();
             if ($res['msg_type'] === 'success') {
                 $categories = $res['data']['category'];
-                
             } else {
                 $errorMessage = "There is something error";
             }
         } else {
             $errorMessage = "There is something error";
         }
-            return view('profile.service', compact('categories','errorMessage'));
-        
+        return view('profile.service', compact('categories', 'errorMessage'));
+
         //  else {
         //     $id = session('group_id');
         //     $group_id = ProfileGroup::select('id','temp_id')->where('id', $id)->where('user_id', $user->id)->first();
@@ -57,7 +60,7 @@ class ServiceController extends Controller
         //     $media_base_url = config('constants.media_base_url');
         // return view('profile.service', compact('services', 'user', 'media_base_url'));
         // }
-     
+
     }
     public function update(Request $request)
     {
@@ -65,7 +68,7 @@ class ServiceController extends Controller
         $user = Auth::user()->id;
         $company = CompanyAssignUser::select('company_id')->where('user_id', $user)->first();
         $sessionName = session('group_id');
-        $group_id = ProfileGroup::select('id','temp_id')->where('id', $sessionName)->first();
+        $group_id = ProfileGroup::select('id', 'temp_id')->where('id', $sessionName)->first();
         if (empty($company)) {
             return redirect('backend/dashboard')->with('error', 'Create company first');
         }

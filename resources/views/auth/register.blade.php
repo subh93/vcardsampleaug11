@@ -184,10 +184,10 @@
                                 </div>
                             </div>
                             <div class="card-2">
-                                <div class="content d-flex justify-content-center align-items-center">
+                                <!-- <div class="content d-flex justify-content-center align-items-center">
                                     <span>Didn't get the code</span>
-                                    <a href="#" class="text-decoration-none ms-3">Resend</a>
-                                </div>
+                                    <a href="" class="text-decoration-none ms-3">Resend</a>
+                                </div> -->
                             </div>
                         </div>
                     </div>
@@ -440,7 +440,7 @@
                     if (type === 'success') {
                        window.location.reload();
                     } else {
-                        // alert(msg)
+                        
                         $('#otpmsg').text(msg);
                     }
 

@@ -74,8 +74,7 @@ class RegistrationController extends Controller
 
     public function otpVerify(Request $request)
     {
-        $apiHost = 'https://profilemgmt.nowtestme.com/public/api/';
-
+        // $apiHost = 'https://profilemgmt.nowtestme.com/public/api/';
         $email = '';
         $mobileNo = '';
         $ccode = '';
@@ -83,7 +82,7 @@ class RegistrationController extends Controller
 
         if (!empty($request->phone)) {
 
-            $name = $request->name; 
+            $name = $request->name;
             $mobileNo = $request->phone;
             $ccode = $request->ccode;
             $otp = $request->otp;
@@ -115,43 +114,48 @@ class RegistrationController extends Controller
             $method = 'post';
             $res = Common::apiCall($apiUrl, $method, $data);
 
-            $tokenId = $res['data']['token']['tokenable_id'];
-            if ($tokenId) {
-                $user = User::select('id')->where('id', $tokenId)->first();
-                if (!empty($user)) {
-                    Auth::loginUsingId($user->id);
-                    $role = Role::where('name', 'Client')->first();
-                    UserTranslation::create([
-                        'user_id' => $user->id,
-                        'name' => $name,
-                        'slug'     => Common::slugify($name),
-                    ]);
-                    $user->assignRole($role->id);
-                    $val = 1;
-                    $group = ProfileGroup::create([
-                        'profile_name' => 'Default',
-                        'user_id' => $user->id,
-                        'default_profile' => $val,
-                        'status' => $val,
-                        'profile_slug' => $user->slug,
-                    ]);
-                    $temp = Template::create([
-                        'user_id' => $user->id,
-                        'profile_id' => $group->id,
-                        'template' => 'basic',
-                    ]);
-                    ProfileGroup::where('id', $group->id)->update([
-                        'temp_id' => $temp->id,
-                    ]);
-                    return response()->json(['type' => 'success', 'msg' => 'Login successful']);
-                    // return response()->json(['msg' => 'Login successful']);
+            if ($res->status() == 200) {
+                $tokenId = $res['data']['token']['tokenable_id'];
+                if ($tokenId) {
+                    $user = User::select('id')->where('id', $tokenId)->first();
+                    if (!empty($user)) {
+                        Auth::loginUsingId($user->id);
+                        $role = Role::where('name', 'Client')->first();
+                        UserTranslation::create([
+                            'user_id' => $user->id,
+                            'name' => $name,
+                            'slug'     => Common::slugify($name),
+                        ]);
+                        $user->assignRole($role->id);
+                        $val = 1;
+                        $group = ProfileGroup::create([
+                            'profile_name' => 'Default',
+                            'user_id' => $user->id,
+                            'default_profile' => $val,
+                            'status' => $val,
+                            'profile_slug' => $user->slug,
+                        ]);
+                        $temp = Template::create([
+                            'user_id' => $user->id,
+                            'profile_id' => $group->id,
+                            'template' => 'basic',
+                        ]);
+                        ProfileGroup::where('id', $group->id)->update([
+                            'temp_id' => $temp->id,
+                        ]);
+                        return response()->json(['type' => 'success', 'msg' => 'Login successful']);
+                        // return response()->json(['msg' => 'Login successful']);
+                    }
+
+                    return response()->json($res->json());
                 }
+            } else {
 
                 return response()->json($res->json());
             }
         } elseif (!empty($request->email)) {
 
-            $name = $request->name; 
+            $name = $request->name;
             $email = $request->email;
             $otp = $request->otp;
             // $apiUrl = $apiHost . 'register/email-otp-verify';
@@ -175,40 +179,44 @@ class RegistrationController extends Controller
             $response = Common::apiCall($apiUrl, $method, $data);
             $res = $response->json();
 
-            $tokenId = $res['data']['token']['tokenable_id'];
+            if ($response->status() == 200) {
+                $tokenId = $res['data']['token']['tokenable_id'];
 
-            if ($tokenId) {
-                $user = User::select('id')->where('id', $tokenId)->first();
+                if ($tokenId) {
+                    $user = User::select('id')->where('id', $tokenId)->first();
 
-                if (!empty($user)) {
-                    Auth::loginUsingId($user->id);
-                    $role = Role::where('name', 'Client')->first();
-                    UserTranslation::create([
-                        'user_id' => $user->id,
-                        'name' => $name,
-                        'slug'     => Common::slugify($name),
-                    ]);
-                    $user->assignRole($role->id);
-                    $val = 1;
-                    $group = ProfileGroup::create([
-                        'profile_name' => 'Default',
-                        'user_id' => $user->id,
-                        'default_profile' => $val,
-                        'status' => $val,
-                        'profile_slug' => $user->slug,
-                    ]);
-                    $temp = Template::create([
-                        'user_id' => $user->id,
-                        'profile_id' => $group->id,
-                        'template' => 'basic',
-                    ]);
-                    ProfileGroup::where('id', $group->id)->update([
-                        'temp_id' => $temp->id,
-                    ]);
-                    return response()->json(['type' => 'success', 'msg' => 'Login successful']);
-                    // return response()->json(['msg' => 'Login successful']);
+                    if (!empty($user)) {
+                        Auth::loginUsingId($user->id);
+                        $role = Role::where('name', 'Client')->first();
+                        UserTranslation::create([
+                            'user_id' => $user->id,
+                            'name' => $name,
+                            'slug'     => Common::slugify($name),
+                        ]);
+                        $user->assignRole($role->id);
+                        $val = 1;
+                        $group = ProfileGroup::create([
+                            'profile_name' => 'Default',
+                            'user_id' => $user->id,
+                            'default_profile' => $val,
+                            'status' => $val,
+                            'profile_slug' => $user->slug,
+                        ]);
+                        $temp = Template::create([
+                            'user_id' => $user->id,
+                            'profile_id' => $group->id,
+                            'template' => 'basic',
+                        ]);
+                        ProfileGroup::where('id', $group->id)->update([
+                            'temp_id' => $temp->id,
+                        ]);
+                        return response()->json(['type' => 'success', 'msg' => 'Login successful']);
+                        // return response()->json(['msg' => 'Login successful']);
+                    }
+
+                    return response()->json($response->json());
                 }
-
+            } else {
                 return response()->json($response->json());
             }
         }

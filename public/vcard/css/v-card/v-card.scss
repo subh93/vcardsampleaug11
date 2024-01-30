@@ -8,12 +8,122 @@
     outline: none;
     box-sizing: border-box;
 }
+$color_1: #FFF;
+/* Ripple */
+.ink {
+    display: block;
+    position: absolute;
+    background: rgba(38, 50, 56, 0.4);
+    border-radius: 100%;
+    transform: scale(0);
+  }
+  
+  /* Animation effect */
+  .ink.animate {
+    animation: ripple 0.3s ease-in-out;
+  }
+  
+  @keyframes ripple {
+    100% {
+      opacity: 0;
+      transform: scale(5);
+    }
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      box-shadow: 0px 1px 0px 3px rgba(171, 26, 26, 0.1882352941), 0px 0px 0px 0px rgba(239, 36, 36, 0.3137254902);
+    }
+    30% {
+      box-shadow: 0px 1px 0px 3px rgba(171, 26, 26, 0.1882352941), 0px 0px 0px 5px rgba(239, 36, 36, 0.3137254902);
+    }
+    70% {
+      box-shadow: 0px 1px 0px 3px rgba(171, 26, 26, 0.1882352941), 0px 0px 0px 15px rgba(239, 36, 36, 0.062745098);
+    }
+  }
+  
+  @keyframes shadowPulseZoomIn {
+    0%, 100% {
+      box-shadow: 0px 1px 0px 3px rgba(171, 26, 26, 0.1882352941), 0px 0px 0px 0px rgba(239, 36, 36, 0.3137254902);
+      transform: scale(1);
+    }
+    30%, 70% {
+      box-shadow: 0px 1px 0px 3px rgba(171, 26, 26, 0.1882352941), 0px 0px 0px 5px rgba(239, 36, 36, 0.3137254902);
+      transform: scale(1.1);
+    }
+    100% {
+      box-shadow: 1px 1px 2px 1px rgba(171, 26, 26, 0.1882352941), 0px 0px 0px 20px transparent;
+      transform: scale(1);
+    }
+  }
+  
+  /* Applying pulse animation to icons with animate-plus class */
+  .icons.animate-plus {
+    animation: pulse 1.2s linear 0s infinite normal;
+    transition: ease-in-out 0.2s;
+  }
+  
+ 
+
+.fabs {
+	bottom: 0;
+	position: fixed;
+	margin: 1em;
+	right: 0;
+	z-index: 998;
+}
+.icons {
+	display: block;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	text-align: center;
+	color: $color_1;
+	background: #fd6151;
+	margin: 25px auto 0;
+	box-shadow: 0 0 4px rgba(0, 0, 0, 0.14), 0 4px 8px rgba(0, 0, 0, 0.28);
+	cursor: pointer;
+	transition: all 0.1s ease-out;
+	position: relative;
+	z-index: 998;
+	overflow: hidden;
+	&:not(:last-child) {
+		width: 0;
+		height: 0;
+		margin: 20px auto 0;
+		opacity: 0;
+		visibility: hidden;
+		>i {
+			font-size: 1em;
+			line-height: 40px;
+		}
+	}
+	>i {
+		font-size: 1.5em;
+		line-height: 55px;
+		transition: all 0.2s ease-in-out;
+		font-size: 1.5em;
+		line-height: 55px;
+		transition: all 0.2s ease-in-out;
+	}
+	&:nth-last-child(1) {
+		transition-delay: 25ms;
+	}
+}
+.icons.animate-plus {
+	-webkit-animation: 1.5s linear 0s infinite normal pulse;
+	animation: 1.5s linear 0s infinite normal pulse;
+	transition: ease-in-out 0.2s;
+}
+.icons:nth-last-child(1) {
+    transition-delay: 25ms;
+}
 
 body{
     position: relative;
     font-family: $theme-font-1;
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 16px;
+    line-height: 1.8;
     box-sizing: border-box;
 
     ul {
@@ -397,7 +507,7 @@ body{
             }
         }
         .blog-item {
-            margin-bottom: 30px;
+            // margin-bottom: 30px;
             border-top: 4px solid #132644;
             padding: 15px;
             background: rgba(255, 255, 255, 0.6);
@@ -644,7 +754,7 @@ body{
                     }
                     .btn-default {
                         display: inline-block;
-                        font-size: 12px;
+                        font-size: 20px;
                         padding: 20px;
                         padding-top: 10px;
                         padding-bottom: 10px;
@@ -657,6 +767,7 @@ body{
                         position: relative;
                         overflow: hidden;
                         z-index: 1;
+                        letter-spacing: 2px;
                         &:before {
                             content: "";
                             display: block;

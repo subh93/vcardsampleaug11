@@ -1580,7 +1580,7 @@ class OnBoardingController extends Controller {
                         Log::error($valid['code'].': '.$valid['msg']);
                         return response()->json($valid,400);
                 }
-                if(Otpemail::generateOTP($email,request()->ip(),2)) {
+                if(Otpemail::generateOTP($email,request()->ip())) {
                         $valid['type'] = 'success';
                         $valid['code'] = 2001;
                         $valid['email'] = $email;
@@ -1788,48 +1788,56 @@ class OnBoardingController extends Controller {
                     return response()->json($valid,400);
                 }
                 $otpcnt = Otpemail::getEmailOtp($email,$otp,1,$this->bypass);
-                    if($otpcnt) {
-                        $param = ['email' => $email];
-                        $userd = User::getUserId($param);
-                        if($userd) {
-                            $token = $userd->createToken('Access Token')->accessToken;
-                            $valid['type'] = 'success';
-                            $valid['code'] = 2011;
-                            $valid['msg'] = trans('apimessage.signsucc');
-                            Log::error($valid['code'].': '.$valid['msg']);
-                            $imgpic = '';
-                            if(!empty($userd['pic'])) {
-                                 $imgpic = s3base('profile').$userd['pic'];
-                            }
-                            $myccode = "";
-                            if(!empty($userd['ccode'])){
-                                $myccode = '+'.$userd['ccode'];
-                            }
-                            $blnc = 0;
-                            $valid['data'] = [
-                                'token' =>$token,
-                                'fname' =>ucfirst($userd['fname']),
-                                'lname' =>ucfirst($userd['lname']),
-                                'email' =>$userd['email'],
-                                'mobile'=>$userd['phone_number'],
-                                'ccode' =>$myccode,
-                                // 'username' =>$userd['username'],
-                                'isemailverify' =>$userd['emailverify'],
-                                'ismobileverify' =>$userd['mobileverify'],
-                                'profilepic' =>$imgpic,
-                                'referralcode'=>$userd['referralcode'],
-                                //'pkey'=>$userd['remember_token'],
-                                'amount'=>$blnc,
-                            ];
-                            return response()->json($valid,200);
-                        } else {
-                            $valid['type'] = 'fail';
-                            $valid['code'] = 1063;
-                            $valid['msg'] = trans('apimessage.signtry');
-                            Log::error($valid['code'].': '.$valid['msg']);
-                            return response()->json($valid,400);
+                if($otpcnt) {
+                    $param = ['email' => $email];
+                    $userd = User::getUserId($param);
+                    if($userd) {
+                        $token = $userd->createToken('Access Token')->accessToken;
+                        $valid['type'] = 'success';
+                        $valid['code'] = 2011;
+                        $valid['msg'] = trans('apimessage.signsucc');
+                        Log::error($valid['code'].': '.$valid['msg']);
+                        $imgpic = '';
+                        if(!empty($userd['pic'])) {
+                                $imgpic = s3base('profile').$userd['pic'];
                         }
-                     }
+                        $myccode = "";
+                        if(!empty($userd['ccode'])){
+                            $myccode = '+'.$userd['ccode'];
+                        }
+                        $blnc = 0;
+                        $valid['data'] = [
+                            'token' =>$token,
+                            'fname' =>ucfirst($userd['fname']),
+                            'lname' =>ucfirst($userd['lname']),
+                            'email' =>$userd['email'],
+                            'mobile'=>$userd['phone_number'],
+                            'ccode' =>$myccode,
+                            // 'username' =>$userd['username'],
+                            'isemailverify' =>$userd['emailverify'],
+                            'ismobileverify' =>$userd['mobileverify'],
+                            'profilepic' =>$imgpic,
+                            'referralcode'=>$userd['referralcode'],
+                            //'pkey'=>$userd['remember_token'],
+                            'amount'=>$blnc,
+                        ];
+                        return response()->json($valid,200);
+                    } else {
+                        $valid['type'] = 'fail';
+                        $valid['code'] = 1063;
+                        $valid['msg'] = trans('apimessage.signtry');
+                        Log::error($valid['code'].': '.$valid['msg']);
+                        return response()->json($valid,400);
+                    }
+                }else {
+                    $valid['type'] = 'fail';
+                    $valid['code'] = 1035;
+                    $valid['msg'] = trans('apimessage.otp-inv');
+                    Log::error($valid['code'].': '.$valid['msg']);
+                    return response()->json($valid,400);
+                
+                }
+           
                
         }
         if(!empty($mobile)) {
@@ -1950,6 +1958,13 @@ class OnBoardingController extends Controller {
                             Log::error($valid['code'].': '.$valid['msg']);
                             return response()->json($valid,400);
                         }
+                    }else {
+                        $valid['type'] = 'fail';
+                        $valid['code'] = 1035;
+                        $valid['msg'] = trans('apimessage.otp-inv');
+                        Log::error($valid['code'].': '.$valid['msg']);
+                        return response()->json($valid,400);
+                    
                     }
                
         }

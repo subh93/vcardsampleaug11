@@ -34,12 +34,12 @@ class ServiceController extends Controller
         $baseurl = config('project.url.servicelist');
         $apiUrl = $baseurl . $api;
         $response = Http::get($apiUrl);
-        if ($response->successful()) {
+        if ($response->status() == 200) {
             $res = $response->json();
             if ($res['msg_type'] === 'success') {
                 $categories = $res['data']['category'];
             } else {
-                $errorMessage = "There is something error";
+                $errorMessage = $response->json()['msg'];
             }
         } else {
             $errorMessage = "There is something error";

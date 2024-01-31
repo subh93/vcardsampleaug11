@@ -64,15 +64,17 @@ class VcardController extends Controller
                 $response = Common::apiCall($apiUrl,$method);
                 // $response = Http::get($apiUrl);
                 $res = $response->json();
-                if ($response->successful()) {
+                if ($response->status() == 200) {
                     $res = $response->json();
                     if ($res['msg_type'] === 'success') {
                         $categories = $res['data']['category'];
                         
                     } else {
-                        $errorMessage = "There is something error";
+                       
+                        $errorMessage = $response->json()['msg'];
                     }
                 } else {
+                    
                     $errorMessage = "There is something error";
                 }
            

@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="{{ URL::asset('assets/dist/adminlte.min.css') }}">
     <link rel="stylesheet" href="{{ URL::asset('plugins/iCheck/square/blue.css') }}">
     <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css" rel="stylesheet" />
 </head>
 
 <body class="hold-transition login-page">
@@ -24,11 +25,15 @@
 
                 <form action="" method="">
 
-                    <div class="alert text-danger" id="successmsg">
+                    <div class=" text-danger" id="successmsg">
                     </div>
-                    <div class="form-group has-feedback">
-                        <span class="form-control-feedback" style="-webkit-text-stroke-width: thin;"> Enter Email or Mobile Number</span>
+                    <div class="form-group has-feedback" style="margin-top: 5px;" id="eml">
+                        <span class="form-control-feedback" style="-webkit-text-stroke-width: thin;"> Enter Email</span>
                         <input id="email" type="text" class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email" value="{{ old('email') }}" style="margin-top: 10px;" required autofocus>
+                    </div>
+                    <div class="form-group has-feedback" style="margin-top: 5px; display:none" id="mob">
+                        <span class="form-control-feedback" style="-webkit-text-stroke-width: thin;"> Enter Mobile Number</span>
+                        <input id="phn" type="tel" name="telephone" class="form-control phn-input mt-2" placeholder="Your Telephone" required />
                     </div>
                     <div id="errormsg" class="text-danger">
                     </div>
@@ -51,16 +56,24 @@
                         </div>
                     </div>
                 </form>
+                <div class="mt-2"><a href="#" id="phone">Login with Phone number</a></div>
+
             </div>
         </div>
         <script src="{{ URL::asset('plugins/jquery/jquery.min.js') }}"></script>
+        <script src="{{asset('assets/js/jquery-3.6.0.min.js')}}"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput-jquery.min.js"></script>
         <script src="{{ URL::asset('plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
         <script src="{{ URL::asset('plugins/iCheck/icheck.min.js') }}"></script>
         <script src="https://www.google.com/recaptcha/api.js" async defer></script>
         <script>
             $('#sendotp').on('click', function() {
                 var email = $('#email').val();
-                var ccode = '91';
+                var phone = $('#phn').val();
+                var phnInput = $("#phn");
+                var selectedCountryData = phnInput.intlTelInput("getSelectedCountryData");
+                var ccode = selectedCountryData.dialCode;
+               
                 $('#successmsg').text('');
                 $('#errormsg').text('');
                 $.ajax({
@@ -68,6 +81,7 @@
                     type: 'get',
                     data: {
                         email: email,
+                        phone: phone,
                         ccode: ccode,
                     },
                     success: function(response) {
@@ -93,7 +107,11 @@
 
             $('#verifyotp').on('click', function() {
                 var email = $('#email').val();
-                var ccode = '91';
+                var phone = $('#phn').val();
+                var phnInput = $("#phn");
+                var selectedCountryData = phnInput.intlTelInput("getSelectedCountryData");
+                var ccode = selectedCountryData.dialCode;
+               
                 var otp = $('#otp').val();
                 $('#successmsg').text('');
                 $('#errormsg').text('');
@@ -102,6 +120,7 @@
                     type: 'get',
                     data: {
                         email: email,
+                        phone: phone,
                         ccode: ccode,
                         otp: otp,
                     },
@@ -123,6 +142,18 @@
                     }
                 });
             });
+
+            $('#phone').on('click', function() {
+                $('#eml').css('display', 'none');
+                $('#mob').css('display', 'block');
+                $("#phn").intlTelInput({
+                    initialCountry: "in",
+                    separateDialCode: true,
+                    // utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/11.0.4/js/utils.js"
+                });
+                $('#email').val('');
+            });
+         
         </script>
 
 </body>

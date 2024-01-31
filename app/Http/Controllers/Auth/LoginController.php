@@ -80,19 +80,34 @@ class LoginController extends Controller
     public function loginOtp(Request $request)
     {
         $email = '';
+        $phone = '';
+
         if (!empty($request->email)) {
             $email = $request->email;
-            $ccode = $request->ccode;
             $api = 'register/login-using-otp';
             $data = [
                 'username' => $email,
+            ];
+            $baseurl = config('project.url.register');
+            $apiUrl = $baseurl . $api;
+            $method = 'post';
+            $response = Common::apiCall($apiUrl, $method, $data);
+
+            return response()->json($response->json());
+        } elseif (!empty($request->phone)) {
+
+            $phone = $request->phone;
+            $ccode = $request->ccode;
+            $api = 'register/login-using-otp';
+            $data = [
+                'username' => $phone,
                 'ccode' => $ccode,
             ];
             $baseurl = config('project.url.register');
             $apiUrl = $baseurl . $api;
             $method = 'post';
             $response = Common::apiCall($apiUrl, $method, $data);
-            
+
             return response()->json($response->json());
         }
     }
@@ -100,14 +115,43 @@ class LoginController extends Controller
     {
 
         $email = '';
+        $phone = '';
         $otp = '';
         if (!empty($request->email)) {
             $email = $request->email;
-            $ccode = $request->ccode;
             $otp = $request->otp;
             $api = 'register/login-using-otp-verify';
             $data = [
                 'username' => $email,
+                'otp' => $otp,
+            ];
+            $baseurl = config('project.url.register');
+            $apiUrl = $baseurl . $api;
+            $method = 'post';
+            $response = Common::apiCall($apiUrl, $method, $data);
+
+            if ($response->json()['type'] == 'success') {
+                $tokenId = $response['data']['token']['tokenable_id'];
+
+                if ($tokenId) {
+                    $user = User::select('id')->where('id', $tokenId)->first();
+                    if (!empty($user)) {
+                        Auth::loginUsingId($user->id);
+
+                        return response()->json(['type' => 'success', 'msg' => 'Login successful']);
+                    }
+                    return response()->json($response->json());
+                }
+            }
+
+            return response()->json($response->json());
+        } elseif ($request->phone) {
+            $phone = $request->phone;
+            $ccode = $request->ccode;
+            $otp = $request->otp;
+            $api = 'register/login-using-otp-verify';
+            $data = [
+                'username' => $phone,
                 'ccode' => $ccode,
                 'otp' => $otp,
             ];
@@ -129,7 +173,7 @@ class LoginController extends Controller
                     return response()->json($response->json());
                 }
             }
-           
+
             return response()->json($response->json());
         }
     }

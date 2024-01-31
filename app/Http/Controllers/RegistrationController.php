@@ -112,9 +112,10 @@ class RegistrationController extends Controller
             $baseurl = config('project.url.register');
             $apiUrl = $baseurl . $api;
             $method = 'post';
-            $res = Common::apiCall($apiUrl, $method, $data);
-
-            if ($res->status() == 200) {
+            $response = Common::apiCall($apiUrl, $method, $data);
+            
+            $res = $response->json();
+            if ($response->status() == 200) {
                 $tokenId = $res['data']['token']['tokenable_id'];
                 if ($tokenId) {
                     $user = User::select('id')->where('id', $tokenId)->first();
@@ -147,11 +148,11 @@ class RegistrationController extends Controller
                         // return response()->json(['msg' => 'Login successful']);
                     }
 
-                    return response()->json($res->json());
+                    return response()->json($response->json());
                 }
             } else {
 
-                return response()->json($res->json());
+                return response()->json($response->json());
             }
         } elseif (!empty($request->email)) {
 

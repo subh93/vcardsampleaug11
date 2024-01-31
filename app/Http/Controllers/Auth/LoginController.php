@@ -129,9 +129,9 @@ class LoginController extends Controller
             $apiUrl = $baseurl . $api;
             $method = 'post';
             $response = Common::apiCall($apiUrl, $method, $data);
-
-            if ($response->json()['type'] == 'success') {
-                $tokenId = $response['data']['token']['tokenable_id'];
+            $res = $response->json();
+            if ($response->status() == 200) {
+                $tokenId = $res['data']['token']['tokenable_id'];
 
                 if ($tokenId) {
                     $user = User::select('id')->where('id', $tokenId)->first();
@@ -160,8 +160,9 @@ class LoginController extends Controller
             $method = 'post';
             $response = Common::apiCall($apiUrl, $method, $data);
 
-            if ($response->json()['type'] == 'success') {
-                $tokenId = $response['data']['token']['tokenable_id'];
+            $res = $response->json();
+            if ($response->status() == 200) {
+                $tokenId = $res['data']['token']['tokenable_id'];
 
                 if ($tokenId) {
                     $user = User::select('id')->where('id', $tokenId)->first();

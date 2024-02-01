@@ -155,7 +155,7 @@
 
                         </form>
                     </div>
-
+                    
                     <!-- OTP form start-->
                     <div class="container ms-5 mt-4" id="otp-form">
                         <div class="position-relative">
@@ -206,6 +206,13 @@
 
                 <!-- /bottom-wizard -->
                 <!-- </form> -->
+                <div id="bottom-wizard" style="margin-right: 118px;">
+                <a href="{{route('login')}}">
+                    <button type="button" class="forward_btn" id="forwardButton">
+                        Login
+                    </button>
+                </a>
+                </div>
             </div>
             <!-- /Wizard container -->
         </div>

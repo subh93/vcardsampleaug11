@@ -72,6 +72,11 @@
                         <div class="col-4">
                             <button type="submit" onclick="validateLogin(this);" class="btn btn-primary btn-block btn-flat">Sign In</button>
                         </div>
+                        <div class="col-4">
+                            <a href="{{route('register')}}">
+                            <button type="button" class="btn btn-primary btn-block btn-flat">Register</button>
+                            </a>
+                        </div>
 
                     </div>
                     <!-- <div class="col-md-8 offset-md-4">

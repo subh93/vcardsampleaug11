@@ -35,6 +35,8 @@
                         <span class="form-control-feedback" style="-webkit-text-stroke-width: thin;"> Enter Mobile Number</span>
                         <input id="phn" type="tel" name="telephone" class="form-control phn-input mt-2" placeholder="Your Telephone" required />
                     </div>
+                    <div id="emlError" class="text-danger"></div>
+                    <div id="phnError" class="text-danger"></div>
                     <div id="errormsg" class="text-danger">
                     </div>
                     <div id="otpbox" style="display: none;">
@@ -57,6 +59,7 @@
                     </div>
                 </form>
                 <div class="mt-2"><a href="#" id="phone">Login with Phone number</a></div>
+                <div class="mt-2"><a href="#" id="emllog" style="display: none;">Login with email</a></div>
 
             </div>
         </div>
@@ -76,6 +79,20 @@
                
                 $('#successmsg').text('');
                 $('#errormsg').text('');
+                $('#emlError').text('');
+                $('#phnError').text('');
+                if (!$('#eml').is(':hidden')) { // Email login
+                    if (!email) {
+                        $('#emlError').text('Please enter an email address.');
+                        return;
+                    }
+                } else { // Phone login
+                    if (!phone) {
+                        $('#phnError').text('Please enter a phone number.');
+                        return;
+                    }
+                }
+
                 $.ajax({
                     url: "{{ route('send-login-otp') }}",
                     type: 'get',
@@ -111,7 +128,7 @@
                 var phnInput = $("#phn");
                 var selectedCountryData = phnInput.intlTelInput("getSelectedCountryData");
                 var ccode = selectedCountryData.dialCode;
-               
+
                 var otp = $('#otp').val();
                 $('#successmsg').text('');
                 $('#errormsg').text('');
@@ -146,14 +163,30 @@
             $('#phone').on('click', function() {
                 $('#eml').css('display', 'none');
                 $('#mob').css('display', 'block');
+                $('#phone').css('display', 'none');
+                $('#emllog').css('display', 'block');
                 $("#phn").intlTelInput({
                     initialCountry: "in",
                     separateDialCode: true,
                     // utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/11.0.4/js/utils.js"
                 });
+                $('#email').removeAttr('required');
+
                 $('#email').val('');
+                $('#emlError').text('');
             });
-         
+            $('#emllog').on('click', function() {
+                $('#eml').css('display', 'block');
+                $('#mob').css('display', 'none');
+                $('#phone').css('display', 'block');
+                $('#emllog').css('display', 'none');
+              
+                $('#phone').removeAttr('required');
+
+                // Clear any existing error messages for email
+                $('#phn').val('');
+                $('#phnError').text('');
+            });
         </script>
 
 </body>

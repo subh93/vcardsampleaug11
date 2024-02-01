@@ -76,7 +76,14 @@
         </tr>
         @endforelse
       </table>
-      {!! $data->appends(Request::all())->links() !!}
+      <div class="card-footer">
+            <div class="pagination">
+                <div>
+                    {{ $data->appends(Request::all())->links('pagination::bootstrap-4') }}
+                </div>
+                <div class="p-2">Showing {{ $data->firstItem() }} to {{ $data->lastItem() }} of {{ $data->total() }} items</div>
+            </div>
+        </div>
     </div>
   </div>
 </section>

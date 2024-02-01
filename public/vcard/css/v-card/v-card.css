@@ -359,7 +359,6 @@ body ul {
   position: relative;
 }
 .main .container {
-  height: 100vh;
   position: relative;
   transition: all 0.3s ease-in-out;
 }

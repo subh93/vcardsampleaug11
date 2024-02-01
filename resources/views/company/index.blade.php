@@ -75,7 +75,7 @@
                         <div class="card-footer">
                             <div class="row justify-content-between align-items-center">
                                 <div class="row">
-                                    <a style="margin-right: 10px" href="{{ route('company.show', $comp->id) }}" title="{{ __('View') }}"><button class="btn btn-sm btn-primary"><i class="fas fa-eye"></i></button></a>
+                                    <a style="margin-right: 10px" href="{{ route('company.show', $comp->id) }}" title="{{ __('View') }}"><button class="btn btn-sm btn-primary"><i class="fa fa-eye"></i></button></a>
                                     <a style="margin-right: 10px" href="{{ route('company.edit', $comp->id) }}" title="{{ __('Edit') }}"><button class="btn btn-sm btn-warning"><i class="fas fa-edit"></i></button></a>
 
                                     <form action="{{ route('company.destroy', $comp->id) }}" method="POST">

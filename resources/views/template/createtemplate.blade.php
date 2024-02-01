@@ -97,18 +97,18 @@
                         @endif
                         @endforeach
                         @foreach ($menus as $menu)
-                        @if (!empty($services) && count($services) > 0 && !empty($menu) && $menu->module == 'Service')
                         <label class="item" for="radioPayment  Pricing">
                             <div class="title">Services</div>
-                            <div class="content">
-                                @foreach ($services as $service)
-                                @if ($service->visibility == 1)
+                            <div class="content" >
+                            @if(!empty($categories))
+                            @foreach ($categories as $key => $category)
                                 <div class="blog-item text-center">
+                                @foreach ($category['services'] as $service)
                                     <div class="blog-item-wrapper">
                                         <!-- blog item thumbnail -->
                                         <div class="blog-item-thumb">
-                                            <a href="#!" class="d-flex justify-content-center">
-                                                <img id="" src="{{ $media_base_url . $service->icon ?? '' }}" class="img-fluid img-thumbnail mt-1" style="width:150px;height:150px;">
+                                            <a href="https://{{$host}}/services/treatment-service/{{$service['service_id']}}" class="d-flex justify-content-center">
+                                                <img id="" src="{{ isset($service['image']) && $service['image'] !== '' ? $media_base_url . $service['image'] : $media_base_url.'chandan-pvt/img/company/1705041384.png' }}" class="img-fluid img-thumbnail mt-1" style="width:188px;height:166px; border: 5px solid #dee2e6; padding:0px; margin-bottom: 10px;">
                                             </a>
                                         </div>
                                         <!-- /blog item thumbnail -->
@@ -117,26 +117,27 @@
                                         <div class="blog-item-infos">
                                             <!-- blog-item-title -->
                                             <div class="blog-item-title-wrapper">
-                                                <p class="blog-item-title title-border"><a href="#!" class="loadPost">{{ ucwords($service->tittle) ?? '' }}</a>
+                                                <p class="blog-item-title title-border"><a href="https://{{$host}}/services/treatment-service/{{$service['service_id']}}" class="loadPost" style="font-weight: bold;font-size: large;">{{ $service['service_name'] ?? ''  }}</a>
                                                 </p>
                                             </div>
                                             <!-- /blog-item-title -->
                                             <!-- blog item - description -->
                                             <div class="blog-item-description">
-                                                <p>
-                                                    {{ ucwords($service->description) ?? '' }}
+                                                <p style="font-size: large;">
+                                                    {{ ucwords($service['service_description']) ?? ''}}
                                                 </p>
                                             </div>
                                             <!-- /blog-item-description -->
                                         </div>
                                         <!-- /blog item - infos -->
                                     </div>
-                                </div>
-                                @endif
+                                    
                                 @endforeach
+                                </div>
+                                @endforeach
+                                @endif
                             </div>
                         </label>
-                        @endif
                         @endforeach
 
                         @foreach ($menus as $menu)
@@ -151,9 +152,9 @@
                                         <a href="#!" class="d-flex  justify-content-center">
                                             <img class="clickable-img" src="{{ $media_base_url . $img->gallery ?? '' }}" class="img-fluid img-thumbnail">
                                         </a>
-
+    
                                         <div class="blog-item-infos">
-
+    
                                             <div class="blog-item-title-wrapper">
                                                 <p class="blog-item-title title-border"><a href="#!" class="loadPost">{{ ucwords($img->name) ?? '' }}</a>
                                                 </p>
@@ -316,13 +317,13 @@
                     @if ($visibility->phone_visibility == 1 && !empty($user->phone_number))
                     <div class="footer-item">
                         <a href="tel:{{ $user->phone_number ?? '' }}"><i class="fa-solid fa-phone"></i></a>
-                        <p>call</p>
+                        <p> <a href="tel:{{ $user->phone_number ?? '' }}">call</a></p>
                     </div>
                     @endif
                     @if ($visibility->whatsapp_visibility == 1 && !empty($home->whatsapp))
                     <div class="footer-item">
                         <a href="https://wa.me/{{ $home->whatsapp ?? '' }}"><i class="fa-brands fa-whatsapp"></i></a>
-                        <p>Whatsapp</p>
+                        <p> <a href="https://wa.me/{{ $home->whatsapp ?? '' }}">Whatsapp</a></p>
                     </div>
                     @endif
                     <div class="footer-item">
@@ -365,13 +366,13 @@
                     @if ($visibility->email_visibility == 1 && !empty($user->email))
                     <div class="footer-item">
                         <a href="mailto:{{ $user->email ?? '' }}"><i class="fa-solid fa-message"></i></a>
-                        <p>Mail</p>
+                        <p> <a href="mailto:{{ $user->email ?? '' }}">Mail</a></p>
                     </div>
                     @endif
                     @if ($visibility->website_visibility == 1 && !empty($home->globe))
                     <div class="footer-item">
                         <a href="{{ $home->globe ?? '' }}"><i class="fab fa-internet-explorer"></i></a>
-                        <p>Visit our website</p>
+                        <p> <a href="{{ $home->globe ?? '' }}">Visit our website</a></p>
                     </div>
                     @endif
                     @endif

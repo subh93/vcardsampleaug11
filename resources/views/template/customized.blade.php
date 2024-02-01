@@ -229,7 +229,7 @@
             @endforeach
             <!-- About -->
 
-
+            @foreach ($menus as $menu)
             <div class="section-vcardbody section-page ps-container ps-active-y" id="service">
                 <div class="section-blog">
                     <!-- Section title -->
@@ -294,7 +294,7 @@
                     </div>
                 </div>
             </div>
-
+            @endforeach
 
 
             <!-- @foreach ($menus as $menu)

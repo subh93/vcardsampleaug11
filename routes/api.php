@@ -51,3 +51,9 @@ Route::prefix('register')->group(function () {
     });
 
 });
+
+Route::group(['middleware'=>'auth:api'], function(){
+    Route::prefix('v1')->group(function () {
+        Route::post('close-account',[Api\ProfileController::class, 'closeAccount']);
+    });
+});

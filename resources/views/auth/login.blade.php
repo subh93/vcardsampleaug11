@@ -65,18 +65,18 @@
                         </div>
                     </div>
                     @endif
-                    <div class="form-group has-feedback">
+                    <!-- <div class="form-group has-feedback">
                        <a href="{{ route('login-with-otp') }}"> <span class=""> Login with OTP</span></a>
-                    </div>
+                    </div> -->
                     <div class="row justify-content-between">
                         <div class="col-4">
                             <button type="submit" onclick="validateLogin(this);" class="btn btn-primary btn-block btn-flat">Sign In</button>
                         </div>
-                        <div class="col-4">
+                        <!-- <div class="col-4">
                             <a href="{{route('register')}}">
                             <button type="button" class="btn btn-primary btn-block btn-flat">Register</button>
                             </a>
-                        </div>
+                        </div> -->
 
                     </div>
                     <!-- <div class="col-md-8 offset-md-4">

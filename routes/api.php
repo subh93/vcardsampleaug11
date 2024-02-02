@@ -53,5 +53,13 @@ Route::prefix('register')->group(function () {
 });
 
 Route::prefix('v1')->group(function () {
-    Route::get('gallery',[Api\VcardController::class, 'gallery']);
+    Route::get('vcard/gallery',[Api\VcardController::class, 'gallery']);
+    Route::get('vcard/home',[Api\VcardController::class, 'home']);
+    Route::get('vcard/client',[Api\VcardController::class, 'client']);
+    Route::get('vcard/document',[Api\VcardController::class, 'document']);
+    Route::get('vcard/about',[Api\VcardController::class, 'about']);
+    Route::get('vcard/setting',[Api\VcardController::class, 'setting']);
+    Route::get('vcard/desigination',[Api\VcardController::class, 'desigination']);
+    Route::get('vcard/menu',[Api\VcardController::class, 'menu']);
+    Route::get('vcard/company',[Api\VcardController::class, 'company']);
 });

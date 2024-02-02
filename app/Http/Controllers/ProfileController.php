@@ -94,7 +94,7 @@ class ProfileController extends Controller
             'name' => 'required|string',
             'email' => 'required|email',
             'phone' => 'required|digits:10',
-            'designation' => 'nullable|string',
+            'designation' => 'required|string',
             'profile_name' => 'required|string',
             'company_id' => 'required',
             'status' => 'nullable',

@@ -85,14 +85,14 @@ class VcardController extends Controller
             $media_base_url = config('constants.media_base_url');
             $menus          = Menu::where('user_id', $user->user_id)->where('status', 1)->where('profile_group_id', $sessionName)->where('temp_id', $group_id->temp_id)->get();
             $desigination = Desigination::where('group_id', $sessionName)->where('user_id', $user->user_id)->first();
+            $val = 1;
+            $string = explode(',', $group_id->company_id);
+            $comps = Company::whereIn('id', $string)->where('status', $val)->get();
         } else {
             abort(404);
         }
-        $val = 1;
-        $string = explode(',', $group_id->company_id);
-        $comps = Company::whereIn('id', $string)->where('status', $val)->get();
-        $profile = $group_id->profile_name;
         //log activity
+        $profile = $group_id->profile_name;
         if (empty($request->preview)) {
             $agent = $request->header('user-agent');
             $clientIpAddress = $request->ip();

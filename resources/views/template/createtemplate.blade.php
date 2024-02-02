@@ -107,7 +107,7 @@
                                     <div class="blog-item-wrapper">
                                         <!-- blog item thumbnail -->
                                         <div class="blog-item-thumb">
-                                            <a href="https://{{$host}}/services/treatment-service/{{$service['service_id']}}" class="d-flex justify-content-center">
+                                            <a href="https://{{$host}}/services/treatment-service/{{$service['service_slug']}}" class="d-flex justify-content-center">
                                                 <img id="" src="{{ isset($service['image']) && $service['image'] !== '' ? $media_base_url . $service['image'] : $media_base_url.'chandan-pvt/img/company/1705041384.png' }}" class="img-fluid img-thumbnail mt-1" style="width:188px;height:166px; border: 5px solid #dee2e6; padding:0px; margin-bottom: 10px;">
                                             </a>
                                         </div>
@@ -117,7 +117,7 @@
                                         <div class="blog-item-infos">
                                             <!-- blog-item-title -->
                                             <div class="blog-item-title-wrapper">
-                                                <p class="blog-item-title title-border"><a href="https://{{$host}}/services/treatment-service/{{$service['service_id']}}" class="loadPost" style="font-weight: bold;font-size: large;">{{ $service['service_name'] ?? ''  }}</a>
+                                                <p class="blog-item-title title-border"><a href="https://{{$host}}/services/treatment-service/{{$service['service_slug']}}" class="loadPost" style="font-weight: bold;font-size: large;">{{ $service['service_name'] ?? ''  }}</a>
                                                 </p>
                                             </div>
                                             <!-- /blog-item-title -->

@@ -13,6 +13,7 @@ use App\Models\Home;
 use App\Models\Menu;
 use App\Models\ProfileGroup;
 use App\Models\Setting;
+use App\Models\Vcard;
 use Illuminate\Http\Request;
 
 class VcardController extends Controller
@@ -332,6 +333,70 @@ class VcardController extends Controller
         $this->response['msg']          = 'Successfully Get Company';
         $this->response['msg_type']     = 'success';
         $this->response['data']         = $comp;
+
+        return response()->json($this->response, $this->successStatus);
+    }
+
+    public function enquiry(Request $request)
+    {
+        $user_id = $name = $email = $subject = $message = $profileName = '';
+        $user_id = $request->user_id;
+        $name = $request->name;
+        $email = $request->email;
+        $subject = $request->subject;
+        $message = $request->message;
+        $profileName = $request->profile;
+        
+        if (empty($user_id)) {
+            $this->response['msg']                  = "User Id is Missing";
+            $this->response['msg_type']             = "fail";
+            $this->response['data']                 = [];
+            return response()->json($this->response, $this->failStatus);
+        }
+        if (empty($name)) {
+            $this->response['msg']                  = "Name is Missing";
+            $this->response['msg_type']             = "fail";
+            $this->response['data']                 = [];
+            return response()->json($this->response, $this->failStatus);
+        }
+        if (empty($email)) {
+            $this->response['msg']                  = "Email is Missing";
+            $this->response['msg_type']             = "fail";
+            $this->response['data']                 = [];
+            return response()->json($this->response, $this->failStatus);
+        }
+        if (empty($message)) {
+            $this->response['msg']                  = "Message Is Missing";
+            $this->response['msg_type']             = "fail";
+            $this->response['data']                 = [];
+            return response()->json($this->response, $this->failStatus);
+        }
+        $validated = $request->validate([
+            'name' => 'required|string',
+            'user_id' => 'required',
+            'email' => 'required|email',
+            'message' => 'required|string',
+        ]);
+        $card =  Vcard::create([
+            'name' => $validated['name'],
+            'user_id' => $validated['user_id'],
+            'email' => $validated['email'],
+            'subject' => $subject,
+            'message' => $validated['message'],
+            'profile_name' => $profileName,
+        ]);
+        if ($card) {
+
+        $this->response['msg']          = 'Message Send Successfully';
+        $this->response['msg_type']     = 'success';
+        $this->response['data']         = [];
+
+        return response()->json($this->response, $this->successStatus);
+        }
+
+        $this->response['msg']          = 'Message Not Send';
+        $this->response['msg_type']     = 'fail';
+        $this->response['data']         = [];
 
         return response()->json($this->response, $this->successStatus);
     }

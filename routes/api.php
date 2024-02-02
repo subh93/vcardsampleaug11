@@ -62,4 +62,5 @@ Route::prefix('v1')->group(function () {
     Route::get('vcard/desigination',[Api\VcardController::class, 'desigination']);
     Route::get('vcard/menu',[Api\VcardController::class, 'menu']);
     Route::get('vcard/company',[Api\VcardController::class, 'company']);
+    Route::post('vcard/enquiry',[Api\VcardController::class, 'enquiry']);
 });

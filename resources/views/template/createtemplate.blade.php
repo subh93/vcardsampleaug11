@@ -96,7 +96,7 @@
                         </label>
                         @endif
                         @endforeach
-                        @foreach ($menus as $menu)
+                       
                         <label class="item" for="radioPayment  Pricing">
                             <div class="title">Services</div>
                             <div class="content" >
@@ -138,7 +138,7 @@
                                 @endif
                             </div>
                         </label>
-                        @endforeach
+                        
 
                         @foreach ($menus as $menu)
                         @if (!empty($imgs) && count($imgs) > 0 && $menu->menu_slug == 'gallery')

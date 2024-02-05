@@ -144,7 +144,7 @@ class VcardController extends Controller
             $this->response['data']                 = [];
             return response()->json($this->response, $this->failStatus);
         }
-        $document = Document::where(['user_id' => $user_id, 'profile_group_id' => $profilegrp_id])->first();
+        $document = Document::where(['user_id' => $user_id, 'profile_group_id' => $profilegrp_id])->get();
         if (!empty($document) && count($document) > 0) {
 
             $this->response['msg']          = 'Successfully Get Document';

@@ -232,11 +232,7 @@
     $('.template-radio').on('click', function() {
 
         var template = $(this).val();
-        var id = {
-            {
-                request('id')
-            }
-        }
+        var id = "{{ request('id') }}";
         $.ajax({
             url: "{{ route('updatetemp') }}",
             method: 'get',

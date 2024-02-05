@@ -60,11 +60,11 @@
         @if ($errors->any())
         <div class="alert alert-danger">
             <strong>Whoops!</strong> There were some problems with your input.<br><br>
-        <ul>
-            @foreach ($errors->all() as $error)
-            <li>{{ $error }}</li>
-            @endforeach
-        </ul>
+            <ul>
+                @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+                @endforeach
+            </ul>
         </div>
         @endif
         @if ($message = Session::get('success'))
@@ -97,7 +97,7 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="">
-                                  
+
                                     @include('profile.header')
 
                                 </div>
@@ -143,11 +143,11 @@
                                                             @php
                                                             $group_id = session('group_id');
                                                             $user_id = auth()->user()->id;
-                                                            $profilegrp = App\Models\ProfileGroup::select('profile_slug')->where('user_id',                $user_id)        ->where('id',$group_id)->first();
+                                                            $profilegrp = App\Models\ProfileGroup::select('profile_slug')->where('user_id', $user_id) ->where('id',$group_id)->first();
                                                             $qr = $profilegrp->profile_slug. '_QRCode.png';
                                                             $url = $media_base_url . 'digital/card/qr/' . $qr;
                                                             $qrcode = App\Helpers\Common::isValidUrl($url);
-                                                            
+
                                                             @endphp
                                                             <img src="{{ $url ?? ''}}" alt="" style="width: 80px">
                                                         </div>
@@ -231,9 +231,8 @@
 <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 <script>
     $('.template-radio').on('click', function() {
-
         var template = $(this).val();
-        var id = {{request('id')}}
+        var id = "{{ request('id') }}";
         $.ajax({
             url: "{{ route('updatetemp') }}",
             method: 'get',
@@ -242,11 +241,10 @@
                 template: template
             },
             success: function(response) {
-               $('#temp').html(template);
-               location.reload()
+                $('#temp').html(template);
+                location.reload();
             },
         });
-
     });
 
     function genrateQr() {

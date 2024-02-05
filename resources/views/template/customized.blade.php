@@ -28,6 +28,95 @@
     .card-header:not(.collapsed) .rotate-icon {
         transform: rotate(180deg);
     }
+
+    .fabs {
+  bottom: 0;
+  position: fixed;
+  margin: 1em;
+  right: 0;
+  z-index: 998;
+}
+
+.icons {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  text-align: center;
+  color: #FFF;
+  background: #fd6151;
+  margin: 25px auto 0;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.14), 0 4px 8px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition: all 0.1s ease-out;
+  position: relative;
+  z-index: 998;
+  overflow: hidden;
+}
+.icons.animate-plus {
+  -webkit-animation: 1.5s linear 0s infinite normal pulse;
+          animation: 1.5s linear 0s infinite normal pulse;
+  transition: ease-in-out 0.2s;
+}
+
+.icons > i {
+  font-size: 1.5em;
+  line-height: 55px;
+  transition: all 0.2s ease-in-out;
+}
+
+.icons:not(:last-child) {
+  width: 0;
+  height: 0;
+  margin: 20px auto 0;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.icons:not(:last-child) > i {
+  font-size: 1em;
+  line-height: 40px;
+}
+
+.icons:not(:last-child).is-visible {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+  visibility: visible;
+  text-decoration: none;
+  background-color: #070346;
+}
+
+.icons:nth-last-child(1) {
+  transition-delay: 25ms;
+}
+
+.icons:not(:last-child):nth-last-child(2) {
+  transition-delay: 20ms;
+}
+
+.icons:not(:last-child):nth-last-child(3) {
+  transition-delay: 40ms;
+}
+
+.icons:not(:last-child):nth-last-child(4) {
+  transition-delay: 60ms;
+}
+
+.icons:not(:last-child):nth-last-child(5) {
+  transition-delay: 80ms;
+}
+
+.icons:not(:last-child):active,
+.icons:not(:last-child):focus,
+.icons:not(:last-child):hover {
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.16), 0 6px 12px rgba(0, 0, 0, 0.32);
+  color: #fff;
+}
+
 </style>
 <!-- Brand Card Slider -->
 <section class="slider-sec">

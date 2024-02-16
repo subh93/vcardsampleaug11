@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Activity;
 use App\Models\Company;
 use App\Models\CompanyAssignUser;
 use App\Models\Menu;
@@ -34,9 +35,8 @@ class ProfilegroupController extends Controller
 
             return redirect('backend/dashboard')->with('error', 'Create company first');
         }
-       
         $data = ProfileGroup::select($key)->where('user_id', $user->id)->where($where)->paginate(12);
-
+        
     }
         return view('profileGroup.index', compact('data', 'user'));
     }

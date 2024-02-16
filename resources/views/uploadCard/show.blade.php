@@ -33,57 +33,57 @@
                             <div class="row">
                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-8">
                             <div class="form-group col-lg-8">
-                                    <label for="exampleInputName">{{__('Person Name:')}}</label>
+                                    <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__('Person Name:')}}</label>
                                     <span>{{$card->name}}</span>
                                 </div>
                                 <div class="form-group col-lg-8">
-                                    <label for="exampleInputContact">{{__('Company Name:')}}</label>
+                                    <label for="exampleInputContact"style="width: 170px;text-align: right; margin-right: 25px;">{{__('Company Name:')}}</label>
                                     <span>{{ $card->name }}</span>
                                 </div>
                                 <div class="form-group col-lg-8">
-                                    <label for="exampleInputName">{{__('Company_Url:')}}</label>
+                                    <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__('Company_Url:')}}</label>
                                     <span>{{ $card->company_url }}</span>
                                 </div>
                                 <div class="form-group col-lg-8">
-                                    <label for="exampleInputName">{{__('Email:')}}</label>
+                                    <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__('Email:')}}</label>
                                     <span>{{$card->email}}</span>
                                 </div>
                                 <div class="form-group col-lg-8">
-                                    <label for="exampleInputName">{{__(' phone:')}}</label>
+                                    <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__(' phone:')}}</label>
                                     <span>{{$card->phone}}</span>
                                 </div>
                                 <div class="form-group col-lg-8">
-                                    <label for="exampleInputName">{{__(' meeting Type:')}}</label>
+                                    <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__(' meeting Type:')}}</label>
                                     <span>{{$card->meeting_type}}</span>
                                 </div>
                                 <div class="form-group col-lg-8">
-                                    <label for="exampleInputName">{{__(' Next Meeting:')}}</label>
+                                    <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__(' Next Meeting:')}}</label>
                                     <span>{{$card->meeting_datetime}}</span>
                                 </div>
                                 <div class="form-group col-lg-8">
-                                    <label for="exampleInputName">{{__(' Meeting Url:')}}</label>
+                                    <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__(' Meeting Url:')}}</label>
                                     <span>{{$card->meeting_url}}</span>
                                 </div>
                                 <div class="form-group col-lg-8">
-                                    <label for="exampleInputName">{{__(' Virtual Meet Name:')}}</label>
+                                    <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__(' Virtual Meet Name:')}}</label>
                                     <span>{{$card->meeting_name}}</span>
                                 </div>
                                 <div class="form-group col-lg-8">
-                                    <label for="exampleInputName">{{__(' Meeting Venue:')}}</label>
+                                    <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__(' Meeting Venue:')}}</label>
                                     <span>{{$card->meeting_venue}}</span>
                                 </div>
                                 <div class="form-group col-lg-8">
-                                    <label for="exampleInputName">{{__('Address: ')}}</label>
+                                    <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__('Address: ')}}</label>
                                     <span>{{$card->address}}</span>
                                 </div>
                                 <div class="form-group col-lg-12">
-                                    <label for="exampleInputName">{{__('Meeting Note: ')}}</label>
+                                    <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__('Meeting Note: ')}}</label>
                                     <span>{{$card->meeting_note}}</span>
                                 </div>
                             </div>
                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-4">
                             <div class="form-group col-lg-12">
-                                    <label for="exampleInputName">{{__('Card: ')}}</label>
+                                    <label for="exampleInputName"style="width: 200px;text-align: right; margin-right: 25px;">{{__('Card: ')}}</label>
                                     <img src="{{ $media_base_url.$card->card }}" class="img-fluid img-thumbnail mt-1" width="">
                                 </div>
                             </div>

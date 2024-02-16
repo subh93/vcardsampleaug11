@@ -28,23 +28,67 @@ class ServiceController extends Controller
         if (empty($company)) {
             return redirect('backend/dashboard')->with('error', 'Create company first');
         }
+        $brand = $group_id->brand_id;
+        
+        if (empty($group_id->brand_id)) {
 
-        $api = 'get/service/categories/' . $group_id->brand_id;
-        $method = 'get';
-        $baseurl = config('project.url.servicelist');
-        $apiUrl = $baseurl . $api;
-        $response = Http::get($apiUrl);
-        if ($response->status() == 200) {
-            $res = $response->json();
-            if ($res['msg_type'] === 'success') {
-                $categories = $res['data']['category'];
-            } else {
-                $errorMessage = $response->json()['msg'];
+            $id = session('group_id');
+            $group_id = ProfileGroup::select('id', 'temp_id')->where('id', $id)->where('user_id', $user->id)->first();
+            $menu = Menu::where('user_id', $user->id)->where('profile_group_id', $id)->where('temp_id', $group_id->temp_id)->pluck('module')->toArray();
+
+            if (empty($menu)) {
+                return redirect()->route('profile.index');
             }
+
+            if (!in_array('Service', $menu)) {
+                return redirect()->route('profile.index');
+            }
+
+            $services = Service::select($key)->where('user_id', $user->id)->where('profile_group_id', $group_id->id)->where('temp_id', $group_id->temp_id)->get();
+
+            $media_base_url = config('constants.media_base_url');
+
+            return view('profile.service', compact('services', 'user', 'media_base_url','brand'));
+
         } else {
-            $errorMessage = "There is something error";
+
+            $api = 'get/service/categories/' . $group_id->brand_id;
+            $method = 'get';
+            $baseurl = config('project.url.servicelist');
+            $apiUrl = $baseurl . $api;
+            $response = Http::get($apiUrl);
+
+            if ($response->status() == 200) {
+                $res = $response->json();
+                if (($res['msg_type'] === 'success' && $res['total_count'] > 0)) {
+                    $categories = $res['data']['category'];
+
+                    return view('profile.service', compact('categories', 'errorMessage','brand'));
+
+                } else {
+
+                    $errorMessage = 'Data not found';
+
+                    return view('profile.service', compact('categories', 'errorMessage','brand'));
+                }
+            }
         }
-        return view('profile.service', compact('categories', 'errorMessage'));
+        // } else {
+        //     // $errorMessage = "There is something error";
+        //     $id = session('group_id');
+        //         $group_id = ProfileGroup::select('id','temp_id')->where('id', $id)->where('user_id', $user->id)->first();
+        //         $menu = Menu::where('user_id', $user->id)->where('profile_group_id', $id)->where('temp_id',$group_id->temp_id)->pluck('module')->toArray();
+        //         if (empty($menu)) {
+        //             return redirect()->route('profile.index');
+        //         }
+        //         if (!in_array('Service', $menu)) {
+        //             return redirect()->route('profile.index');
+        //         }
+        //         $services = Service::select($key)->where('user_id', $user->id)->where('profile_group_id', $group_id->id)->where('temp_id',$group_id->temp_id)->get();
+        //         $media_base_url = config('constants.media_base_url');
+        //     return view('profile.service', compact('services', 'user', 'media_base_url','errorMessage'));
+        // }
+        // return view('profile.service', compact('categories', 'errorMessage'));
 
         //  else {
         //     $id = session('group_id');

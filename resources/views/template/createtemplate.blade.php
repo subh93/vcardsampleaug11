@@ -96,7 +96,9 @@
                         </label>
                         @endif
                         @endforeach
-                       
+                      
+                        @if(!empty($brand))
+                    
                         <label class="item" for="radioPayment  Pricing">
                             <div class="title">Services</div>
                             <div class="content" >
@@ -135,10 +137,62 @@
                                 @endforeach
                                 </div>
                                 @endforeach
+                                @else
+                                <div class=" alert-danger">
+                                    {{$errorMessage}}
+                                </div>
                                 @endif
                             </div>
                         </label>
+                        @else
                         
+                        @foreach ($menus as $menu)
+                        @if (!empty($services) && count($services) > 0 && !empty($menu) && $menu->module == 'Service')
+                        <label class="item" for="radioPayment  Pricing">
+                            <div class="title">Services</div>
+                            <div class="content" >
+                            @foreach ($services as $service)
+                            @if ($service->visibility == 1)
+                                <div class="blog-item text-center">
+                              
+                                    <div class="blog-item-wrapper">
+                                        <!-- blog item thumbnail -->
+                                        <div class="blog-item-thumb">
+                                            <a href="#!" class="d-flex justify-content-center">
+                                            <img id="" src="{{ $media_base_url . $service->icon ?? '' }}" class="img-fluid img-thumbnail    mt-1" style="width:188px;height:166px; border: 5px solid #dee2e6; padding:0px; margin-bottom: 10px;">
+                                            </a>
+                                        </div>
+                                        <!-- /blog item thumbnail -->
+                                        <!-- Blog item - infos -->
+
+                                        <div class="blog-item-infos">
+                                            <!-- blog-item-title -->
+                                            <div class="blog-item-title-wrapper">
+                                                <p class="blog-item-title title-border"><a href="#" class="loadPost" style="font-weight: bold;font-size: large;">{{ ucwords($service->tittle)  ?? '' }}</a>
+                                                </p>
+                                            </div>
+                                            <!-- /blog-item-title -->
+                                            <!-- blog item - description -->
+                                            <div class="blog-item-description">
+                                                <p style="font-size: large;">
+                                                {{ ucwords($service->description) ?? '' }}
+                                                </p>
+                                            </div>
+                                            <!-- /blog-item-description -->
+                                        </div>
+                                        <!-- /blog item - infos -->
+                                    </div>
+                                    
+                            
+                                </div>
+                                @endif
+                                @endforeach
+                            </div>
+                        </label>
+                        @endif
+                        @endforeach
+
+                        @endif
 
                         @foreach ($menus as $menu)
                         @if (!empty($imgs) && count($imgs) > 0 && $menu->menu_slug == 'gallery')

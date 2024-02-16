@@ -30,93 +30,93 @@
     }
 
     .fabs {
-  bottom: 0;
-  position: fixed;
-  margin: 1em;
-  right: 0;
-  z-index: 998;
-}
+        bottom: 0;
+        position: fixed;
+        margin: 1em;
+        right: 0;
+        z-index: 998;
+    }
 
-.icons {
-  display: block;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  text-align: center;
-  color: #FFF;
-  background: #fd6151;
-  margin: 25px auto 0;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.14), 0 4px 8px rgba(0, 0, 0, 0.28);
-  cursor: pointer;
-  transition: all 0.1s ease-out;
-  position: relative;
-  z-index: 998;
-  overflow: hidden;
-}
-.icons.animate-plus {
-  -webkit-animation: 1.5s linear 0s infinite normal pulse;
-          animation: 1.5s linear 0s infinite normal pulse;
-  transition: ease-in-out 0.2s;
-}
+    .icons {
+        display: block;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        text-align: center;
+        color: #FFF;
+        background: #fd6151;
+        margin: 25px auto 0;
+        box-shadow: 0 0 4px rgba(0, 0, 0, 0.14), 0 4px 8px rgba(0, 0, 0, 0.28);
+        cursor: pointer;
+        transition: all 0.1s ease-out;
+        position: relative;
+        z-index: 998;
+        overflow: hidden;
+    }
 
-.icons > i {
-  font-size: 1.5em;
-  line-height: 55px;
-  transition: all 0.2s ease-in-out;
-}
+    .icons.animate-plus {
+        -webkit-animation: 1.5s linear 0s infinite normal pulse;
+        animation: 1.5s linear 0s infinite normal pulse;
+        transition: ease-in-out 0.2s;
+    }
 
-.icons:not(:last-child) {
-  width: 0;
-  height: 0;
-  margin: 20px auto 0;
-  opacity: 0;
-  visibility: hidden;
-}
+    .icons>i {
+        font-size: 1.5em;
+        line-height: 55px;
+        transition: all 0.2s ease-in-out;
+    }
 
-.icons:not(:last-child) > i {
-  font-size: 1em;
-  line-height: 40px;
-}
+    .icons:not(:last-child) {
+        width: 0;
+        height: 0;
+        margin: 20px auto 0;
+        opacity: 0;
+        visibility: hidden;
+    }
 
-.icons:not(:last-child).is-visible {
-  width: 50px;
-  height: 50px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  opacity: 1;
-  visibility: visible;
-  text-decoration: none;
-  background-color: #070346;
-}
+    .icons:not(:last-child)>i {
+        font-size: 1em;
+        line-height: 40px;
+    }
 
-.icons:nth-last-child(1) {
-  transition-delay: 25ms;
-}
+    .icons:not(:last-child).is-visible {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 1;
+        visibility: visible;
+        text-decoration: none;
+        background-color: #070346;
+    }
 
-.icons:not(:last-child):nth-last-child(2) {
-  transition-delay: 20ms;
-}
+    .icons:nth-last-child(1) {
+        transition-delay: 25ms;
+    }
 
-.icons:not(:last-child):nth-last-child(3) {
-  transition-delay: 40ms;
-}
+    .icons:not(:last-child):nth-last-child(2) {
+        transition-delay: 20ms;
+    }
 
-.icons:not(:last-child):nth-last-child(4) {
-  transition-delay: 60ms;
-}
+    .icons:not(:last-child):nth-last-child(3) {
+        transition-delay: 40ms;
+    }
 
-.icons:not(:last-child):nth-last-child(5) {
-  transition-delay: 80ms;
-}
+    .icons:not(:last-child):nth-last-child(4) {
+        transition-delay: 60ms;
+    }
 
-.icons:not(:last-child):active,
-.icons:not(:last-child):focus,
-.icons:not(:last-child):hover {
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.16), 0 6px 12px rgba(0, 0, 0, 0.32);
-  color: #fff;
-}
+    .icons:not(:last-child):nth-last-child(5) {
+        transition-delay: 80ms;
+    }
 
+    .icons:not(:last-child):active,
+    .icons:not(:last-child):focus,
+    .icons:not(:last-child):hover {
+        box-shadow: 0 0 6px rgba(0, 0, 0, 0.16), 0 6px 12px rgba(0, 0, 0, 0.32);
+        color: #fff;
+    }
 </style>
 <!-- Brand Card Slider -->
 <section class="slider-sec">
@@ -318,7 +318,7 @@
             @endforeach
             <!-- About -->
 
-            
+            @if(!empty($brand))
             <div class="section-vcardbody section-page ps-container ps-active-y" id="service">
                 <div class="section-blog">
                     <!-- Section title -->
@@ -383,11 +383,11 @@
                     </div>
                 </div>
             </div>
-           
 
+            @else
 
-            <!-- @foreach ($menus as $menu)
-                    @if (!empty($services) && count($services) > 0 && !empty($menu) && $menu->module == 'Service') -->
+            @foreach ($menus as $menu)
+            @if (!empty($services) && count($services) > 0 && !empty($menu) && $menu->module == 'Service')
             <!-- Service -->
             <div class="section-vcardbody section-page ps-container ps-active-y" id="service">
                 <div class="section-blog">
@@ -399,44 +399,39 @@
                     <div class="blog-posts">
                         <!-- blog-item -->
 
-                        @foreach ($categories as $category)
+                        @foreach ($services as $service)
 
-                        <!-- @if ($service->visibility == 1) -->
+                        @if ($service->visibility == 1)
                         <div class="blog-item text-center">
                             <div class="blog-item-wrapper">
                                 <!-- blog item thumbnail -->
-                                <!-- <div class="blog-item-thumb">
-                                                        <a href="#!" class="d-flex justify-content-center">
-                                                            <img id=""
-                                                                src="{{ $media_base_url . $service->icon ?? '' }}"
-                                                                class="img-fluid img-thumbnail mt-1"
-                                                                style="width:150px;height:150px;border-radius:50%">
-                                                        </a>
-                                                    </div> -->
+                                <div class="blog-item-thumb">
+                                    <a href="#!" class="d-flex justify-content-center">
+                                        <img id="" src="{{ $media_base_url . $service->icon ?? '' }}" class="img-fluid img-thumbnail mt-1" style="width:150px;height:150px;border-radius:50%">
+                                    </a>
+                                </div>
                                 <!-- /blog item thumbnail -->
                                 <!-- Blog item - infos -->
 
                                 <div class="blog-item-infos">
                                     <!-- blog-item-title -->
                                     <div class="blog-item-title-wrapper">
-                                        <h2 class="blog-item-title title-border"><a href="#!" class="loadPost">{{ ucwords($category->name) ?? '' }}</a>
+                                        <h2 class="blog-item-title title-border"><a href="#!" class="loadPost">{{ ucwords($service->tittle)  ?? '' }}</a>
                                         </h2>
                                     </div>
                                     <!-- /blog-item-title -->
                                     <!-- blog item - description -->
-                                    @foreach ($category['services'] as $service)
                                     <div class="blog-item-description">
                                         <p>
-                                            {{ ucwords($service->service_description) ?? '' }}
+                                            {{ ucwords($service->description) ?? '' }}
                                         </p>
                                     </div>
-                                    @endforeach
                                     <!-- /blog-item-description -->
                                 </div>
                                 <!-- /blog item - infos -->
                             </div>
                         </div>
-                        <!-- @endif -->
+                        @endif
 
                         @endforeach
 
@@ -455,9 +450,11 @@
                     <!-- All Services -->
                 </div>
             </div>
+
             <!-- Service -->
             <!-- @endif
                 @endforeach -->
+            @endif
 
             @foreach ($menus as $menu)
 
@@ -634,7 +631,7 @@
 
 <div class="fabs">
     <a href="whatsapp://send?text={{ urldecode(url()->current()) }}" target="_blank" class="icons"><i class="fas fa-share-alt"></i></a>
-    {{-- <a href="{{ asset($person_data['loqal']['addtocontact'] ?? '') }}" target="_blank" class="icons"><i class="fas fa-user-plus"></i></a> --}}
+     <a href="{{ asset($person_data['loqal']['addtocontact'] ?? '') }}" target="_blank" class="icons"><i class="fas fa-user-plus"></i></a> 
     <span id="prime" class="icons animate-plus"><i class="fas fa-plus"></i></span>
 </div>
 <!-- Float Button section -->

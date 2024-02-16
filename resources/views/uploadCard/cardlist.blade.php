@@ -33,6 +33,7 @@
         </div>
         @endif
         <div class="card-body">
+           
             <div class="row">
 
                 @foreach ($cards as $key => $card)
@@ -69,6 +70,7 @@
                                     <p class=""><b>Address : </b> {{ $card->address }}</p>
                                     <p class=""><b>Meeting Note : </b> {{ $card->meeting_note }}</p>
                                     <p class=""><b>Next Meeting : </b> {{ $card->meeting_datetime }}</p>
+                                    <p class=""><b>Profile Name : </b> {{ $profileName->profile_name }}</p>
                                 </div>
                                 <div>
                                     <img src="{{ $media_base_url.$card->card }}" class="img-fluid img-thumbnail mt-1" width="180">

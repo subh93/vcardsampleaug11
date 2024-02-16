@@ -216,10 +216,10 @@ class UploadCardController extends Controller
             if (!empty($request->id)) {
                 $group_id = $request->id;
                 $cards = Card::where('user_id', $user)->where('group_id', $group_id)->get();
-
+                $profileName = ProfileGroup::select('profile_name')->where('id',$group_id)->first();
                 if (!empty($cards) && count($cards) > 0) {
                     $media_base_url = config('constants.media_base_url');
-                    return view('uploadCard.cardlist', compact('cards', 'group_id', 'media_base_url'));
+                    return view('uploadCard.cardlist', compact('cards', 'group_id', 'media_base_url','profileName'));
                 }
 
                 return redirect(route('upload-card', ['id' => $group_id]));

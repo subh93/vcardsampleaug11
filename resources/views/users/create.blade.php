@@ -66,6 +66,23 @@
             </select>
           </div>
         </div>
+        <div class="col-xs-12 col-sm-12 col-md-12">
+          <div class="form-group">
+           
+            <div>
+            <strong>Select Brand:</strong>
+            <select name="brand" id="brand" class="form-control">
+              <option value="">Select Brand</option>
+              @foreach($brands as $brand)
+              <option value="{{ $brand['id'] }}">{{ $brand['name'] }}</option>
+              @endforeach
+            
+            </select>
+            </div>
+
+          </div>
+
+        </div>
         <div class="col-xs-12 col-sm-12 col-md-12 text-center">
           <button type="submit" class="btn btn-primary">Submit</button>
         </div>

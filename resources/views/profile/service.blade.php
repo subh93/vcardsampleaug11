@@ -87,26 +87,26 @@
                             @include('profile.header')
                         </div>
                         <div class="card-body">
+
+                            @if(empty($brand))
+
                             <div class="genral">
-                                <div class="service-scroll" style=" max-height: 76vh; overflow-y: scroll; overflow-x: hidden;">
-                                    {{--
-                                @if(empty($servicess))
-                               <form action="{{ route('profile.supdate') }}" method="post" enctype="multipart/form-data">
+                                <form action="{{ route('profile.supdate') }}" method="post" enctype="multipart/form-data">
                                     @csrf
                                     <div class="row">
                                         <div class="col-12">
                                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mb-2">
                                                 <label for=""><strong>Logo:</strong></label>
-                                                <input type="file" name="logo" class="form-control " placeholder="Add image" style="padding: 3px;" accept="image/*" required>
+                                                <input type="file" name="logo" class="form-control " placeholder="Add image" style="padding: 3px;" accept="image/*">
                                                 <img id="image" src="" class="img-fluid img-thumbnail mt-1" width="150" style="display: none">
                                             </div>
                                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mb-2">
                                                 <label for=""><strong>Tittle:</strong></label>
-                                                <input type="text" id="img_name" name="tittle" class="form-control mt-1" placeholder="Add Tittle" style="padding: 3px;" value="{{ old('tittle') }}" required>
+                                                <input type="text" id="img_name" name="tittle" class="form-control mt-1" placeholder="Add Tittle" style="padding: 3px;">
                                             </div>
                                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mb-1">
                                                 <label for=""><strong>Description:</strong></label>
-                                                <textarea class="form-control" id="desc" name="description" placeholder="Description" required>{{old('description')}}</textarea>
+                                                <textarea class="form-control" id="desc" name="description" placeholder="Description"></textarea>
                                             </div>
                                             <input type="hidden" name="hidden" id="image_id" class="form-control " value="" style="padding: 3px;">
                                         </div>
@@ -114,107 +114,108 @@
                                     <div class="text-right mt-3">
                                         <button class="btn bg-blue">Submit</button>
                                     </div>
-                                    </form>
-                                    <hr>
-
-
-                                    <div class="row">
-                                        @if (!empty($services) && count($services) > 0)
-                                        <div class="col-12">Total: {{ count($services) }}</div>
-                                        @foreach ($services as $service)
-                                        <div class="col-xs-12 col-sm-12 col-md-6 col-lg-3 mt-3">
-                                            <div class="card">
-                                                <div class="card-body p-0">
-                                                    <div class="mb-3">
-                                                        <img src="{{ $media_base_url . $service->icon }}" style="width:100% !important; height:200px">
-                                                    </div>
-                                                    <div class="text-center">
-                                                        <h5>{{ $service->tittle }}</h5>
-                                                        <p>{{ $service->description }}</p>
-                                                    </div>
+                                </form>
+                                <hr>
+                                <div class="row">
+                                    @if (!empty($services) && count($services) > 0)
+                                    <div class="col-12">Total: {{ count($services) }}</div>
+                                    @foreach ($services as $service)
+                                    <div class="col-xs-12 col-sm-12 col-md-6 col-lg-3 mt-3">
+                                        <div class="card">
+                                            <div class="card-body p-0">
+                                                <div class="mb-3">
+                                                    <img src="{{ $media_base_url . $service->icon }}" style="width:100% !important; height:200px">
                                                 </div>
-                                                <div class="card-footer">
-                                                    <a onclick="myfunction('{{ $service->id }}','{{ $service->tittle }}','{{ $service->icon }}','{{ $service->description }}')" class="btn btn-warning btn-sm"><i class="fa fa-edit"></i></a>
-                                                    <form action="{{ route('profile.sdelete', $service->id) }}" method="POST" style="display: inline-block">
-                                                        @csrf
-                                                        <button onclick="return confirm('Are you sure to delete service ?')" type="submit" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
-                                                    </form>
+                                                <div class="text-center">
+                                                    <h5>{{ $service->tittle }}</h5>
+                                                    <p>{{ $service->description }}</p>
                                                 </div>
                                             </div>
+                                            <div class="card-footer">
+                                                <a onclick="myfunction('{{ $service->id }}','{{ $service->tittle }}','{{ $service->icon }}','{{ $service->description }}')" class="btn btn-warning btn-sm"><i class="fa fa-edit"></i></a>
+                                                <form action="{{ route('profile.sdelete', $service->id) }}" method="POST" style="display: inline-block">
+                                                    @csrf
+                                                    <button onclick="return confirm('Are you sure to delete service ?')" type="submit" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                                </form>
+                                            </div>
                                         </div>
-                                        @endforeach
-                                        @endif
-                                    </div> --}}
-                                    @php
-                                    $id = session('group_id');
-                                    $host = App\Models\ProfileGroup::select('hostname')->where('id', $id)->first();
-                                    $media_base_url = config('constants.media_base_url');
-                                    @endphp
-                                    <div class="row">
-                                        @if(!empty($categories))
-                                        @foreach ($categories as $key => $category)
-                                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
-                                            <div class="blog-posts">
-                                                <div class="">
-                                                    <div class="blog-item-wrapper">
+                                    </div>
+                                    @endforeach
+                                    @endif
+                                </div>
+                            </div>
 
-                                                        <div class="accordion" id="accordionExample">
-                                                            <div class="card m-2">
-                                                                <div class="card-header collapsed" data-toggle="collapse" data-target="#Service{{ $key + 1 }}" aria-expanded="false" aria-controls="collapseTwo">
-                                                                    <span class="title">{{ ucwords($category['name']) ?? '' }} </span>
-                                                                    <span class="accicon"><i class="fas fa-angle-down rotate-icon"></i></span>
-                                                                </div>
-                                                                <div id="Service{{ $key + 1 }}" class="collapse" data-parent="#accordionExample">
-                                                                    <div class="card-body">
-                                                                        @foreach ($category['services'] as $service)
-                                                                        <div class="card">
-                                                                            <div class="blog-item">
-                                                                                <div class="blog-item-thumb">
-                                                                                    <a href="https://{{$host}}/services/treatment-service/{{$service['service_slug']}}" class="d-flex justify-content-center">
-                                                                                        <img id="" src="{{ isset($service['image']) && $service['image'] !== '' ? $media_base_url . $service['image'] : $media_base_url.'chandan-pvt/img/company/1705041384.png' }}" class="img-fluid img-thumbnail mt-1" style="width:150px;height:150px;border-radius:50%">
+                            @else
+                            <div class="service-scroll" style=" max-height: 76vh; overflow-y: scroll; overflow-x: hidden;">
+                                @php
+                                $id = session('group_id');
+                                $host = App\Models\ProfileGroup::select('hostname')->where('id', $id)->first();
+                                $media_base_url = config('constants.media_base_url');
+                                @endphp
+                                <div class="row">
+                                    @if(!empty($categories))
+                                    @foreach ($categories as $key => $category)
+                                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+                                        <div class="blog-posts">
+                                            <div class="">
+                                                <div class="blog-item-wrapper">
 
-                                                                                    </a>
+                                                    <div class="accordion" id="accordionExample">
+                                                        <div class="card m-2">
+                                                            <div class="card-header collapsed" data-toggle="collapse" data-target="#Service{{ $key + 1 }}" aria-expanded="false" aria-controls="collapseTwo">
+                                                                <span class="title">{{ ucwords($category['name']) ?? '' }} </span>
+                                                                <span class="accicon"><i class="fas fa-angle-down rotate-icon"></i></span>
+                                                            </div>
+                                                            <div id="Service{{ $key + 1 }}" class="collapse" data-parent="#accordionExample">
+                                                                <div class="card-body">
+                                                                    @foreach ($category['services'] as $service)
+                                                                    <div class="card">
+                                                                        <div class="blog-item">
+                                                                            <div class="blog-item-thumb">
+                                                                                <a href="https://{{$host}}/services/treatment-service/{{$service['service_slug']}}" class="d-flex justify-content-center">
+                                                                                    <img id="" src="{{ isset($service['image']) && $service['image'] !== '' ? $media_base_url . $service['image'] : $media_base_url.'chandan-pvt/img/company/1705041384.png' }}" class="img-fluid img-thumbnail mt-1" style="width:150px;height:150px;border-radius:50%">
+
+                                                                                </a>
+                                                                            </div>
+                                                                            <div class="blog-item-description">
+                                                                                <div class="blog-item-title-wrapper text-center">
+                                                                                    <h2 class="blog-item-title title-border" style="border-bottom: 1px dotted #fd6151;"><a href="https://{{$host}}/services/treatment-service/{{$service['service_slug']}}" class="loadPost">{{ $service['service_name'] ?? '' }}</a>
+                                                                                    </h2>
                                                                                 </div>
-                                                                                <div class="blog-item-description">
-                                                                                    <div class="blog-item-title-wrapper text-center">
-                                                                                        <h2 class="blog-item-title title-border" style="border-bottom: 1px dotted #fd6151;"><a href="https://{{$host}}/services/treatment-service/{{$service['service_slug']}}" class="loadPost">{{ $service['service_name'] ?? '' }}</a>
-                                                                                        </h2>
-                                                                                    </div>
 
-                                                                                    <p class="m-2">
-                                                                                        {{ ucwords($service['service_description']) ?? '' }}
-                                                                                    </p>
-                                                                                    <!-- <div class="description-container">
+                                                                                <p class="m-2">
+                                                                                    {{ ucwords($service['service_description']) ?? '' }}
+                                                                                </p>
+                                                                                <!-- <div class="description-container">
                                                                                         <p class="description-content" style="height: 100px; overflow:hidden;">
                                                                                             {{ ucwords($service['service_description']) ?? '' }}
                                                                                         </p>
                                                                                         <a href="#" class="read-more-link" onclick="toggleDescription()">Read More</a>
                                                                                     </div> -->
 
-                                                                                </div>
                                                                             </div>
                                                                         </div>
-                                                                        @endforeach
                                                                     </div>
+                                                                    @endforeach
                                                                 </div>
                                                             </div>
-
-
-                                                            <!-- /blog item - infos -->
                                                         </div>
+                                                        <!-- /blog item - infos -->
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                        @endforeach
-                                        @else
-                                        <div class="alert alert-danger">
-                                            {{$errorMessage}}
-                                        </div>
-                                        @endif
                                     </div>
+                                    @endforeach
+                                    @else
+                                    <div class="alert alert-danger">
+                                        {{$errorMessage}}
+                                    </div>
+                                    @endif
                                 </div>
                             </div>
+                            @endif
+
                         </div>
                     </div>
                 </div>

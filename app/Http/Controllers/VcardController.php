@@ -49,10 +49,18 @@ class VcardController extends Controller
         $sessionName = $groupid;
         $val = 1;
         $group_id = ProfileGroup::where('id', $sessionName)->where('user_id', $user->user_id)->where('status', $val)->first();
+        $brand = $profilegrp->brand_id;
+       
         if (!empty($group_id)) {
             $imgs       = Gallery::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName, 'temp_id' => $group_id->temp_id])->get();
             $home       = Home::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName])->first();
-            // $services   = Service::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName,'temp_id' => $group_id->temp_id])->get();
+            if(empty($group_id->brand_id)){
+                $services = "";
+                $errorMessage = "";
+                $categories = "";
+            $services   = Service::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName,'temp_id' => $group_id->temp_id])->get();
+
+            }else{
             $services = "";
             $errorMessage = "";
             $categories = "";
@@ -66,17 +74,13 @@ class VcardController extends Controller
                 $res = $response->json();
                 if ($response->status() == 200) {
                     $res = $response->json();
-                    if ($res['msg_type'] === 'success') {
+                    if (($res['msg_type'] === 'success') && $res['total_count'] >0 ){
                         $categories = $res['data']['category'];
-                        
                     } else {
-                       
-                        $errorMessage = $response->json()['msg'];
+                        $errorMessage = 'Data not found';
                     }
-                } else {
-                    
-                    $errorMessage = "There is something error";
-                }
+                } 
+            }
            
             $clients    = Client::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName, 'temp_id' => $group_id->temp_id])->get();
             $about      = About::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName, 'temp_id' => $group_id->temp_id])->first();
@@ -109,11 +113,11 @@ class VcardController extends Controller
             return view('template.basic', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus', 'desigination', 'profile', 'user_id', 'groupid', 'categories', 'host','errorMessage',));
         }
         if ($temp->template === 'customized-field') {
-            return view('template.customized', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus', 'desigination', 'profile', 'user_id', 'groupid', 'categories', 'host','errorMessage',));
+            return view('template.customized', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus', 'desigination', 'profile', 'user_id', 'groupid', 'categories', 'host','errorMessage','brand'));
         }
 
         if ($temp->template === 'create-template') {
-            return view('template.createtemplate', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus', 'desigination', 'profile', 'user_id', 'groupid', 'categories', 'host','errorMessage',));
+            return view('template.createtemplate', compact('media_base_url', 'comps', 'imgs', 'user', 'home', 'services', 'clients', 'visibility', 'about', 'documents', 'menus', 'desigination', 'profile', 'user_id', 'groupid', 'categories', 'host','errorMessage','brand'));
         }
     }
     // public function default(Request $request, $id, $name)

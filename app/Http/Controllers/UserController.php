@@ -18,6 +18,7 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Routing\Controller;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
 
 class UserController extends Controller
 {
@@ -51,7 +52,12 @@ class UserController extends Controller
         if (empty($roles)) {
             abort(404);
         }
-        return view('users.create', compact('roles'));
+
+        $apiUrl = 'https://app.nowtestme.com/api/brand-list';
+        $response = Http::get($apiUrl)->json();
+        $brands = $response['data'];
+        
+        return view('users.create', compact('roles','brands'));
     }
 
     /**
@@ -87,7 +93,8 @@ class UserController extends Controller
             'profile_name' => 'Default',
             'user_id' => $user->id,
             'default_profile' => $val,
-            'status' => $val
+            'status' => $val,
+            'brand_id' => $input['brand'],
         ]);
 
         $temp = Template::create([

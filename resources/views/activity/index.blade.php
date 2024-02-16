@@ -33,6 +33,7 @@
                             <div class="col-md-2 m-1">
                                 <input type="text" name="name" class="form-control" placeholder=" Search by Profile " value="{{ Request::get('name') }}">
                             </div>
+                            
                             <!-- <div class="col-md-2 m-1">
                             <input type="text" name="company_id" class="form-control" placeholder=" Search Company Name " value="{{ Request::get('contact_id') }}">
                         </div> -->
@@ -53,6 +54,7 @@
                         <tr class="border-0">
                             <th class="border-0">SrNo.</th>
                             <th class="border-0">User Agent</th>
+                            <th class="border-0">Date</th>
                             <th class="border-0">User IP Address</th>
                             <th class="border-0">Profile</th>
                         </tr>
@@ -62,6 +64,7 @@
                         <tr>
                             <td>{{ $activities->firstItem() + $key }}</td>
                             <td>{{ $activity->user_agent }}</td>
+                            <td>{{ $activity->created_at }}</td>
                             <td>{{ $activity->user_ip_address }}</td>
                             <td>
                                 {{$activity->profile_name}}

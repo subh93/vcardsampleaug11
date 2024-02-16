@@ -37,7 +37,7 @@ Route::get('sendotp', [App\Http\Controllers\RegistrationController::class, 'send
 
 Route::get('verifyotp', [App\Http\Controllers\RegistrationController::class, 'otpVerify'])->name('verifyotp');
 
-Auth::routes(['reset' => false, ]);
+Auth::routes(['reset' => false, 'register' => false]);
 
 // Route::get('visiting/vcard/{id}/{groupid}/{name}', [App\Http\Controllers\VcardController::class, 'index'])->name('visiting.card');
 

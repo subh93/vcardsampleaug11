@@ -36,10 +36,31 @@
                         </div>
                     </form>
                 </div>
-    
+
             </div>
         </div>
         <div class="card-body">
+            <div class="row">
+                @foreach ($data as $key => $comp)
+                @php
+                $activities = App\Models\Activity::where('profile_name',$comp->profile_name)->where('user_id',auth()->user()->id)->get();
+                $total = count($activities);
+                @endphp
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <!-- small box -->
+                    <div class="small-box bg-info">
+                        <div class="inner">
+                            <h3>{{$total}}</h3>
+                            <p>Total visted Profile {{$comp->profile_name}} </p>
+                        </div>
+                        <div class="icon">
+                            <i class="fa fa-users" aria-hidden="true"></i>
+                        </div>
+                        <a href="{{ route('activity.index') }}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+                @endforeach
+            </div>
             <div class="row">
                 @if (!empty($data) && count($data) > 0)
                 @foreach ($data as $key => $comp)
@@ -60,10 +81,11 @@
                             </div>
 
                         </div>
+
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-12">
-                                    <p class=""><b>Group Name : </b> {{ ucwords($comp->profile_name) }}
+                                    <p class=""><b>Profile Name : </b> {{ ucwords($comp->profile_name) }}
                                         @if ($comp->status == 1)
                                         <span class="badge badge-success">Active</span>
                                         @else

@@ -23,6 +23,7 @@ class ActivityController extends Controller
         if (!empty($request['name'])) {
             $where[] = ['profile_name', 'like', '%' . $request['name'] . '%'];
         }
+        
         $company = CompanyAssignUser::select('company_id')->where('user_id', auth()->user()->id)->first();
         if(auth()->user()->hasRole('Super Admin')) {
             $activities = Activity::where($where)->latest()->paginate(10);

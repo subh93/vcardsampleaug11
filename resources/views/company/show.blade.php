@@ -35,29 +35,29 @@
                             <div class="row">
                                 <div class="col-12 col-sm-12 col-md-6 col-lg-8">
                                     <div class="form-group col-lg-10">
-                                        <label for="exampleInputContact">{{__('Company Name:')}}</label>
+                                        <label for="exampleInputContact" style="width: 170px;text-align: right; margin-right: 25px;">{{__('Company Name:')}}</label>
                                         <span>{{ $data->name }}</span>
                                     </div>
                                     <div class="form-group col-lg-10">
-                                        <label for="exampleInputName">{{__('Slug:')}}</label>
+                                        <label for="exampleInputName" style="width: 170px;text-align: right; margin-right: 25px;">{{__('Slug:')}}</label>
                                         <span>{{ $data->slug }}</span>
                                     </div>
                                     <div class="form-group col-lg-10">
-                                        <label for="exampleInputName">{{__('Contact Person:')}}</label>
+                                        <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__('Contact Person:')}}</label>
                                         <span>{{$data->contact_person}}</span>
                                     </div>
                                     <div class="form-group col-lg-10">
-                                        <label for="exampleInputName">{{__(' Location:')}}</label>
+                                        <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__(' Location:')}}</label>
                                         <span>{{$data->location}}</span>
                                     </div>
                                     <div class="form-group col-lg-10">
-                                        <label for="exampleInputName">{{__('Description: ')}}</label>
+                                        <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__('Description: ')}}</label>
                                         <span>{{$data->description}}</span>
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-12 col-md-6 col-lg-4">
                                     <div class="form-group col-lg-12">
-                                        <label for="exampleInputName">{{__('Logo: ')}}</label>
+                                        <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__('Logo: ')}}</label>
                                         <img src="{{ $media_base_url.$data->logo }}" class="img-fluid img-thumbnail mt-1" width="300">
                                     </div>
                                 </div>

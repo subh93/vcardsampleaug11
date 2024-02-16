@@ -631,7 +631,7 @@
 
 <div class="fabs">
     <a href="whatsapp://send?text={{ urldecode(url()->current()) }}" target="_blank" class="icons"><i class="fas fa-share-alt"></i></a>
-     <a href="{{ asset($person_data['loqal']['addtocontact'] ?? '') }}" target="_blank" class="icons"><i class="fas fa-user-plus"></i></a> 
+     <a href="{{ asset($person_data['loqal']['addtocontact']['phone'] ?? '') }}" target="_blank" class="icons"><i class="fas fa-user-plus"></i></a> 
     <span id="prime" class="icons animate-plus"><i class="fas fa-plus"></i></span>
 </div>
 <!-- Float Button section -->

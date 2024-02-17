@@ -1,4 +1,6 @@
 <script src="{{asset('vcard/js/jquery-3.6.0.min.js')}}"></script>
+<script src="{{asset('vcard/js/vcard.js')}}"></script>
+<script src="{{asset('vcard/js/vcard-qrcode.js')}}"></script>
 <script src="{{asset('vcard/js/swiper-bundle.min.js')}}"></script>
 <script src="{{asset('vcard/js/gallery.js')}}"></script>
 <script src="{{asset('vcard/js/script.js')}}"></script>

@@ -628,10 +628,16 @@
 <!-- V-Card section -->
 
 <!-- Float Button section -->
+<input type="hidden" id="cname" value="{{ucwords($user->name) ??''}}" />
+<input type="hidden" id="ctele" value="{{ $user->phone_number ?? '' }}" />
+<input type="hidden" id="cemail" value="{{ $user->email ?? '' }}" />
+<input type="hidden" id="cadrs" value="{{ ucwords($home->location ?? '') }}" />
+<input type="hidden" id="imgicon" value="{{asset('address-icon.png')}}" />
 
 <div class="fabs">
     <a href="whatsapp://send?text={{ urldecode(url()->current()) }}" target="_blank" class="icons"><i class="fas fa-share-alt"></i></a>
-     <a href="tel:{{ $person_data['loqal']['addtocontact'] ?? '' }}" target="_blank" class="icons"><i class="fas fa-user-plus"></i></a> 
+    <a href="" target="_blank" class="icons"> <span id="vcard"> </span></a>
+    
     <span id="prime" class="icons animate-plus"><i class="fas fa-plus"></i></span>
 </div>
 <!-- Float Button section -->

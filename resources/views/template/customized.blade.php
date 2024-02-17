@@ -636,7 +636,7 @@
 
 <div class="fabs">
     <a href="whatsapp://send?text={{ urldecode(url()->current()) }}" target="_blank" class="icons"><i class="fas fa-share-alt"></i></a>
-    <a href="" target="_blank" class="icons"> <span id="vcard"> </span></a>
+    <a href="" target="_blank" class="icons" id="vcard">  </a>
     
     <span id="prime" class="icons animate-plus"><i class="fas fa-plus"></i></span>
 </div>

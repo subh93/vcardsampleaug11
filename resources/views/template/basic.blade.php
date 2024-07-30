@@ -168,9 +168,9 @@
                             <div class="vcard-profile-description-ft-item">
                                 <ul>
                                     @if (!empty($visibility))
-                                        @if ($visibility->phone_visibility == 1 && !empty($user->phone_number))
+                                        @if ($visibility->phone_visibility == 1 && !empty($user_2->phone_number))
                                             <li>
-                                                <a href="tel:{{ $user->phone_number ?? '' }}"><i
+                                                <a href="tel:{{ $user_2->phone_number ?? '' }}"><i
                                                         class="fas fa-mobile-alt"></i></a><span>Dial my
                                                     number</span>
                                             </li>
@@ -182,9 +182,9 @@
                                                     me</span>
                                             </li>
                                         @endif
-                                        @if ($visibility->email_visibility == 1 && !empty($user->email))
+                                        @if ($visibility->email_visibility == 1 && !empty($user_2->email))
                                             <li>
-                                                <a href="mailto:{{ $user->email ?? '' }}"><i
+                                                <a href="mailto:{{ $user_2->email ?? '' }}"><i
                                                         class="far fa-envelope"></i></a><span>Write to
                                                     me</span>
                                             </li>
@@ -276,7 +276,7 @@
                             <div class="section-education">
 
                                 <!-- Section title -->
-                                <h2 class="section-title">About {{ ucwords($user->name) ?? '' }}</h2>
+                                <h2 class="section-title">About {{ ucwords($user_2->name) ?? '' }}</h2>
                                 <!-- /Section title -->
                                 <!-- Resume Item -->
 
@@ -496,7 +496,7 @@
                 <div class="section-vcardbody section-page ps-container ps-active-y" id="contact">
                     <div class="section-contact">
                         <!-- Section title -->
-                        <h2 class="section-title">Write to {{ ucwords($user->name) ?? '' }}</h2>
+                        <h2 class="section-title">Write to {{ ucwords($user_2->name) ?? '' }}</h2>
                         <!-- /Section title -->
 
                         <!-- Contact infos -->
@@ -515,7 +515,7 @@
                         <form id="contactForm2" action="{{ route('vcard.mail') }}" method="post" class="form"
                             novalidate="novalidate">
                             @csrf
-                            <input type='hidden' name="user" value="{{ $user->user_id ?? '' }}">
+                            <input type='hidden' name="user" value="{{ $user_2->user_id ?? '' }}">
                             <input type='hidden' name="profile" value="{{ $profile ?? '' }}">
                             <!-- Form Field -->
                             <div class="form-group">

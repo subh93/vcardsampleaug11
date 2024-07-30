@@ -59,8 +59,8 @@
                     </div>
                     <div class="profile-image">
                         <div class="profile-imgholder">
-                            <img src="{{$media_base_url.$user->image??""}}" alt="">
-                            <h5>{{ucwords($user->name) ??''}}</h5>
+                            <img src="{{$media_base_url.$user_2->image??""}}" alt="">
+                            <h5>{{ucwords($user_2->name) ??''}}</h5>
                             @if (!empty($visibility) && $visibility->desigination_visibility == 1)
                             @if(!empty($desigination->desigination))
                             <p>( {{ucwords($desigination->desigination) ??''}} )</p>
@@ -89,7 +89,7 @@
                         @foreach ($menus as $menu)
                         @if ( !empty($about) && $about->visibility == 1 && !empty($menu) && $menu->menu_slug == 'about')
                         <label class="item" for="radioYour Account">
-                            <div class="title">About {{ ucwords($user->name) ?? '' }}</div>
+                            <div class="title">About {{ ucwords($user_2->name) ?? '' }}</div>
                             <div class="content">
                                 <p class="text-align-center">{!! $about->about !!}</p>
                             </div>
@@ -292,13 +292,13 @@
                         @endif
                         @endforeach
                         <label class="item" for="radioShipping  Pickup">
-                            <div class="title">Write to {{ ucwords($user->name) ?? '' }}</div>
+                            <div class="title">Write to {{ ucwords($user_2->name) ?? '' }}</div>
                             <div class="content">
                                 <div class="wrapper">
                                     <div class="contact">
                                         <form id="contactForm2" action="{{ route('vcard.mail') }}" method="post">
                                             @csrf
-                                            <input type='hidden' name="user" value="{{ $user->user_id ?? '' }}">
+                                            <input type='hidden' name="user" value="{{ $user_2->user_id ?? '' }}">
                                             <input type='hidden' name="profile" value="{{ $profile ?? '' }}">
                                             <p class="full">
                                                 <label>Name</label>
@@ -339,10 +339,10 @@
                                     <li><span><i class="far fa-building"></i></span><span><a href="#">{{ucwords($comp->name)}}</a></span></li>
                                     @endforeach
                                     @endif
-                                    <li><span><i class="far fa-user"></i></span><span>{{ucwords($user->name) ??''}}</span></li>
+                                    <li><span><i class="far fa-user"></i></span><span>{{ucwords($user_2->name) ??''}}</span></li>
 
-                                    <li><span><i class="fas fa-mobile-alt"></i></span><span><a href="tel:{{$user->phone_number}}">{{$user->phone_number}}</a></span></li>
-                                    <li><span><i class="far fa-envelope"></i></span><span><a href="mailto:Info.{{$user->email}}">{{$user->email}}</a></span>
+                                    <li><span><i class="fas fa-mobile-alt"></i></span><span><a href="tel:{{$user_2->phone_number}}">{{$user_2->phone_number}}</a></span></li>
+                                    <li><span><i class="far fa-envelope"></i></span><span><a href="mailto:Info.{{$user_2->email}}">{{$user_2->email}}</a></span>
                                     </li>
                                     <li>
                                         <span>
@@ -368,10 +368,10 @@
 
                 <div class="footer-content d-flex justify-content-around">
                     @if (!empty($visibility))
-                    @if ($visibility->phone_visibility == 1 && !empty($user->phone_number))
+                    @if ($visibility->phone_visibility == 1 && !empty($user_2->phone_number))
                     <div class="footer-item">
-                        <a href="tel:{{ $user->phone_number ?? '' }}"><i class="fa-solid fa-phone"></i></a>
-                        <p> <a href="tel:{{ $user->phone_number ?? '' }}">call</a></p>
+                        <a href="tel:{{ $user_2->phone_number ?? '' }}"><i class="fa-solid fa-phone"></i></a>
+                        <p> <a href="tel:{{ $user_2->phone_number ?? '' }}">call</a></p>
                     </div>
                     @endif
                     @if ($visibility->whatsapp_visibility == 1 && !empty($home->whatsapp))
@@ -417,10 +417,10 @@
                         </div>
 
                     </div>
-                    @if ($visibility->email_visibility == 1 && !empty($user->email))
+                    @if ($visibility->email_visibility == 1 && !empty($user_2->email))
                     <div class="footer-item">
-                        <a href="mailto:{{ $user->email ?? '' }}"><i class="fa-solid fa-message"></i></a>
-                        <p> <a href="mailto:{{ $user->email ?? '' }}">Mail</a></p>
+                        <a href="mailto:{{ $user_2->email ?? '' }}"><i class="fa-solid fa-message"></i></a>
+                        <p> <a href="mailto:{{ $user_2->email ?? '' }}">Mail</a></p>
                     </div>
                     @endif
                     @if ($visibility->website_visibility == 1 && !empty($home->globe))

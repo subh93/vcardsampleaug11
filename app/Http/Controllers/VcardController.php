@@ -41,8 +41,7 @@ class VcardController extends Controller
         $groupid = $profilegrp->id;
         $user_id = $profilegrp->user_id;
         $host = $profilegrp->hostname;
-        $user_2 = User::join('user_translations', 'user_translations.user_id', '=', 'users.id')
-            ->where(['users.id' => $user_id, 'user_translations.user_id' => $user_id])->first();
+        $user_2 = User::where(['users.id' => $user_id])->first();
         if (empty($user_2)) {
             abort(404);
         }

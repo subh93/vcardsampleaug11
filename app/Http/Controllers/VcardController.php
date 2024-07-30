@@ -48,17 +48,17 @@ class VcardController extends Controller
         }
         $sessionName = $groupid;
         $val = 1;
-        $group_id = ProfileGroup::where('id', $sessionName)->where('user_id', $user->user_id)->where('status', $val)->first();
+        $group_id = ProfileGroup::where('id', $sessionName)->where('user_id', $profilegrp->user_id)->where('status', $val)->first();
         $brand = $profilegrp->brand_id;
        
         if (!empty($group_id)) {
-            $imgs       = Gallery::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName, 'temp_id' => $group_id->temp_id])->get();
-            $home       = Home::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName])->first();
+            $imgs       = Gallery::where(['user_id' => $profilegrp->user_id, 'profile_group_id' => $sessionName, 'temp_id' => $group_id->temp_id])->get();
+            $home       = Home::where(['user_id' => $profilegrp->user_id, 'profile_group_id' => $sessionName])->first();
             if(empty($group_id->brand_id)){
                 $services = "";
                 $errorMessage = "";
                 $categories = "";
-            $services   = Service::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName,'temp_id' => $group_id->temp_id])->get();
+            $services   = Service::where(['user_id' => $profilegrp->user_id, 'profile_group_id' => $sessionName,'temp_id' => $group_id->temp_id])->get();
 
             }else{
             $services = "";
@@ -82,13 +82,13 @@ class VcardController extends Controller
                 } 
             }
            
-            $clients    = Client::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName, 'temp_id' => $group_id->temp_id])->get();
-            $about      = About::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName, 'temp_id' => $group_id->temp_id])->first();
-            $visibility = Setting::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName])->first();
-            $documents  = Document::where(['user_id' => $user->user_id, 'profile_group_id' => $sessionName, 'temp_id' => $group_id->temp_id])->get();
+            $clients    = Client::where(['user_id' => $profilegrp->user_id, 'profile_group_id' => $sessionName, 'temp_id' => $group_id->temp_id])->get();
+            $about      = About::where(['user_id' => $profilegrp->user_id, 'profile_group_id' => $sessionName, 'temp_id' => $group_id->temp_id])->first();
+            $visibility = Setting::where(['user_id' => $profilegrp->user_id, 'profile_group_id' => $sessionName])->first();
+            $documents  = Document::where(['user_id' => $profilegrp->user_id, 'profile_group_id' => $sessionName, 'temp_id' => $group_id->temp_id])->get();
             $media_base_url = config('constants.media_base_url');
-            $menus          = Menu::where('user_id', $user->user_id)->where('status', 1)->where('profile_group_id', $sessionName)->where('temp_id', $group_id->temp_id)->get();
-            $desigination = Desigination::where('group_id', $sessionName)->where('user_id', $user->user_id)->first();
+            $menus          = Menu::where('user_id', $profilegrp->user_id)->where('status', 1)->where('profile_group_id', $sessionName)->where('temp_id', $group_id->temp_id)->get();
+            $desigination = Desigination::where('group_id', $sessionName)->where('user_id', $profilegrp->user_id)->first();
             $val = 1;
             $string = explode(',', $group_id->company_id);
             $comps = Company::whereIn('id', $string)->where('status', $val)->get();
@@ -101,7 +101,7 @@ class VcardController extends Controller
             $agent = $request->header('user-agent');
             $clientIpAddress = $request->ip();
             $activity = Activity::create([
-                'user_id' => $user->user_id,
+                'user_id' => $profilegrp->user_id,
                 'profile_name' => $profile,
 
                 'user_agent' => $agent,

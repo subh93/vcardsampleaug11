@@ -149,7 +149,7 @@
     function myfunction(value, name, img, desc) {
         var id = value;
         var name = name;
-        var url = 'https://locowiz.s3.ap-south-1.amazonaws.com/locomedia/';
+        var url = 'https://staticnew.locowiz.com/locomedia/';
         var img = url + img;
         var description = desc;
 

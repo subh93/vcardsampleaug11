@@ -142,7 +142,7 @@
     function myfunction(id, name, img) {
         var value = id;
         var name = name;
-        var url = 'https://locowiz.s3.ap-south-1.amazonaws.com/locomedia/';
+        var url = 'https://staticnew.locowiz.com/locomedia/';
         var img = url + img;
         $('#image_id').val(value);
         $('#img_name').val(name);

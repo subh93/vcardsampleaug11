@@ -167,13 +167,7 @@
                     @endforeach
                     <li><a href="#contact" class="link-page-2">Write to {{ $person_data['name'] ?? '' }}</a></li>
 
-                    {{-- <li><a href="#home-2" class="link-home-2 menuActive">Home</a></li>
-                        <li><a href="#about" class="link-page-2">About</a></li>
-                        <li><a href="#service" class="link-page-2">Services</a></li>
-                        <li><a href="#gallery" class="link-page-2">Gallery</a></li>
-                        <li><a href="#clients" class="link-page-2">Clients</a></li>
-                        <li><a href="#documents" class="link-page-2">Documents</a></li>
-                        <li><a href="#contact" class="link-page-2">Write to {{ $person_data['name'] ?? '' }}</a></li> --}}
+                    
                 </ul>
             </div>
 
@@ -452,8 +446,8 @@
             </div>
 
             <!-- Service -->
-            <!-- @endif
-                @endforeach -->
+             @endif
+             @endforeach 
             @endif
 
             @foreach ($menus as $menu)

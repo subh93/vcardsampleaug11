@@ -120,8 +120,10 @@
                             <input type="file" name="logo" class="form-control mt-2"
                                 value="{{ old('logo') ?? $data->logo }}" placeholder="image" style="padding: 3px;"
                                 accept="image/*">
-                            <img src="{{ $media_base_url . $data->logo }}" class="img-fluid img-thumbnail mt-1"
-                                width="150">
+                                    <img src="{{asset('storage/locomedia/' . $data->logo)}}" class="img-fluid img-thumbnail mt-1" width="150">
+                            
+                            <!-- <img src="{{ $media_base_url . $data->logo }}" class="img-fluid img-thumbnail mt-1"
+                                width="150"> -->
                         </div>
                     </div>
 <!--

@@ -53,9 +53,9 @@
                             <div class="d-flex align-items-center justify-content-between">
                                 <h6 class="my-0"><b>{{ $comp->name }}</b></h6>
                                 @if ($comp->status == 1)
-                                <span class="badge badge-success" style="margin-left: 294px;">Active</span>
+                                <span class="badge badge-success">Active</span>
                                 @else
-                                <span class="badge badge-danger" style="margin-left: 294px;">Inactive</span>
+                                <span class="badge badge-danger">Inactive</span>
                                 @endif
                             </div>
                         </div>
@@ -67,8 +67,9 @@
                                                 <p class=""><b>Email : </b> {{ $comp->email }}</p> -->
                                     <p class=""><b>Location : </b> {{ $comp->location }}</p>
                                 </div>
-                                <div class="col-6">
-                                    <img src="{{ $media_base_url . $comp->logo }}" class="img-fluid img-thumbnail mt-1" width="150">
+                                <div class="col-4">
+                                    <img src="{{asset('storage/locomedia/' . $comp->logo)}}" class="img-fluid img-thumbnail mt-1" width="150">
+                                    <!-- <img src="{{ $media_base_url . $comp->logo }}" class="img-fluid img-thumbnail mt-1" width="150"> -->
                                 </div>
                             </div>
                         </div>

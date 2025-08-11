@@ -12,14 +12,23 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('personal_access_tokens', function (Blueprint $table) {
-            $table->id();
+            $table->id(); // This creates a bigint auto-incrementing, unsigned primary key
+
+            // Polymorphic relation
             $table->morphs('tokenable');
-            $table->string('name');
+
+            // String fields
+            $table->string('name', 100);
             $table->string('token', 64)->unique();
+            
+            // Text field for abilities
             $table->text('abilities')->nullable();
+
+            // Timestamp for last use
             $table->timestamp('last_used_at')->nullable();
-            $table->timestamp('expires_at')->nullable();
-            $table->timestamps();
+
+            // Timestamps for created_at and updated_at
+            $table->timestamps(); // Creates 'created_at' and 'updated_at' columns
         });
     }
 

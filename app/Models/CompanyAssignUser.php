@@ -14,6 +14,9 @@ class CompanyAssignUser extends Model
      *
      * @var array
      */
+
+    protected $table = "company_assign_users";
+
     protected $fillable = [
         'user_id', 'company_id','role','designation','department','status'
     ];

@@ -115,14 +115,14 @@
 <script>
     document.getElementById('module').addEventListener('change', function() {
         // Hide all backend images
-        @foreach(Config('project')['modules'] as $key => $module)
-        document.getElementById('img-backend-{{ $module }}').style.display = 'none';
-        @endforeach
+        // @foreach(Config('project')['modules'] as $key => $module)
+        // document.getElementById('img-backend-{{ $module }}').style.display = 'none';
+        // @endforeach
 
         // Hide all frontend images
-        @foreach(Config('project')['modules'] as $key => $module)
-        document.getElementById('img-frontend-{{ $module }}').style.display = 'none';
-        @endforeach
+        // @foreach(Config('project')['modules'] as $key => $module)
+        // document.getElementById('img-frontend-{{ $module }}').style.display = 'none';
+        // @endforeach
 
         // Show the selected backend image
         var selectedModule = this.value;

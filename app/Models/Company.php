@@ -14,6 +14,9 @@ class Company extends Model
      *
      * @var array
      */
+
+    protected $table = "companies";
+
     protected $fillable = [
         'name', 'slug','logo','cover_photo','phone','email','description','country_code','contact_person','theme','type_of_company','location','location_type','industry','status'
     ];
@@ -24,7 +27,7 @@ class Company extends Model
         'location' => 'required',
         'logo' => 'required',
         'description' => 'nullable',
-        'status'          => 'required',
+        'status'=> 'required',
     ];
 
 }

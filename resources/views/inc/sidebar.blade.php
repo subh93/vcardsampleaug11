@@ -1,16 +1,28 @@
 <!-- Main Sidebar Container -->
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
-    <a href="{{ route('backend.dashboard')}}" class="brand-link navbar-dark" style="padding:20px;">
+    <!-- <a href="{{ route('backend.dashboard')}}" class="brand-link navbar-dark">
+        <img src="{{asset('img/profile-icon.png')}}" alt="AdminLTE Logo" class="brand-image img-circle elevation-3 m-0" style="opacity: .8">
+        <span class="brand-text font-weight-light">MAviator</span>
+    </a> -->
+    <!-- <div class="sidebar overflow-x-hidden">
+        <nav class="mt-2"> -->
 
-        <img src="{{asset('img/profile-icon.png')}}" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
-        <span class="brand-text font-weight-light">Maviator</span>
-    </a>
+    <ul class="nav nav-pills nav-sidebar flex-column nav-flat nav-collapse-hide-child m-0" data-widget="treeview" role="menu" data-accordion="false">
+        <li class="nav-item">
+            <a href="{{ route('backend.dashboard')}}" class="nav-link brand-link navbar-dark" style="padding-left:1.3rem;">
+                <img src="{{asset('img/profile-icon.png')}}" alt="AdminLTE Logo" class="brand-image img-circle elevation-3 m-0" style="opacity: .8">
+                <p class="brand-text font-weight-light m-0">MAviator</p>
+            </a>
+        </li>
+    </ul>
+    <!-- </nav>
+    </div> -->
     <p class="brand-text font-weight-light"></p>
     <!-- Sidebar -->
-    <div class="sidebar">
+    <div class="sidebar p-0">
         <!-- Sidebar Menu -->
         <nav class="mt-2">
-            <ul class="nav nav-pills nav-sidebar flex-column nav-flat nav-collapse-hide-child" data-widget="treeview" role="menu" data-accordion="false">
+            <ul class="nav nav-pills nav-sidebar flex-column nav-flat nav-collapse-hide-child m-0" data-widget="treeview" role="menu" data-accordion="false" style="overflow-x:hidden;">
                 <li class="nav-item">
                     <a href="{{route('backend.dashboard')}}" class="nav-link {{Route::is('backend.dashboard') ? 'active' : ''}}">
                         <i class="nav-icon fas fa-tachometer-alt"></i>
@@ -25,8 +37,14 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a href="{{route('brand.index')}}" class="nav-link {{Route::is('brand.index') || Route::is('brand.create') || Route::is('brand.show') || Route::is('brand.edit')? 'active' : ''}}">
+                        <i class="nav-icon fa fa-building" aria-hidden="true"></i>
+                        <p>Brands</p>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a href="{{route('profile-group.index')}}" class="nav-link {{Route::is('profile-group.index') ||Route::is('template.index') || Route::is('basic.about') || Route::is('profile-group.create') || Route::is('profile-group.show') || Route::is('profile-group.edit') || Route::is('profile.index', 'profile.create', 'profile.show', 'profile.edit', 'profile.about', 'profile.gallery', 'profile.clients', 'profile.service', 'profile.document', 'profile.contact') || Route::is('upload-card') || Route::is('edit-card') || Route::is('view-card') || Route::is('save-card') || Route::is('meeting-notes') || Route::is('save-note') || Route::is('time') || Route::is('save-time') || Route::is('card-list') || Route::is('card-show') || Route::is('card-edit') || Route::is('card-delete') || Route::is('menu.*') || Route::is('setting') ? 'active' : ''}}">
-                    <i class="nav-icon fa fa-users" aria-hidden="true"></i>
+                        <i class="nav-icon fa fa-users" aria-hidden="true"></i>
                         <p>Profiles</p>
                     </a>
                 </li>
@@ -97,7 +115,7 @@
                 </li>
                 <li class="nav-item">
                     <a href="{{Route('activity.index')}}" class="nav-link {{Route::is('activity.*')  ? 'active' : ''}}">
-                    <i class="nav-icon fa fa-list-alt" aria-hidden="true"></i>
+                        <i class="nav-icon fa fa-list-alt" aria-hidden="true"></i>
                         <p>Activity</p>
                     </a>
                 </li>

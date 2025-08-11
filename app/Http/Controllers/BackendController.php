@@ -28,31 +28,29 @@ class BackendController extends Controller
      */
     public function index(Request $request)
     {
-        // dd(session('loginFromId'));
-        $company_id = '';
+        $company_id = $company = $profiles = $card = '';
         $user = auth()->user()->id;
         $cum =  CompanyAssignUser::select('company_id')->where('user_id', $user)->get();
         if(auth()->user()->hasRole('Client'))
-        {
-        foreach ($cum as $assignment) {
-            $company = Company::where('id', $assignment->company_id)->first();
-        
-            if (!empty($company) && !empty($company->id)) {
-                $company_id = $company->id;
-                break; 
+            {
+            foreach ($cum as $assignment) {
+                $company = Company::where('id', $assignment->company_id)->first();
+            
+                if (!empty($company) && !empty($company->id)) {
+                    $company_id = $company->id;
+                    break; 
+                }
             }
+            
+            $company = $cum->count();
+            $profiles = ProfileGroup::select('id')->where('user_id', $user)->count();
+            
+            $card = Card::select('id')->where('user_id', $user)->count();
+        } elseif(auth()->user()->hasRole('Super Admin')){
+            $company = Company::count();
+            $profiles = ProfileGroup::count();
+            $card = Card::count();
         }
-        $company = $cum->count();
-
-        $profiles = ProfileGroup::select('id')->where('user_id', $user)->count();
-        
-        $card = Card::select('id')->where('user_id', $user)->count();
-        }
-       elseif(auth()->user()->hasRole('Super Admin')){
-        $company = Company::count();
-        $profiles = ProfileGroup::count();
-        $card = Card::count();
-       }
        
         return view('backend.index', compact('company_id','company','profiles','card'));
     }

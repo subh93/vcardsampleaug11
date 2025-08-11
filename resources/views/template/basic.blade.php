@@ -104,9 +104,11 @@
                                             <div class="col">
                                                
                                                     <div class="card-image nav-link" id="loqal-tab" type="button"
-                                                        role="tab" aria-controls="loqal" aria-selected="true">
-                                                        <img src="{{ $media_base_url . $comp->logo ?? '' }}" alt=""
+                                                        role="tab" aria-controls="loqal" aria-selected="true">                                                     
+                                                        <img src="{{asset('storage/locomedia/' . $comp->logo)}}" alt=""
                                                             style="width: 100%;height:100%">
+                                                        <!-- <img src="{{ $media_base_url . $comp->logo ?? '' }}" alt=""
+                                                            style="width: 100%;height:100%"> -->
                                                     </div>
                                                
                                             </div>

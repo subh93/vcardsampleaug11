@@ -87,9 +87,9 @@
                             <strong>Logo:</strong>
                             <input type="file" name="logo" class="form-control mt-2"
                                 value="{{ old('logo') ?? $data->logo }}" placeholder="image" style="padding: 3px;">
-                            @if (!empty($data->logo))
-                                <img src="{{ $media_base_url . $data->logo }}" class="img-fluid img-thumbnail mt-1"
-                                    width="150">
+                            @if (!empty($data->logo)) 
+                                <img src="{{asset('storage/locomedia/' . $data->logo)}}" class="img-fluid img-thumbnail mt-1" width="150"/> 
+                                {{-- <img src="{{ $media_base_url . $data->logo }}" class="img-fluid img-thumbnail mt-1" width="150"/> --}}
                             @endif
                         </div>
                     </div>

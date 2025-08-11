@@ -12,11 +12,10 @@ use Illuminate\Support\Facades\DB;
 
 class BrandController extends Controller
 {
-
     public function index(Request $request)
     {
         $record = 12;
-        $key = ['id', 'name', 'company_id', 'brand_code', 'email', 'phone', 'contact_person', 'logo','status'];
+        $key = ['id', 'name', 'company_id', 'brand_code', 'email', 'phone', 'contact_person', 'logo', 'status'];
         $user = auth()->user()->id;
         $where = $data = [];
         if (!empty($request['name'])) {
@@ -38,26 +37,38 @@ class BrandController extends Controller
         if (auth()->user()->hasRole('super admin')) {
             $data = Brand::select($key)->where($where)->latest()->paginate($record);
         } else {
-            $cum =  CompanyAssignUser::select('company_id')->where('user_id', $user)->first();
-            if (!empty($cum)) {
-                $where[] = ['company_id', '=', $cum->company_id];
-                $data = Brand::select($key)->where($where)->latest()->paginate($record);
-            }
+            // $cum = CompanyAssignUser::select('company_id')->where('user_id', $user)->first();
+        $cum = CompanyAssignUser::select('company_id')->where('user_id', $user)->get();
+        if ($cum->isNotEmpty()) {
+            $companyIds = $cum->pluck('company_id');
+            $data = Brand::select($key)->whereIn('company_id', $companyIds)->latest()->paginate($record);
+            // $where[] = ['company_id', '=', $cum->company_id];
+            // $data = Brand::select($key)->where($where)->latest()->paginate($record);
         }
+            // if (!empty($cum)) {
+            //     $where[] = ['company_id', '=', $cum->company_id];
+            //     $data = Brand::select($key)->where($where)->latest()->paginate($record);
+            // }
+        }
+        // $media_base_url = config('constants.media_base_url');
 
-        $media_base_url = config('constants.media_base_url');
-
-        return view('brand.index', compact('data', 'media_base_url'));
+        // return view('brand.index', compact('data', 'media_base_url'));
+        return view('brand.index', compact('data'));
     }
 
     public function create()
     {
-        $name =[];
+        $name = [];
         $user = auth()->user()->id;
-        $cum =  CompanyAssignUser::select('company_id')->where('user_id', $user)->first();
-        if (!empty($cum)) {
-            $where[] = ['id', '=', $cum->company_id];
-            $name = DB::table('companies')->where($where)->select('name')->get();
+        // $cum =  CompanyAssignUser::select('company_id')->where('user_id', $user)->first();
+        $cums = CompanyAssignUser::select('company_id')->where('user_id', $user)->get();
+        // if (!empty($cum)) {
+        //     $where[] = ['id', '=', $cum->company_id];
+        //     $name = DB::table('companies')->where($where)->select('name')->get();
+        // }
+        if ($cums->isNotEmpty()) {
+            $companyIds = $cums->pluck('company_id');
+            $name = DB::table('companies')->whereIn('id', $companyIds)->select('name')->get(); // Use whereIn() to query for multiple IDs.
         }
         return view('brand.create', compact('name'));
     }
@@ -76,12 +87,10 @@ class BrandController extends Controller
         $validatedData['created_by'] = $createdby;
         $validatedData['company_id'] = $company->id;
         $brand = Brand::create($validatedData);
-        if($brand){
-            return redirect()->route('brand.index')
-            ->with('success', 'brand created successfully.');
-        }else{
-            return redirect()->route('brand.index')
-            ->with('error', 'Error occur please try after sometime.');
+        if ($brand) {
+            return redirect()->route('brand.index')->with('success', 'brand created successfully.');
+        } else {
+            return redirect()->route('brand.index')->with('error', 'Error occur please try after sometime.');
         }
     }
 
@@ -104,8 +113,7 @@ class BrandController extends Controller
             $validatedData['logo'] = $logo;
         }
         $brand->update($validatedData);
-        return redirect()->route('brand.index')
-            ->with('success', 'Brand updated successfully');
+        return redirect()->route('brand.index')->with('success', 'Brand updated successfully');
     }
 
     public function show($id)
@@ -119,7 +127,6 @@ class BrandController extends Controller
         $brand = Brand::find($id);
         $brand->delete();
 
-        return redirect()->route('brand.index')
-            ->withSuccess(__('brand deleted successfully.'));
+        return redirect()->route('brand.index')->withSuccess(__('brand deleted successfully.'));
     }
 }

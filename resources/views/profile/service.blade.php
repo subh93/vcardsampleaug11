@@ -253,7 +253,7 @@
 
         var id = value;
         var name = name;
-        var url = 'https://staticnew.locowiz.com/locomedia/';
+        var url = 'http://127.0.0.1:8000/locomedia/';
         var img = url + img;
         var description = desc;
         $('#image_id').val(value);

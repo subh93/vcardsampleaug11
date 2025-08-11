@@ -9,5 +9,7 @@ class Card extends Model
 {
     use HasFactory;
 
+    protected $table = "cards";
+
     protected $guarded = ['id'];
 }

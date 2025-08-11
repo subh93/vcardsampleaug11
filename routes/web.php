@@ -28,10 +28,10 @@ Route::get('/send-login-otp', [App\Http\Controllers\Auth\LoginController::class,
 
 Route::get('/verify-login-otp', [App\Http\Controllers\Auth\LoginController::class, 'verifyOtp'])->name('verify-login-otp');
 
-
 Route::post('/vcard/mail', [App\Http\Controllers\VcardController::class, 'store'])->name('vcard.mail');
 
 Route::get('getstates', [App\Http\Controllers\VcardController::class, 'getstates'])->name('states');
+// getstates?countryName=India
 
 Route::get('sendotp', [App\Http\Controllers\RegistrationController::class, 'sendOtp'])->name('sendotp');
 
@@ -42,6 +42,7 @@ Auth::routes(['reset' => false, 'register' => false]);
 // Route::get('visiting/vcard/{id}/{groupid}/{name}', [App\Http\Controllers\VcardController::class, 'index'])->name('visiting.card');
 
 Route::get('/{name?}', [App\Http\Controllers\VcardController::class, 'index'])->name('visiting.card');
+// /subhashis
 
 Route::get('visiting/vcard/{id}/{name}', [App\Http\Controllers\VcardController::class, 'default'])->name('default-vistingcard');
 

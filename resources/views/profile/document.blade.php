@@ -145,7 +145,7 @@
 
         var value = id;
         var name = name;
-        var url = 'https://staticnew.locowiz.com/locomedia/';
+        var url = 'http://127.0.0.1:8000/locomedia/';
         var doc = url + doc;
 
         $('#image_id').val(value);

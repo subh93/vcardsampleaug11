@@ -1,7 +1,7 @@
 @php
-    if (!defined('AST_VRSN')) {
-        define('AST_VRSN', 2.000057);
-    }
+if (!defined('AST_VRSN')) {
+define('AST_VRSN', 2.000057);
+}
 @endphp
 
 <!DOCTYPE html>
@@ -23,28 +23,41 @@
     <!-- Theme style -->
     <link rel="stylesheet" href="{{ asset('dist/css/adminlte.min.css') }}">
     <link rel="stylesheet" href="{{ asset('plugins/select2/css/select2.min.css') }}">
-<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
 
     {{-- SUMMERNOTE CDN --}}
     <link rel="stylesheet" href="{{ asset('plugins/summernote/summernote-bs4.min.css') }}">
     @yield('css')
     <style>
-        .hidden {
-            display: none;
-        }
+    .hidden {
+        display: none;
+    }
 
-        .select2-selection--single {
-            height: 37px !important;
-        }
+    .select2-selection--single {
+        height: 37px !important;
+    }
 
-        .brdcmb{
-            list-style: none;
-            display: inline-block;
+    .brdcmb {
+        list-style: none;
+        display: inline-block;
+    }
+
+    /* Only for Backend->index.blade.php */
+    /* Start */
+    .custom-gap {
+        row-gap: 0;
+    }
+
+    @media (min-width: 576px) and (max-width: 991.98px) {
+        .custom-gap {
+            row-gap: 1rem;
         }
+    }
+    /* End */
     </style>
     <script>
-        // rename myToken as you like
-        window.myToken = <?php echo json_encode([
+    // rename myToken as you like
+    window.myToken = <?php echo json_encode([
             'csrfToken' => csrf_token(),
         ]); ?>
     </script>
@@ -81,18 +94,16 @@
         <script src="{{ asset('plugins/summernote/summernote-bs4.min.js') }}"></script>
         <script src="{{ asset('js/validate.js?v=' . AST_VRSN) }}"></script>
         <script>
-            $(function() {
-                $.validator.addMethod("regex", function(value, element, param) {
-                    return this.optional(element) ||
-                        value.match(typeof param == 'string' ? new RegExp(param) : param);
-                });
+        $(function() {
+            $.validator.addMethod("regex", function(value, element, param) {
+                return this.optional(element) ||
+                    value.match(typeof param == 'string' ? new RegExp(param) : param);
             });
-            $('#myModal').on('shown.bs.modal', function() {
-                $('#myInput').trigger('focus')
-            });
-            $('.select2').select2();
-
-
+        });
+        $('#myModal').on('shown.bs.modal', function() {
+            $('#myInput').trigger('focus')
+        });
+        $('.select2').select2();
         </script>
 
 

@@ -38,12 +38,13 @@
     <div class="container-fluid">
         <div class="card">
             <div class="card-body">
-                <div class="row">
-                    <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="d-sm-flex align-items-center justify-content-around flex-wrap flex-md-nowrap custom-gap"> <!-- previously <div class="row"> -->
+                    <div class="col-md-4 col-sm-6 mb-2 my-sm-0">
                         <!-- small box -->
-                        <div class="small-box bg-info">
+                        <div class="small-box bg-info mb-0">
                             <div class="inner">
                                 <h3>{{$company}}</h3>
+                                
                                 <p>Total Company</p>
                             </div>
                             <div class="icon">
@@ -52,8 +53,8 @@
                             <a href="{{ route('company.index') }}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-4 col-sm-6">
-                        <div class="small-box bg-primary">
+                    <div class="col-md-4 col-sm-6 my-2 my-sm-0">
+                        <div class="small-box bg-primary mb-0">
                             <div class="inner">
                                 <h3>{{$profiles}}</h3>
                                 <p>Total Profiles</p>
@@ -64,8 +65,8 @@
                             <a href="{{ route('profile-group.index') }}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-4 col-sm-6">
-                        <div class="small-box bg-success">
+                    <div class="col-md-4 col-sm-6 mt-2 my-sm-0">
+                        <div class="small-box bg-success mb-0">
                             <div class="inner">
                                 <h3>{{$card}}</h3>
                                 <p>Total Card Uploaded</p>
@@ -82,5 +83,4 @@
         </div>
     </div>
 </div>
-
 @endsection

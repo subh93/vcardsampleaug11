@@ -58,24 +58,27 @@
                 @foreach ($data as $key => $brand)
                 <div class="col-12 col-sm-6 col-md-4 d-flex mt-2">
                     <div class="card bg-light" style="width: 100%;">
-                        <div class="card-header  d-flex align-items-center justify-content-between">
+                        <div class="card-header">
+                        <div class="d-flex align-items-center justify-content-between">
                             <h6 class="my-0"><b>{{$brand->name}}</b></h6>
                             @if( $brand->status == 1)
-                            <span class="badge badge-success" style="margin-left: 294px;">Active</span>
+                            <span class="badge badge-success">Active</span>
                             @else
-                            <span class="badge badge-danger" style="margin-left: 294px;">Inactive</span>
+                            <span class="badge badge-danger">Inactive</span>
                             @endif
+                        </div>
                         </div>
                         <div class="card-body">
                             <div class="row">
-                                <div class="col-6">
+                                <div class="col-8">
                                     <p class=""><b>Contact Person : </b> {{$brand->contact_person}}</p>
                                     <p class=""><b>Phone : </b> {{$brand->phone}}</p>
                                     <p class=""><b>Email : </b> {{$brand->email}}</p>
                                     <p class=""><b>Company Id : </b> {{$brand->company_id}}</p>
                                 </div>
-                                <div class="col-6">
-                                    <img src="{{ $media_base_url.$brand->logo }}" class="img-fluid img-thumbnail mt-1" width="150">
+                                <div class="col-4">
+                                    <img src="{{asset('storage/locomedia/' . $brand->logo)}}" class="img-fluid img-thumbnail mt-1" width="150">                                    
+                                    {{--<img src="{{ $media_base_url.$brand->logo }}" class="img-fluid img-thumbnail mt-1" width="150">--}}
                                 </div>
                             </div>
                         </div>
@@ -99,5 +102,4 @@
         {!! $data->withQueryString()->links('pagination::bootstrap-5') !!}
     </div>
 </section>
-
 @endsection

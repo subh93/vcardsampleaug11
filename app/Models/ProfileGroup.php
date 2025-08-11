@@ -9,5 +9,7 @@ class ProfileGroup extends Model
 {
     use HasFactory;
 
+    protected $table = "profile_groups";
+
     protected $guarded = ['id'];
 }

@@ -6,6 +6,6 @@
     <title>Document</title>
 </head>
 <body>
-  <p>hwllo</p>  
+  <p>hello from emails/notification</p>  
 </body>
 </html>

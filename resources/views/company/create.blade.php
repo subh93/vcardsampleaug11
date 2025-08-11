@@ -115,7 +115,7 @@
                     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
                         <div class="form-group">
                             <strong>Logo:<span class="required" style="color:red;">*</span></strong>
-                            <input type="file" name="logo" class="form-control mt-2" value="{{ old('cover_photo') }}"
+                            <input type="file" name="logo" class="form-control mt-2" value="{{ old('logo') }}"
                                 placeholder="image" style="padding: 3px;" accept="image/*" required>
 
                         </div>

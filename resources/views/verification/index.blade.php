@@ -132,6 +132,6 @@
     </div>
 </section>        -->
 <script type="text/javascript">
-    var login_route = '{{ route('login') }}';
+    var login_route = "{{ route('login') }}";
 </script>
 @endsection

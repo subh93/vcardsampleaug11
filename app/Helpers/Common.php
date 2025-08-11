@@ -56,7 +56,8 @@ class Common
     {
         $company_slug = Str::slug(filter_var($name, FILTER_SANITIZE_STRING), '-');
         $imageName = $company_slug . '/img/company/' . time() . '.' . $image->extension();
-        $s3path = $image->storeAs('locomedia', $imageName, 's3');
+        // $s3path = $image->storeAs('locomedia', $imageName, 's3');
+        $s3path = $image->storeAs('public/locomedia/', $imageName);
         if (!empty($s3path)) {
             return $imageName;
         } else {
@@ -68,7 +69,8 @@ class Common
     {
         $company_slug = Str::slug(filter_var($name, FILTER_SANITIZE_STRING), '-');
         $docName = $company_slug . '/doc/company/' . time() . '.' . $doc->extension();
-        $s3path = $doc->storeAs('locomedia', $docName, 's3');
+        // $s3path = $doc->storeAs('locomedia', $docName, 's3');
+        $s3path = $doc->storeAs('public/locomedia/', $docName);
         if (!empty($s3path)) {
             return $docName;
         } else {

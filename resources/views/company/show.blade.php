@@ -58,7 +58,8 @@
                                 <div class="col-12 col-sm-12 col-md-6 col-lg-4">
                                     <div class="form-group col-lg-12">
                                         <label for="exampleInputName"style="width: 170px;text-align: right; margin-right: 25px;">{{__('Logo: ')}}</label>
-                                        <img src="{{ $media_base_url.$data->logo }}" class="img-fluid img-thumbnail mt-1" width="300">
+                                        <img src="{{asset('storage/locomedia/' . $data->logo)}}" class="img-fluid img-thumbnail mt-1" width="150">
+                                        <!-- <img src="{{ $media_base_url.$data->logo }}" class="img-fluid img-thumbnail mt-1" width="300"> -->
                                     </div>
                                 </div>
 
